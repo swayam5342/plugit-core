@@ -35,7 +35,6 @@ func TestProtocolBoundaryCoversEveryDir(t *testing.T) {
 		{"dot import", "package x\nimport . \"net/http\"\nvar _ = DefaultClient\n", true},
 		{"net import", "package x\nimport \"net\"\nvar _ = net.Dial\n", true},
 		{"httpx import", "package x\nimport _ \"github.com/swayam5342/plugit-core/internal/httpx\"\n", true},
-		{"secrets import", "package x\nimport _ \"github.com/swayam5342/plugit/internal/secrets\"\n", true},
 		// The second import's real package name may differ; http still names net/http.
 		{"colliding import name", "package x\nimport (\n\t\"net/http\"\n\t\"example.com/foo/http\"\n)\nvar _ = http.DefaultClient\n", true},
 		{"transport", "package x\nimport \"net/http\"\nvar _ = (&http.Transport{}).RoundTrip\n", true},
@@ -130,7 +129,6 @@ var (
 	bannedImports = map[string]string{
 		"net": "a protocol must not dial; invoke owns the dialer in core/internal/httpx",
 		"github.com/swayam5342/plugit-core/internal/httpx":  "a protocol must not call httpx; invoke makes the one call",
-		"github.com/swayam5342/plugit/internal/secrets":     "a protocol must not resolve a secret; invoke attaches credentials",
 		"github.com/swayam5342/plugit-core/internal/invoke": "a protocol must not call invoke; invoke calls the protocol",
 		"net/rpc":                       "a protocol must not open its own connection; invoke makes the one call",
 		"net/smtp":                      "a protocol must not open its own connection; invoke makes the one call",

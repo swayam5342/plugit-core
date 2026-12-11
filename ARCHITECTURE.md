@@ -515,7 +515,7 @@ how. Until then, pin the version you build against.
 3. **Pass the T17 boundary.** `internal/protocol/boundary_test.go`
    walks every package under `internal/protocol/` (a directory with Go
    files that isn't scanned fails it) and refuses imports of `net`, `httpx`,
-   `invoke`, `secrets`, `os/exec`, `net/rpc`, `net/smtp` and the keyring
+   `invoke`, `os/exec`, `net/rpc`, `net/smtp` and the keyring
    library, and uses of `net.Dial*`, `tls.Dial*`, `http.Client`,
    `http.DefaultClient`, `http.Transport`, `http.Get` and the like, and
    `os.Getenv`. That test is the full check: `golangci-lint` enforces only

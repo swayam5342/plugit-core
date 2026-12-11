@@ -142,8 +142,9 @@ creds := core.OAuthCredentials(core.OAuthConfig{
 })
 ```
 
-The `device_code` flow also needs a `DeviceURL` and a `RefreshStore`, which
-keeps the refresh token. Its `Refresh` must be atomic across processes
+The `device_code` flow also needs `OAuthConfig.DeviceURL` and
+`OAuthConfig.Store`, a `RefreshStore` that keeps the refresh token. Its
+`Refresh` must be atomic across processes
 (ARCHITECTURE.md §2 has the contract). `core.StartDeviceSignIn` runs the
 sign-in.
 
