@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // jsonMarkers reads a JSON body's GraphQL and JSON-RPC markers without

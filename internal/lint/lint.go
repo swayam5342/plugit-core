@@ -14,12 +14,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/internal/tokens"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/internal/tokens"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // Budget thresholds for L010 (also shown by the picker).

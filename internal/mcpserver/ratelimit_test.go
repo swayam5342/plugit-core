@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/policy"
 )
 
 func limiter(n int) *policy.Limiter {

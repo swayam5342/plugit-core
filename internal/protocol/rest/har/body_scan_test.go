@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // TestJSONMarkers: the scanner-only GraphQL and JSON-RPC checks keep the

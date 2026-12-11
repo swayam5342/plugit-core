@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // allocDuring runs f and returns how much TotalAlloc grew.

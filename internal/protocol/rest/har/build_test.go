@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // toolsDoc exercises every tool shape Build makes.

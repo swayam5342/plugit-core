@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // REST serves REST tools. Target carries the fixed params and user agent;

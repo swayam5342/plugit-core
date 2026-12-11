@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func tool(method, path, name string, tags ...string) model.Tool {

@@ -9,7 +9,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // FuzzScrubIdempotent, for a fixed endpoint:

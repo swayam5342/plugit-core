@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // protocolSites is every function in this package that branches on a
@@ -17,7 +17,7 @@ var protocolSites = map[string]struct {
 	Neutral string                               // why a boolean branch is safe
 	Check   func(t *testing.T, p model.Protocol) // nil only when Neutral != ""
 }{
-	"core/internal/schema/schema.go:Prepare": {Neutral: "only REST tools have a request body to copy and flatten into parameters"},
+	"internal/schema/schema.go:Prepare": {Neutral: "only REST tools have a request body to copy and flatten into parameters"},
 }
 
 func TestProtocolSites(t *testing.T) {

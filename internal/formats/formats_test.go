@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/har"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/har"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func readFixture(t *testing.T, path string) []byte {
@@ -41,7 +41,7 @@ func TestOrderedNames(t *testing.T) {
 
 // formatsDir holds one folder of detection fixtures per format, named by
 // Format.Name().
-const formatsDir = "../../../testdata/formats"
+const formatsDir = "../../testdata/formats"
 
 // formatFixtures reads every file in testdata/formats/<name>/.
 func formatFixtures(t *testing.T, name string) map[string][]byte {
@@ -100,10 +100,10 @@ func TestOrderedPairwiseDetection(t *testing.T) {
 		}
 	}
 	extra := map[string]string{
-		"../../../testdata/specs/petstore3.json":                         "openapi",
-		"../../../testdata/hostile/graphql/poisoned-description.graphql": "graphql-sdl",
+		"../../testdata/specs/petstore3.json":                         "openapi",
+		"../../testdata/hostile/graphql/poisoned-description.graphql": "graphql-sdl",
 	}
-	hostile, err := filepath.Glob("../../../testdata/hostile/*.yaml")
+	hostile, err := filepath.Glob("../../testdata/hostile/*.yaml")
 	if err != nil || len(hostile) == 0 {
 		t.Fatalf("globbing hostile REST fixtures: %v (%d found)", err, len(hostile))
 	}

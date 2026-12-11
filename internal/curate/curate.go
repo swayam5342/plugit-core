@@ -9,9 +9,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // ErrNameConflict means the final tool names clash or don't fit.

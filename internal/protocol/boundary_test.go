@@ -34,7 +34,7 @@ func TestProtocolBoundaryCoversEveryDir(t *testing.T) {
 		{"http get", "package x\nimport \"net/http\"\nvar _ = http.Get\n", true},
 		{"dot import", "package x\nimport . \"net/http\"\nvar _ = DefaultClient\n", true},
 		{"net import", "package x\nimport \"net\"\nvar _ = net.Dial\n", true},
-		{"httpx import", "package x\nimport _ \"github.com/swayam5342/plugit/core/internal/httpx\"\n", true},
+		{"httpx import", "package x\nimport _ \"github.com/swayam5342/plugit-core/internal/httpx\"\n", true},
 		{"secrets import", "package x\nimport _ \"github.com/swayam5342/plugit/internal/secrets\"\n", true},
 		// The second import's real package name may differ; http still names net/http.
 		{"colliding import name", "package x\nimport (\n\t\"net/http\"\n\t\"example.com/foo/http\"\n)\nvar _ = http.DefaultClient\n", true},
@@ -44,7 +44,7 @@ func TestProtocolBoundaryCoversEveryDir(t *testing.T) {
 		{"tls dial with dialer", "package x\nimport \"crypto/tls\"\nvar _ = tls.DialWithDialer\n", true},
 		{"net/rpc import", "package x\nimport _ \"net/rpc\"\n", true},
 		{"net/smtp import", "package x\nimport _ \"net/smtp\"\n", true},
-		{"invoke import", "package x\nimport _ \"github.com/swayam5342/plugit/core/internal/invoke\"\n", true},
+		{"invoke import", "package x\nimport _ \"github.com/swayam5342/plugit-core/internal/invoke\"\n", true},
 		{"os/exec import", "package x\nimport _ \"os/exec\"\n", true},
 		{"keyring import", "package x\nimport _ \"github.com/zalando/go-keyring\"\n", true},
 		{"getenv", "package x\nimport \"os\"\nvar _ = os.Getenv\n", true},
@@ -129,9 +129,9 @@ func scanProtocolTree(t *testing.T) (scanned, withGo map[string]bool, violations
 var (
 	bannedImports = map[string]string{
 		"net": "a protocol must not dial; invoke owns the dialer in core/internal/httpx",
-		"github.com/swayam5342/plugit/core/internal/httpx":  "a protocol must not call httpx; invoke makes the one call",
+		"github.com/swayam5342/plugit-core/internal/httpx":  "a protocol must not call httpx; invoke makes the one call",
 		"github.com/swayam5342/plugit/internal/secrets":     "a protocol must not resolve a secret; invoke attaches credentials",
-		"github.com/swayam5342/plugit/core/internal/invoke": "a protocol must not call invoke; invoke calls the protocol",
+		"github.com/swayam5342/plugit-core/internal/invoke": "a protocol must not call invoke; invoke calls the protocol",
 		"net/rpc":                       "a protocol must not open its own connection; invoke makes the one call",
 		"net/smtp":                      "a protocol must not open its own connection; invoke makes the one call",
 		"os/exec":                       "a protocol must not run a process (a credential helper or a dialer); invoke owns the call",

@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/naming"
 )
 
 // errBuild marks a request that cannot be built or credentialed.

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // nonZero returns a non-zero value of t that stays non-empty after

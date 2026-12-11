@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"regexp"
 
-	"github.com/swayam5342/plugit/core"
+	"github.com/swayam5342/plugit-core"
 )
 
 // TenantConfig is one tenant: its API description, which tools it serves,

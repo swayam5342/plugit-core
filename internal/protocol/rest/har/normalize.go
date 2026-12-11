@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/origin"
-	"github.com/swayam5342/plugit/core/internal/schema"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/origin"
+	"github.com/swayam5342/plugit-core/internal/schema"
 )
 
 const (

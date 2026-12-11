@@ -10,7 +10,7 @@ import (
 	"github.com/vektah/gqlparser/v2/ast"
 	"github.com/vektah/gqlparser/v2/parser"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // Format names (SPEC §3.5 P4).

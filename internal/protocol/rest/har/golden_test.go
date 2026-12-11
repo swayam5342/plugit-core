@@ -9,15 +9,15 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 var update = flag.Bool("update", false, "rewrite the HAR golden files")
 
-const goldenDir = "../../../../../testdata/golden/har"
+const goldenDir = "../../../../testdata/golden/har"
 
 // listing renders a manifest in the openapi golden's tool-listing format:
 // a header, then one line per tool (key, name, safety, params, issues).
@@ -84,7 +84,7 @@ func TestHARGolden(t *testing.T) {
 				t.Fatalf("reading golden (run with -update to create it): %v", err)
 			}
 			if !bytes.Equal(got, bytes.ReplaceAll(want, []byte("\r\n"), []byte("\n"))) {
-				t.Errorf("%s differs from golden; run `go test ./core/internal/protocol/rest/har -run HARGolden -update` and review the diff\n%s", path, got)
+				t.Errorf("%s differs from golden; run `go test ./internal/protocol/rest/har -run HARGolden -update` and review the diff\n%s", path, got)
 			}
 		})
 	}

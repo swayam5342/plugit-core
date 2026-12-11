@@ -8,8 +8,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 const attachSecret = "test-token-123"

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/httpx"
 )
 
 const petJSON = `{"openapi":"3.0.3","info":{"title":"t","version":"1"},"paths":{}}`

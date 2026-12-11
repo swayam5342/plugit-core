@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // manifestOf is a HAR manifest: renames are a HAR re-template (SPEC P3/N4).

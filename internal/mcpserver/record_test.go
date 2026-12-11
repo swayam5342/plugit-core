@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/invoke"
-	"github.com/swayam5342/plugit/core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/invoke"
+	"github.com/swayam5342/plugit-core/internal/policy"
 )
 
 type recorded struct {

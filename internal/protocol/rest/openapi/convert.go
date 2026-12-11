@@ -9,10 +9,10 @@ import (
 	"github.com/pb33f/go-yaml"
 	"github.com/pb33f/libopenapi/datamodel/high/base"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 type converter struct {

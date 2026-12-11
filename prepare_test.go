@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/swayam5342/plugit/core"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // A tool that went through Prepare and back into a manifest serves exactly

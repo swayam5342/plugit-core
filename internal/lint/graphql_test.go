@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/model"
 )
 
-const gqlHostile = "../../../testdata/hostile/graphql/"
+const gqlHostile = "../../testdata/hostile/graphql/"
 
 // gqlManifest builds the GraphQL manifest of sdl, as the isolate child does.
 func gqlManifest(t *testing.T, sdl string, opts ingest.Options) *model.Manifest {

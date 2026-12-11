@@ -14,8 +14,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit/core"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // countEnv names a file each parse child appends a line to, so a test can

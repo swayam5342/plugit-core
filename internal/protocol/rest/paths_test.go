@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/postman"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/postman"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // These tests drive both REST parsers with the same hostile paths, so they

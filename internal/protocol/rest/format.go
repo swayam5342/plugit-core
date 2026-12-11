@@ -3,11 +3,11 @@ package rest
 import (
 	"log/slog"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/har"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/postman"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/har"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/postman"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // restOptions maps the protocol-neutral ingest options onto the options the

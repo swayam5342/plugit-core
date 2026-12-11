@@ -9,8 +9,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
 )
 
 const httpToken = "test-token-123-http-not-real"

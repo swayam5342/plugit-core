@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/redact"
 )
 
 // Credential types. They match the config auth types (SPEC §3.6); oauth2

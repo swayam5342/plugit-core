@@ -23,8 +23,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/naming"
 )
 
 // Flow is an OAuth grant plugit supports.

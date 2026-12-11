@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/jsonpick"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/jsonpick"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // These tests exercise the whole invoke pipeline (Encode → attachAuth →

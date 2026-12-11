@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
 )
 
 const (
-	formatsDir = "../../../../../testdata/formats"
-	hostileDir = "../../../../../testdata/hostile/har"
+	formatsDir = "../../../../testdata/formats"
+	hostileDir = "../../../../testdata/hostile/har"
 )
 
 func readFixture(t *testing.T, path string) []byte {

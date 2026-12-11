@@ -12,8 +12,8 @@ import (
 
 	"github.com/pb33f/go-yaml"
 
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func addSeeds(f *testing.F) {

@@ -22,7 +22,7 @@ const RaceEnabled = raceEnabled
 const MaxWarnings = maxWarnings
 
 // SpecsDir holds the pinned public specs and SOURCES.md.
-const SpecsDir = "../../../../testdata/specs"
+const SpecsDir = "../../../testdata/specs"
 
 // GitHubSDLFile is the pinned GitHub GraphQL SDL (gzip).
 const GitHubSDLFile = "github.graphql.gz"

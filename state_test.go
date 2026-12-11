@@ -14,8 +14,11 @@ import (
 )
 
 // stateRoots are the trees behind the facade, from the module root: core
-// (core, core/model and the library under core/internal).
-var stateRoots = []string{"core"}
+// (core, model and the library under internal).
+var stateRoots = []string{"."}
+
+// stateSkip are the trees under a stateRoot that aren't behind the facade.
+var stateSkip = []string{"testdata", "examples", "internal/archtest"}
 
 // allowedCalls are the initializers that build an immutable value once.
 var allowedCalls = map[string]bool{
@@ -23,9 +26,9 @@ var allowedCalls = map[string]bool{
 	"regexp.MustCompile":    true,                              // a compiled regexp is safe for concurrent use and never changes
 	"netip.MustParsePrefix": true, "netip.MustParseAddr": true, // values
 	"sync.OnceValue": true, "sync.OnceValues": true, "sync.OnceFunc": true, // computed once, then read-only
-	"core/internal/httpx.mustPrefixes":        true, // parses constant CIDRs into a slice never written after
-	"core/internal/lint.wordSet":              true, // builds a set from a constant word list
-	"core/internal/mcpserver.json.RawMessage": true, // confirmSchema: a conversion of a constant, bytes no code writes
+	"internal/httpx.mustPrefixes":        true, // parses constant CIDRs into a slice never written after
+	"internal/lint.wordSet":              true, // builds a set from a constant word list
+	"internal/mcpserver.json.RawMessage": true, // confirmSchema: a conversion of a constant, bytes no code writes
 }
 
 // TestNoPackageLevelMutableState (facade checklist g): nothing behind the
@@ -53,12 +56,15 @@ var allowedCalls = map[string]bool{
 // escape check if a stateRoots package ever passes a package var to code
 // that writes it (none does today).
 func TestNoPackageLevelMutableState(t *testing.T) {
-	root := ".."
+	root := "."
 	fset := token.NewFileSet()
 	var problems []string
 	for _, sr := range stateRoots {
 		dirs := map[string][]*ast.File{}
 		err := filepath.WalkDir(filepath.Join(root, sr), func(path string, d fs.DirEntry, err error) error {
+			if err == nil && d.IsDir() && slices.Contains(stateSkip, filepath.ToSlash(path)) {
+				return fs.SkipDir
+			}
 			if err != nil || d.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 				return err
 			}

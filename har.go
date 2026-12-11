@@ -4,8 +4,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/har"
-	"github.com/swayam5342/plugit/core/internal/spec"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/har"
+	"github.com/swayam5342/plugit-core/internal/spec"
 )
 
 // LatestHARTemplating is the newest HAR path-templating version

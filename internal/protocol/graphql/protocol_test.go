@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 const userDoc = "query PlugIt_user($id: ID!, $orgLogin: String) { user(id: $id, orgLogin: $orgLogin) { id name } }"

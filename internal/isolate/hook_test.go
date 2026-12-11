@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // TestMain calls the hook first, so the test binary re-executed with
 // ChildArg, exactly as a host binary is, is a parse child.
 func TestHookTestBinary(t *testing.T) {
-	data, err := os.ReadFile(filepath.Join("..", "..", "..", "testdata", "specs", "petstore3.json"))
+	data, err := os.ReadFile(filepath.Join("..", "..", "testdata", "specs", "petstore3.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

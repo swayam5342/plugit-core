@@ -3,8 +3,8 @@ package restutil
 import (
 	"fmt"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // Collector gathers one tool's import issues, cleaned and deduplicated, in

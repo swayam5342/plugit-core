@@ -4,9 +4,9 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
-	"github.com/swayam5342/plugit/core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/internal/redact"
 )
 
 // testDeps builds what New requires for a REST target the way serve and run

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func p(name string, in model.Location, required bool, schema string) model.Param {

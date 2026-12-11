@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // protocolSites is every function in this package that branches on a
@@ -20,12 +20,12 @@ var protocolSites = map[string]struct {
 	Neutral string                               // why a boolean branch is safe
 	Check   func(t *testing.T, p model.Protocol) // nil only when Neutral != ""
 }{
-	"core/protocol.go:resolveProto": {Check: checkResolveProto},
-	"core/protocol.go:Describe":     {Check: checkDescribe},
-	"core/server.go:build":          {Check: checkBuild},
-	"core/invoke.go:listedJSON":     {Neutral: "only a REST tool has a request body to drop when every body field is hidden; a tool of any other protocol has no HTTP op and keeps its params as they are"},
-	"core/server.go:overrideDocs":   {Neutral: "only a GraphQL manifest has response-field documents compiled at Load; any other has none to swap in (build refuses an unbuilt protocol before it runs)"},
-	"core/server.go:serveTools":     {Neutral: "a GraphQL tool gets its compiled document and no result picker; every other tool gets the REST picker (build refuses an unbuilt protocol before it runs)"},
+	"protocol.go:resolveProto": {Check: checkResolveProto},
+	"protocol.go:Describe":     {Check: checkDescribe},
+	"server.go:build":          {Check: checkBuild},
+	"invoke.go:listedJSON":     {Neutral: "only a REST tool has a request body to drop when every body field is hidden; a tool of any other protocol has no HTTP op and keeps its params as they are"},
+	"server.go:overrideDocs":   {Neutral: "only a GraphQL manifest has response-field documents compiled at Load; any other has none to swap in (build refuses an unbuilt protocol before it runs)"},
+	"server.go:serveTools":     {Neutral: "a GraphQL tool gets its compiled document and no result picker; every other tool gets the REST picker (build refuses an unbuilt protocol before it runs)"},
 }
 
 // protoFixtures is one tool per protocol in the P3 table, and whether this

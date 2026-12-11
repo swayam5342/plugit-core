@@ -17,23 +17,23 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")
 
 const (
-	specsDir         = "../../../testdata/specs"
-	formatsDir       = "../../../testdata/formats"
-	toolsListGolden  = "../../../testdata/golden/toolslist"
+	specsDir         = "../../testdata/specs"
+	formatsDir       = "../../testdata/formats"
+	toolsListGolden  = "../../testdata/golden/toolslist"
 	restEndpoint     = "https://rest.example.test"
 	graphqlEndpoint  = "https://graphql.example.test/graphql"
 	toolsListRefresh = "go test ./internal/mcpserver -run ToolsListGolden -update"

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 var getMe = model.Tool{Key: "GET /me", Name: "getMe", HTTP: &model.HTTPOp{Method: "GET", Path: "/me"}, Params: []model.Param{

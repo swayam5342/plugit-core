@@ -17,13 +17,13 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/invoke"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest"
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/invoke"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 const secret = "test-token-123"

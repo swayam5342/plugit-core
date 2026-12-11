@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // The test binary doubles as the child process: the hook comes first, as in
@@ -375,7 +375,7 @@ func (p poison) Read([]byte) (int, error) {
 // An SDL source parsed through the real child comes back as a GraphQL
 // manifest, built with the caller's selection caps.
 func TestParseGraphQLSDLThroughChild(t *testing.T) {
-	data, err := os.ReadFile("../../../testdata/formats/graphql-sdl/user.graphql")
+	data, err := os.ReadFile("../../testdata/formats/graphql-sdl/user.graphql")
 	if err != nil {
 		t.Fatal(err)
 	}

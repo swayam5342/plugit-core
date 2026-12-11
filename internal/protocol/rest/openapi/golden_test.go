@@ -15,16 +15,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")
 
-const specsDir = "../../../../../testdata/specs"
+const specsDir = "../../../../testdata/specs"
 
 // goldenDir holds the golden outputs; -update rewrites them in place.
-const goldenDir = "../../../../../testdata/golden/openapi"
+const goldenDir = "../../../../testdata/golden/openapi"
 
 // loadSpec reads a pinned spec, gunzipping *.gz, and checks its SHA-256
 // against SOURCES.md.

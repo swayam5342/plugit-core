@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // allocOf is the TotalAlloc growth of fn.

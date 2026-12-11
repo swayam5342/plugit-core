@@ -12,9 +12,9 @@ import (
 	"github.com/vektah/gqlparser/v2"
 	"github.com/vektah/gqlparser/v2/validator/rules"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func build(t *testing.T, sdl string, opts ingest.Options) *model.Manifest {
@@ -347,7 +347,7 @@ func TestBuildNilSchema(t *testing.T) {
 	}
 }
 
-const hostileDir = "../../../../testdata/hostile/graphql"
+const hostileDir = "../../../testdata/hostile/graphql"
 
 // The other naming.Hidden branches reach GraphQL issues too: an HTML
 // comment alone and a control character alone, and neither reaches the model.

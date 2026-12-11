@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // A shapes document over maxShapesBytes is refused before any decode, with

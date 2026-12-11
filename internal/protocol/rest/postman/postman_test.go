@@ -7,14 +7,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // petsCollection is the shared Postman fixture (the openapi package's
 // tests use it too).
 func petsCollection(t *testing.T) string {
 	t.Helper()
-	b, err := os.ReadFile("../../../../../testdata/formats/postman/pets.postman.json")
+	b, err := os.ReadFile("../../../../testdata/formats/postman/pets.postman.json")
 	if err != nil {
 		t.Fatalf("reading the pets collection: %v", err)
 	}

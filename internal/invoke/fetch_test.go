@@ -13,8 +13,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/redact"
 )
 
 // Fetch is the credentialed one-off request seam (plugit add --introspect):

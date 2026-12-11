@@ -5,8 +5,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // Arguments come from the model: whatever JSON they are, encoding a form

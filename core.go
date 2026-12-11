@@ -26,16 +26,16 @@ package core
 import (
 	"errors"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/invoke"
-	"github.com/swayam5342/plugit/core/internal/isolate"
-	"github.com/swayam5342/plugit/core/internal/oauth"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/har"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/internal/spec"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/invoke"
+	"github.com/swayam5342/plugit-core/internal/isolate"
+	"github.com/swayam5342/plugit-core/internal/oauth"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/har"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/internal/spec"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // IsParseChild reports whether this process was started by Load as a parse

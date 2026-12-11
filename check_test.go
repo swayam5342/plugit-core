@@ -10,15 +10,15 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/formats"
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/jsonpick"
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/internal/tokens"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/formats"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/jsonpick"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/internal/tokens"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // errText is err's message, or "" for nil.
@@ -158,7 +158,7 @@ func TestCheckHARParams(t *testing.T) {
 // token estimate (EstimateTokens is their sum) and the display format; and
 // a mode lists what the server lists ("" is read-only).
 func TestToolDisplayMatchesLibrary(t *testing.T) {
-	data, err := os.ReadFile(filepath.Join("..", "testdata", "specs", "petstore3.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "specs", "petstore3.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

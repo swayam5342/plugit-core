@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // scrubMarker prefixes every fuzzed value FuzzScrubNoValues plants; the

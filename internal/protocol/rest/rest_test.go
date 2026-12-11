@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func mustURL(t *testing.T, s string) *url.URL {

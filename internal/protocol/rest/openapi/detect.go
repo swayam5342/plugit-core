@@ -3,7 +3,7 @@ package openapi
 import (
 	"bytes"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // rootKeys are the top-level keys that mark an OpenAPI 3.x or Swagger 2.0

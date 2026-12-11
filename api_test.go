@@ -22,9 +22,9 @@ import (
 )
 
 const (
-	module    = "github.com/swayam5342/plugit"
-	corePath  = module + "/core"
-	modelPath = module + "/core/model"
+	module    = "github.com/swayam5342/plugit-core"
+	corePath  = module
+	modelPath = module + "/model"
 )
 
 // exportData runs `go list -export -deps` on patterns from the module root:
@@ -38,7 +38,7 @@ func exportData(t *testing.T, patterns ...string) map[string]string {
 		goBin = filepath.Join(r, "bin", "go")
 	}
 	cmd := exec.CommandContext(t.Context(), goBin, append([]string{"list", "-export", "-deps", "-json=ImportPath,Export"}, patterns...)...) // #nosec G204 -- the test's toolchain and fixed patterns
-	cmd.Dir = ".."
+	cmd.Dir = "."
 	raw, err := cmd.Output()
 	if err != nil {
 		var ee *exec.ExitError
@@ -70,7 +70,7 @@ func gcImporter(fset *token.FileSet, exports map[string]string) types.Importer {
 // facade imports package core (and core/model) from export data.
 func facade(t *testing.T) (core, model *types.Package) {
 	t.Helper()
-	imp := gcImporter(token.NewFileSet(), exportData(t, "./core"))
+	imp := gcImporter(token.NewFileSet(), exportData(t, "."))
 	core, err := imp.Import(corePath)
 	if err != nil {
 		t.Fatal(err)
@@ -326,7 +326,7 @@ func TestSurfaceCoversEveryExport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	patterns := []string{"./core"}
+	patterns := []string{"."}
 	for _, is := range f.Imports {
 		p, _ := strconv.Unquote(is.Path.Value)
 		if banned(p) {

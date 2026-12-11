@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 type embedderCreds struct{}
@@ -60,7 +60,7 @@ func embedderMain() {
 func TestSurface(t *testing.T) {
 	_ = embedderMain
 	ctx := t.Context()
-	data, err := os.ReadFile(filepath.Join("..", "testdata", "specs", "petstore3.json"))
+	data, err := os.ReadFile(filepath.Join("testdata", "specs", "petstore3.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -217,7 +217,7 @@ func TestSurface(t *testing.T) {
 // document it saves.
 func surfaceHAR(t *testing.T) {
 	ctx := t.Context()
-	src := filepath.Join("..", "testdata", "formats", "har", "multi-origin.har")
+	src := filepath.Join("testdata", "formats", "har", "multi-origin.har")
 	data, _, err := core.FetchSpec(ctx, src, core.NetworkOptions{MaxSpecBytes: core.MaxSpecBytes(src, "har")})
 	if err != nil || errors.Is(err, core.ErrSpecTooLarge) {
 		t.Fatal(err)

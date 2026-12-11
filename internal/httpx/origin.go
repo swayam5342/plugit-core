@@ -3,7 +3,7 @@ package httpx
 import (
 	"net/url"
 
-	"github.com/swayam5342/plugit/core/internal/origin"
+	"github.com/swayam5342/plugit-core/internal/origin"
 )
 
 // Origin returns u's origin as scheme://host:port, lowercased, with the

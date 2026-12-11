@@ -11,16 +11,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/isolate"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/isolate"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")
 
 // goldenDir holds the GraphQL golden files.
-const goldenDir = "../../../../testdata/golden/graphql"
+const goldenDir = "../../../testdata/golden/graphql"
 
 // The test binary doubles as the isolate parse child, so ingest here runs
 // through the same child path as plugit add and sync.
@@ -138,7 +138,7 @@ func TestGitHubSDLGolden(t *testing.T) {
 // goes through the real isolate child: the child never crashes or hangs, and
 // the outcome is a manifest or a GraphQL "unsupported" error.
 func TestHostileFixturesThroughChild(t *testing.T) {
-	files, err := filepath.Glob("../../../../testdata/hostile/graphql/*.graphql")
+	files, err := filepath.Glob("../../../testdata/hostile/graphql/*.graphql")
 	if err != nil || len(files) < 4 {
 		t.Fatalf("hostile GraphQL fixtures: %v (%d found)", err, len(files))
 	}

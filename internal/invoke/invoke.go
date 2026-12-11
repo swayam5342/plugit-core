@@ -16,11 +16,11 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/jsonpick"
-	"github.com/swayam5342/plugit/core/internal/protocol"
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/jsonpick"
+	"github.com/swayam5342/plugit-core/internal/protocol"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // Deps is everything one serve process needs to make calls. It is built once

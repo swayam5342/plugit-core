@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 func tl(method, path, name, desc string) model.Tool {
@@ -237,7 +237,7 @@ func TestL007Credentials(t *testing.T) {
 // The L007 suite: every tool in every poisoned fixture is caught (SPEC M4
 // exit criterion).
 func TestL007PoisonedFixtures(t *testing.T) {
-	for _, path := range []string{"../../../testdata/hostile/poisoned-description.yaml", "../../../testdata/hostile/lint/poisoned-instructions.yaml"} {
+	for _, path := range []string{"../../testdata/hostile/poisoned-description.yaml", "../../testdata/hostile/lint/poisoned-instructions.yaml"} {
 		t.Run(filepath.Base(path), func(t *testing.T) {
 			data, err := os.ReadFile(path)
 			if err != nil {

@@ -11,11 +11,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
-const hostileDir = "../../../../../testdata/hostile"
+const hostileDir = "../../../../testdata/hostile"
 
 var hostileCases = map[string]func(t *testing.T, data []byte){
 	"remote-ref.yaml": func(t *testing.T, data []byte) {

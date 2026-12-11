@@ -13,8 +13,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // errShapes is a shapes document that doesn't decode strictly. It never

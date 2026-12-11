@@ -7,8 +7,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/redact"
 )
 
 // ErrSecretInResponse means a Fetch response body carried a secret in play,

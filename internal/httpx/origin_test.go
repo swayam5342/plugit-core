@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/origin"
+	"github.com/swayam5342/plugit-core/internal/origin"
 )
 
 // TestOriginMatchesHTTPX pins that the T8 rule lives in one place:

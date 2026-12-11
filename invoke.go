@@ -10,12 +10,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/invoke"
-	"github.com/swayam5342/plugit/core/internal/mcpserver"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/redact"
-	"github.com/swayam5342/plugit/core/internal/schema"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/invoke"
+	"github.com/swayam5342/plugit-core/internal/mcpserver"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/redact"
+	"github.com/swayam5342/plugit-core/internal/schema"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // CallResult is one call's outcome as the model would see it: Text is

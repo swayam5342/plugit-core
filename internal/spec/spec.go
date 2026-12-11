@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/httpx"
 )
 
 // Default limits for loading a spec.

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // protocolSites is every function in this package that branches on a
@@ -17,7 +17,7 @@ var protocolSites = map[string]struct {
 	Neutral string                               // why a boolean branch is safe
 	Check   func(t *testing.T, p model.Protocol) // nil only when Neutral != ""
 }{
-	"core/internal/naming/naming.go:AssignInOrder": {Neutral: "falls back to method_path only when a candidate has no OperationID; GraphQL passes the root field as OperationID, and no format produces gRPC tools in this build (M11 must pass one)"},
+	"internal/naming/naming.go:AssignInOrder": {Neutral: "falls back to method_path only when a candidate has no OperationID; GraphQL passes the root field as OperationID, and no format produces gRPC tools in this build (M11 must pass one)"},
 }
 
 func TestProtocolSites(t *testing.T) {

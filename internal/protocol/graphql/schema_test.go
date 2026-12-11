@@ -14,7 +14,7 @@ import (
 )
 
 // fixtureDir holds the per-format detection fixtures shared with other packages.
-const fixtureDir = "../../../../testdata/formats"
+const fixtureDir = "../../../testdata/formats"
 
 func readFixture(t *testing.T, name string) []byte {
 	t.Helper()

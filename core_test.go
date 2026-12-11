@@ -20,17 +20,17 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit/core"
-	"github.com/swayam5342/plugit/core/internal/httpx"
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/isolate"
-	"github.com/swayam5342/plugit/core/internal/oauth"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/internal/protocol/graphql"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/har"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/openapi"
-	"github.com/swayam5342/plugit/core/internal/spec"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core"
+	"github.com/swayam5342/plugit-core/internal/httpx"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/isolate"
+	"github.com/swayam5342/plugit-core/internal/oauth"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/internal/protocol/graphql"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/har"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/openapi"
+	"github.com/swayam5342/plugit-core/internal/spec"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // countEnv names a file each parse child appends a line to, so a test can
@@ -59,7 +59,7 @@ func TestMain(m *testing.M) {
 
 func petstore(t *testing.T) []byte {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "testdata", "specs", "petstore3.json"))
+	b, err := os.ReadFile(filepath.Join("testdata", "specs", "petstore3.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -287,7 +287,7 @@ func TestServeStdioToolsListMatchesGolden(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := os.ReadFile(filepath.Join("..", "testdata", "golden", "toolslist", "petstore3.json"))
+	want, err := os.ReadFile(filepath.Join("testdata", "golden", "toolslist", "petstore3.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -561,7 +561,7 @@ func TestFacadeErrorsMatchInternal(t *testing.T) {
 		}, nil},
 		{"invalid policy", core.ErrInvalidPolicy, policy.ErrInvalid, func() error { return core.CheckMode("yolo") }, nil},
 		{"spec too large", core.ErrSpecTooLarge, spec.ErrTooLarge, func() error {
-			_, _, err := core.FetchSpec(ctx, filepath.Join("..", "testdata", "specs", "petstore3.json"), core.NetworkOptions{MaxSpecBytes: 4})
+			_, _, err := core.FetchSpec(ctx, filepath.Join("testdata", "specs", "petstore3.json"), core.NetworkOptions{MaxSpecBytes: 4})
 			return err
 		}, specErrs},
 		{"private address", core.ErrPrivateAddress, httpx.ErrBlockedAddress, func() error {

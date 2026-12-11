@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // protocolSites is every function in this package that branches on a
@@ -17,12 +17,12 @@ var protocolSites = map[string]struct {
 	Neutral string                               // why a boolean branch is safe
 	Check   func(t *testing.T, p model.Protocol) // nil only when Neutral != ""
 }{
-	"core/internal/curate/diff.go:Diff":             {Neutral: "field errors come only from a GraphQL manifest's compiled response_fields; other manifests have none"},
-	"core/internal/curate/diff.go:differences":      {Neutral: "diffs the REST request body and the GraphQL document, the op-shape parts that exist in this build; no format produces gRPC tools, so sync never diffs one (M11 must add the GRPCOp comparison with its ingest)"},
-	"core/internal/curate/diff.go:httpBody":         {Neutral: "only REST tools have a request body; the others report none"},
-	"core/internal/curate/diff.go:restKeys":         {Check: checkRestKeys},
-	"core/internal/curate/diff.go:retemplated":      {Neutral: "called only with the keys restKeys kept: REST tools whose key has a path"},
-	"core/internal/curate/curate.go:matchesFilters": {Neutral: "a toolset's methods: filter matches a REST key's method; config.API.validateToolset refuses methods: for every protocol without MethodsFilterAllowed, so no other protocol reaches it with one set"},
+	"internal/curate/diff.go:Diff":             {Neutral: "field errors come only from a GraphQL manifest's compiled response_fields; other manifests have none"},
+	"internal/curate/diff.go:differences":      {Neutral: "diffs the REST request body and the GraphQL document, the op-shape parts that exist in this build; no format produces gRPC tools, so sync never diffs one (M11 must add the GRPCOp comparison with its ingest)"},
+	"internal/curate/diff.go:httpBody":         {Neutral: "only REST tools have a request body; the others report none"},
+	"internal/curate/diff.go:restKeys":         {Check: checkRestKeys},
+	"internal/curate/diff.go:retemplated":      {Neutral: "called only with the keys restKeys kept: REST tools whose key has a path"},
+	"internal/curate/curate.go:matchesFilters": {Neutral: "a toolset's methods: filter matches a REST key's method; config.API.validateToolset refuses methods: for every protocol without MethodsFilterAllowed, so no other protocol reaches it with one set"},
 }
 
 func TestProtocolSites(t *testing.T) {

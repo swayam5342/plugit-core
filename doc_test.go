@@ -19,10 +19,10 @@ import (
 // `span` or a fenced block), so the English words "Load" or "Result"
 // don't satisfy it. Struct fields aren't checked.
 func TestArchitectureDocMentionsFacade(t *testing.T) {
-	doc := docCode(t, filepath.Join(moduleRootDir(t), "docs", "architecture.md"))
+	doc := docCode(t, filepath.Join(moduleRootDir(t), "ARCHITECTURE.md"))
 	for _, name := range coreExports(t) {
 		if !regexp.MustCompile(`\b` + regexp.QuoteMeta(name) + `\b`).MatchString(doc) {
-			t.Errorf("docs/architecture.md doesn't name core's %s in code: describe it there", name)
+			t.Errorf("ARCHITECTURE.md doesn't name core's %s in code: describe it there", name)
 		}
 	}
 }

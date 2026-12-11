@@ -10,7 +10,7 @@ import (
 // OpenAPI parser must reject it.
 func petsCollection(tb testing.TB) []byte {
 	tb.Helper()
-	b, err := os.ReadFile("../../../../../testdata/formats/postman/pets.postman.json")
+	b, err := os.ReadFile("../../../../testdata/formats/postman/pets.postman.json")
 	if err != nil {
 		tb.Fatalf("reading the pets collection: %v", err)
 	}

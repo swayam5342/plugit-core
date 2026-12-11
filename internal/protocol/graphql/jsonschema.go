@@ -9,7 +9,7 @@ import (
 
 	"github.com/vektah/gqlparser/v2/ast"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/naming"
 )
 
 // Limits on argument mapping. The input schema is untrusted (T18), so the

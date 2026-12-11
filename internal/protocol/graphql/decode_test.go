@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/internal/protocol"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/internal/protocol"
 )
 
 func decodeResp(status int, ct, body string, truncated bool) protocol.Result {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // harDoc wraps entries (JSON objects) in a HAR 1.2 log.

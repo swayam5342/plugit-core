@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
-	"github.com/swayam5342/plugit/core/internal/origin"
-	"github.com/swayam5342/plugit/core/internal/protocol/rest/restutil"
+	"github.com/swayam5342/plugit-core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/origin"
+	"github.com/swayam5342/plugit-core/internal/protocol/rest/restutil"
 )
 
 // ShapesVersion is the shapes document format version.

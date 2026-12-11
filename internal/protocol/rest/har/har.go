@@ -11,7 +11,7 @@ package har
 import (
 	"errors"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 const (

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/internal/curate"
-	"github.com/swayam5342/plugit/core/internal/policy"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/curate"
+	"github.com/swayam5342/plugit-core/internal/policy"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // protocolSites is every function in this package that branches on a
@@ -20,9 +20,9 @@ var protocolSites = map[string]struct {
 	Neutral string                               // why a boolean branch is safe
 	Check   func(t *testing.T, p model.Protocol) // nil only when Neutral != ""
 }{
-	"core/internal/lint/lint.go:missingDescription": {Check: checkLintMissingDescription},
-	"core/internal/lint/lint.go:writeName":          {Check: checkLintWriteName},
-	"core/internal/lint/lint.go:operation":          {Check: checkLintOperation},
+	"internal/lint/lint.go:missingDescription": {Check: checkLintMissingDescription},
+	"internal/lint/lint.go:writeName":          {Check: checkLintWriteName},
+	"internal/lint/lint.go:operation":          {Check: checkLintOperation},
 }
 
 // protoFixtures is one tool per protocol in the P3 table: read-only with a

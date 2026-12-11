@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/swayam5342/plugit/core/internal/ingest"
+	"github.com/swayam5342/plugit-core/internal/ingest"
 )
 
 // hostileValues are the values in secrets.har that secretToken doesn't

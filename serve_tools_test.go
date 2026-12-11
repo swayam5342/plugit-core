@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // A served GraphQL tool takes the toolset's override document, and its

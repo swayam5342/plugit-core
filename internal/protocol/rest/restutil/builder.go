@@ -9,8 +9,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/swayam5342/plugit/core/internal/naming"
-	"github.com/swayam5342/plugit/core/model"
+	"github.com/swayam5342/plugit-core/internal/naming"
+	"github.com/swayam5342/plugit-core/model"
 )
 
 // Builder accumulates a REST manifest while a parser walks its source. The
