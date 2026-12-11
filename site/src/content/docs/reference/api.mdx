@@ -1,0 +1,247 @@
+---
+title: API index
+description: Every exported name of core and model, grouped, one line each.
+sidebar:
+  order: 1
+---
+
+Every exported name of `core` and `model`, one line each. Each links to its Go documentation. A test keeps this page in step with the code: it fails when an export is missing here.
+
+## Loading
+
+Read an API description into a manifest. Parsing runs in the child, so the [hook](/start/install/) comes first.
+
+| Name | What it is |
+|---|---|
+| [`FetchSpec`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FetchSpec) | Read a spec from a file or an http(s) URL. |
+| [`MaxSpecBytes`](https://pkg.go.dev/github.com/swayam5342/plugit-core#MaxSpecBytes) | The FetchSpec size cap for a source. |
+| [`Load`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Load) | Parse a spec into a manifest, in the child process. |
+| [`LoadOptions`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LoadOptions) | Format, prefix, GraphQL and HAR settings, `Trusted`, `Runner`. |
+| [`LoadOptions.CacheKey`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LoadOptions.CacheKey) | A key for caching a manifest by the input's hash. |
+| [`LoadResult`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LoadResult) | The manifest, the snapshot to save and the advice. |
+| [`LoadResult.SnapshotFor`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LoadResult.SnapshotFor) | What to save as the snapshot of an input. |
+| [`ParseRunner`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ParseRunner) | How the parse child is started. |
+| [`IsParseChild`](https://pkg.go.dev/github.com/swayam5342/plugit-core#IsParseChild) | True in the parse child. Call it first in `main`. |
+| [`RunParseChild`](https://pkg.go.dev/github.com/swayam5342/plugit-core#RunParseChild) | Run the child. Exit with its code. |
+| [`FormatNames`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FormatNames) | The Format values for a protocol. |
+| [`LatestHARTemplating`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LatestHARTemplating) | The newest HAR path-templating version. |
+| [`MaxHARShapesBytes`](https://pkg.go.dev/github.com/swayam5342/plugit-core#MaxHARShapesBytes) | The largest HAR shapes document. |
+| [`ReadHARShapes`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ReadHARShapes) | Decode a HAR shapes document. |
+| [`HARShapes`](https://pkg.go.dev/github.com/swayam5342/plugit-core#HARShapes) | What a shapes document says about itself. |
+| [`HAROrigin`](https://pkg.go.dev/github.com/swayam5342/plugit-core#HAROrigin) | One origin a HAR survey saw. |
+| [`CheckHARParams`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckHARParams) | Check HAR param patterns. |
+| [`MaxNameLen`](https://pkg.go.dev/github.com/swayam5342/plugit-core#MaxNameLen) | The longest tool name. |
+| [`MaxDescription`](https://pkg.go.dev/github.com/swayam5342/plugit-core#MaxDescription) | The longest tool description, in runes. |
+
+## Selecting
+
+Pick the tools to serve and tune each one.
+
+| Name | What it is |
+|---|---|
+| [`Select`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Select) | Apply a selection to a manifest. |
+| [`Selection`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Selection) | Which tools to serve. |
+| [`Selected`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Selected) | The result of `Select`. |
+| [`Selected.Tools`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Selected.Tools) | The selected tools with final names. |
+| [`Selected.Missing`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Selected.Missing) | Selected keys the manifest no longer has. |
+| [`Override`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Override) | One tool's name, description, policy, rate limit and more. |
+| [`Policy`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Policy) | A per-tool policy. It can tighten the mode, never lift it. |
+| [`PolicyAllow`](https://pkg.go.dev/github.com/swayam5342/plugit-core#PolicyAllow) | Let the mode decide to allow. |
+| [`PolicyConfirm`](https://pkg.go.dev/github.com/swayam5342/plugit-core#PolicyConfirm) | Ask before each call. |
+| [`PolicyDeny`](https://pkg.go.dev/github.com/swayam5342/plugit-core#PolicyDeny) | Hide the tool and refuse calls. |
+| [`ValidToolName`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ValidToolName) | May a string be a tool name? |
+| [`Prepare`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Prepare) | A tool with the parameter list a server works from. |
+| [`InputSchema`](https://pkg.go.dev/github.com/swayam5342/plugit-core#InputSchema) | A tool's input JSON Schema. |
+
+## Serving
+
+Build a server and serve it.
+
+| Name | What it is |
+|---|---|
+| [`NewServer`](https://pkg.go.dev/github.com/swayam5342/plugit-core#NewServer) | Build a server from a `ServerConfig`. |
+| [`ServerConfig`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ServerConfig) | Manifest, selection, mode, endpoint, credentials and limits. |
+| [`Server`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server) | One MCP server. |
+| [`Server.ServeStdio`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.ServeStdio) | Serve one session over a reader and a writer. |
+| [`Server.ServeLoopback`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.ServeLoopback) | Serve HTTP on loopback with a bearer token. |
+| [`Server.Handler`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.Handler) | An `http.Handler` with no access control. See [Security: what's yours](/security/yours/). |
+| [`Server.Invoke`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.Invoke) | Make one call out of band. |
+| [`Server.Tools`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.Tools) | The tools the server lists, as the model sees them. |
+| [`Server.Close`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Server.Close) | Stop the server. |
+| [`ListenAddr`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ListenAddr) | Check and normalise a loopback address. |
+| [`Mode`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Mode) | A policy mode. |
+| [`ModeReadOnly`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ModeReadOnly) | Lists and runs read-only tools only. The default. |
+| [`ModeConfirmWrites`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ModeConfirmWrites) | Asks before each write. |
+| [`ModeFull`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ModeFull) | Runs every tool. |
+| [`ModeLists`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ModeLists) | Does a mode list a tool of a safety class? |
+| [`Decide`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Decide) | What a mode and policy do with a call. |
+| [`Decision`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Decision) | The answer of `Decide`. |
+| [`DecisionAllow`](https://pkg.go.dev/github.com/swayam5342/plugit-core#DecisionAllow) | Run the call. |
+| [`DecisionConfirm`](https://pkg.go.dev/github.com/swayam5342/plugit-core#DecisionConfirm) | Ask first. |
+| [`DecisionDeny`](https://pkg.go.dev/github.com/swayam5342/plugit-core#DecisionDeny) | Refuse the call. |
+| [`NetworkOptions`](https://pkg.go.dev/github.com/swayam5342/plugit-core#NetworkOptions) | Upstream network settings. The zero value is safe. |
+| [`Fixed`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Fixed) | A parameter the server sets on every call. |
+| [`InvokeOptions`](https://pkg.go.dev/github.com/swayam5342/plugit-core#InvokeOptions) | `Confirmed` and `Trace` for one `Invoke`. |
+| [`TracedRequest`](https://pkg.go.dev/github.com/swayam5342/plugit-core#TracedRequest) | An outgoing request with every secret masked. |
+| [`CallResult`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CallResult) | One call's outcome as the model sees it. |
+| [`Recorder`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Recorder) | Takes one record per call. |
+| [`Recorder.Record`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Recorder.Record) | Must not block the call. |
+| [`CallRecord`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CallRecord) | One redacted call record. |
+| [`Fetch`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Fetch) | One credentialed request that isn't a tool call. |
+| [`FetchOptions`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FetchOptions) | Endpoint, credentials, extra secrets and network settings. |
+| [`FetchResult`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FetchResult) | The body, whether it was cut, and the status. |
+
+## Credentials
+
+Where a server gets its credential.
+
+| Name | What it is |
+|---|---|
+| [`CredentialSource`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CredentialSource) | Supplies the credential. |
+| [`CredentialSource.Credential`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CredentialSource.Credential) | Called once per `NewServer` or `Fetch`. |
+| [`Credential`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Credential) | A resolved credential. |
+| [`Credential.Close`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Credential.Close) | Release what the source opened. |
+| [`OAuthCredentials`](https://pkg.go.dev/github.com/swayam5342/plugit-core#OAuthCredentials) | A source of OAuth access tokens. |
+| [`OAuthConfig`](https://pkg.go.dev/github.com/swayam5342/plugit-core#OAuthConfig) | An OAuth 2.0 client. |
+| [`RefreshStore`](https://pkg.go.dev/github.com/swayam5342/plugit-core#RefreshStore) | Keeps the device flow's refresh token. |
+| [`RefreshStore.Refresh`](https://pkg.go.dev/github.com/swayam5342/plugit-core#RefreshStore.Refresh) | Load, change and save atomically. |
+| [`StartDeviceSignIn`](https://pkg.go.dev/github.com/swayam5342/plugit-core#StartDeviceSignIn) | Start a device-flow sign-in. |
+| [`DeviceSignIn`](https://pkg.go.dev/github.com/swayam5342/plugit-core#DeviceSignIn) | The code and URL to show the user. |
+| [`DeviceSignIn.Wait`](https://pkg.go.dev/github.com/swayam5342/plugit-core#DeviceSignIn.Wait) | Poll until the user approves, denies or it expires. |
+| [`Redact`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Redact) | Mask secrets and token formats in a string. |
+| [`IsForbiddenHeader`](https://pkg.go.dev/github.com/swayam5342/plugit-core#IsForbiddenHeader) | Is it a header plugit sets itself? |
+| [`InsecureEndpoint`](https://pkg.go.dev/github.com/swayam5342/plugit-core#InsecureEndpoint) | Would a credential cross the network unencrypted? |
+
+## Checks
+
+Check your own settings first, and show tools safely.
+
+| Name | What it is |
+|---|---|
+| [`CheckMode`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckMode) | Is it a policy mode? |
+| [`CheckPolicy`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckPolicy) | Is it a policy? |
+| [`CheckRate`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckRate) | Is it a rate limit like `10/min`? |
+| [`CheckProtocol`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckProtocol) | Does this build serve the protocol? |
+| [`CheckResponseFields`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CheckResponseFields) | Is it a valid response-fields list? |
+| [`CleanText`](https://pkg.go.dev/github.com/swayam5342/plugit-core#CleanText) | Make untrusted text safe to show on one line. |
+| [`Describe`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Describe) | A tool's badge and target for display. |
+
+## Lint, estimate and diff
+
+Review a toolset and follow a spec between syncs.
+
+| Name | What it is |
+|---|---|
+| [`Lint`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Lint) | Check the tools and toolsets, most severe first. |
+| [`LintInput`](https://pkg.go.dev/github.com/swayam5342/plugit-core#LintInput) | What `Lint` checks. |
+| [`Finding`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Finding) | One lint problem. |
+| [`EstimateTokens`](https://pkg.go.dev/github.com/swayam5342/plugit-core#EstimateTokens) | What the selected tools cost in context. |
+| [`EstimateToolTokens`](https://pkg.go.dev/github.com/swayam5342/plugit-core#EstimateToolTokens) | The same for one tool. |
+| [`FormatTokens`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FormatTokens) | Show an estimate like `≈1.2k`. |
+| [`Diff`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Diff) | What changed between two manifests. |
+| [`ManifestDiff`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ManifestDiff) | The result of `Diff`. |
+| [`ManifestDiff.Empty`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ManifestDiff.Empty) | Did nothing change? |
+| [`OpChange`](https://pkg.go.dev/github.com/swayam5342/plugit-core#OpChange) | One operation that differs. |
+| [`Rename`](https://pkg.go.dev/github.com/swayam5342/plugit-core#Rename) | An operation whose HAR key was re-templated. |
+| [`FieldError`](https://pkg.go.dev/github.com/swayam5342/plugit-core#FieldError) | Response fields that no longer compile. |
+
+## Errors
+
+Branch on these with `errors.Is`. See [Errors](/reference/errors/).
+
+| Name | What it is |
+|---|---|
+| [`ErrHAREndpoint`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrHAREndpoint) | See the errors page. |
+| [`ErrHAREndpointMismatch`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrHAREndpointMismatch) | See the errors page. |
+| [`ErrHARParamPattern`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrHARParamPattern) | See the errors page. |
+| [`ErrHARRetemplateNeedsCapture`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrHARRetemplateNeedsCapture) | See the errors page. |
+| [`ErrHARTemplatingVersion`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrHARTemplatingVersion) | See the errors page. |
+| [`ErrInvalidPolicy`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrInvalidPolicy) | See the errors page. |
+| [`ErrInvalidSpec`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrInvalidSpec) | See the errors page. |
+| [`ErrNoChildHook`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrNoChildHook) | See the errors page. |
+| [`ErrNoRefreshToken`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrNoRefreshToken) | See the errors page. |
+| [`ErrParseTimeout`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrParseTimeout) | See the errors page. |
+| [`ErrParserCrashed`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrParserCrashed) | See the errors page. |
+| [`ErrPrivateAddress`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrPrivateAddress) | See the errors page. |
+| [`ErrProtocolUnsupported`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrProtocolUnsupported) | See the errors page. |
+| [`ErrRedirectBlocked`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrRedirectBlocked) | See the errors page. |
+| [`ErrRefreshSave`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrRefreshSave) | See the errors page. |
+| [`ErrResponseFields`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrResponseFields) | See the errors page. |
+| [`ErrSecretInResponse`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrSecretInResponse) | See the errors page. |
+| [`ErrSpecTooLarge`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrSpecTooLarge) | See the errors page. |
+| [`ErrTooManyRedirects`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrTooManyRedirects) | See the errors page. |
+| [`ErrUnsupportedFormat`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrUnsupportedFormat) | See the errors page. |
+| [`ErrUnsupportedHAR`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrUnsupportedHAR) | See the errors page. |
+| [`ErrUnsupportedSpec`](https://pkg.go.dev/github.com/swayam5342/plugit-core#ErrUnsupportedSpec) | See the errors page. |
+
+## model
+
+The data types, in `github.com/swayam5342/plugit-core/model`.
+
+| Name | What it is |
+|---|---|
+| [`model.Manifest`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Manifest) | The result of ingesting one source. |
+| [`model.Tool`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Tool) | One API operation. |
+| [`model.OpKey`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#OpKey) | A tool's stable identity. |
+| [`model.NewOpKey`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#NewOpKey) | Build a key with an upper-case method. |
+| [`model.OpKey.Method`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#OpKey.Method) | The method part of a REST key. |
+| [`model.OpKey.Path`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#OpKey.Path) | The path part of a REST key. |
+| [`model.Param`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Param) | One argument of a tool. |
+| [`model.Binding`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Binding) | Where a parameter's value goes on the wire. |
+| [`model.Location`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Location) | Where an argument is sent. |
+| [`model.ParseLocation`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#ParseLocation) | Parse a location name. |
+| [`model.Location.String`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Location.String) | The location's name. |
+| [`model.Location.MarshalJSON`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Location.MarshalJSON) | Encode as the name. |
+| [`model.Location.UnmarshalJSON`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Location.UnmarshalJSON) | Decode the name. |
+| [`model.InPath`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InPath) | Argument in the path. |
+| [`model.InQuery`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InQuery) | Argument in the query. |
+| [`model.InHeader`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InHeader) | Argument in a header. |
+| [`model.InCookie`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InCookie) | Argument in a cookie. |
+| [`model.InBody`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InBody) | Argument in a body field. |
+| [`model.InBodyRoot`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InBodyRoot) | The whole body. |
+| [`model.InVariable`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InVariable) | A GraphQL variable. |
+| [`model.InField`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InField) | A gRPC field (not built yet). |
+| [`model.InMetadata`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#InMetadata) | gRPC metadata (not built yet). |
+| [`model.Body`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Body) | A tool's request body. |
+| [`model.Encoding`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Encoding) | How one form field is serialised. |
+| [`model.HTTPOp`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#HTTPOp) | What is REST-specific about a tool. |
+| [`model.GraphQLOp`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GraphQLOp) | What is GraphQL-specific about a tool. |
+| [`model.GraphQLSchema`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GraphQLSchema) | Derived GraphQL data cached in the manifest. |
+| [`model.GRPCOp`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GRPCOp) | gRPC-specific data (not built yet). |
+| [`model.GRPCSchema`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GRPCSchema) | gRPC placeholder (not built yet). |
+| [`model.Safety`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Safety) | What calling a tool can do. |
+| [`model.ReadOnly`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#ReadOnly) | Only reads. |
+| [`model.Write`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Write) | Changes data. |
+| [`model.Destructive`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Destructive) | Deletes, or an unknown method. |
+| [`model.Safety.String`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Safety.String) | The safety's name. |
+| [`model.Safety.MarshalJSON`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Safety.MarshalJSON) | Encode as the name. |
+| [`model.Safety.UnmarshalJSON`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Safety.UnmarshalJSON) | Decode the name. |
+| [`model.ParseSafety`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#ParseSafety) | Parse a safety name. |
+| [`model.SafetyForMethod`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#SafetyForMethod) | Classify an HTTP method. |
+| [`model.GraphQLSafety`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GraphQLSafety) | Classify a GraphQL root field. |
+| [`model.IdempotentForMethod`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IdempotentForMethod) | Is the HTTP method idempotent? |
+| [`model.DeleteVerb`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#DeleteVerb) | Does a name start with a delete verb? |
+| [`model.Issue`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Issue) | A problem found while ingesting a tool. |
+| [`model.IssueKind`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueKind) | The kind of an issue. |
+| [`model.IssueSchemaDegraded`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueSchemaDegraded) | The schema was simplified. |
+| [`model.IssueBodyNested`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueBodyNested) | A nested body. |
+| [`model.IssueUnsupported`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueUnsupported) | Something unsupported. |
+| [`model.IssueHiddenText`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueHiddenText) | Hidden text was removed. |
+| [`model.IssueSelectionTruncated`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueSelectionTruncated) | A GraphQL selection hit the field budget. |
+| [`model.UnsupportedOp`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#UnsupportedOp) | A source operation that became no tool. |
+| [`model.UnsupportedSubscription`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#UnsupportedSubscription) | Reason: subscriptions aren't supported. |
+| [`model.UnsupportedInvalidDocument`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#UnsupportedInvalidDocument) | Reason: the generated document failed validation. |
+| [`model.Protocol`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Protocol) | An API protocol. |
+| [`model.REST`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#REST) | The REST protocol. |
+| [`model.GraphQL`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GraphQL) | The GraphQL protocol. |
+| [`model.GRPC`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GRPC) | The gRPC protocol (not built yet). |
+| [`model.Protocols`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Protocols) | Every protocol, sorted. |
+| [`model.KnownProtocol`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#KnownProtocol) | Is it a known protocol? |
+| [`model.ErrProtocolUnsupported`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#ErrProtocolUnsupported) | A protocol this build doesn't serve. |
+| [`model.AuthTypes`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthTypes) | The auth types a protocol accepts. |
+| [`model.AuthTypeAllowed`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthTypeAllowed) | Is the auth type accepted? |
+| [`model.BindingAllowed`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#BindingAllowed) | Is the binding location valid? |
+| [`model.FixedInAllowed`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#FixedInAllowed) | Is the fixed-param location valid? |
+| [`model.KeyValid`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#KeyValid) | Is the key well formed? |
+| [`model.MethodsFilterAllowed`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#MethodsFilterAllowed) | May toolsets use the methods filter? |
+| [`model.ConfigSection`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#ConfigSection) | A protocol's config section name. |

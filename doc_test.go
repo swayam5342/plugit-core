@@ -20,18 +20,18 @@ import (
 // don't satisfy it. Struct fields aren't checked.
 func TestArchitectureDocMentionsFacade(t *testing.T) {
 	doc := docCode(t, filepath.Join(moduleRootDir(t), "ARCHITECTURE.md"))
-	for _, name := range coreExports(t) {
+	for _, name := range exports(t, ".") {
 		if !regexp.MustCompile(`\b` + regexp.QuoteMeta(name) + `\b`).MatchString(doc) {
 			t.Errorf("ARCHITECTURE.md doesn't name core's %s in code: describe it there", name)
 		}
 	}
 }
 
-// coreExports lists the exported names declared in this package's non-test
-// files, methods as "Type.Method".
-func coreExports(t *testing.T) []string {
+// exports lists the exported names declared in the non-test files of the
+// package in dir, methods as "Type.Method".
+func exports(t *testing.T, dir string) []string {
 	t.Helper()
-	files, err := filepath.Glob("*.go")
+	files, err := filepath.Glob(filepath.Join(dir, "*.go"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,7 +85,7 @@ func coreExports(t *testing.T) []string {
 		}
 	}
 	if len(names) == 0 {
-		t.Fatal("found no exports in package core")
+		t.Fatal("found no exports in " + dir)
 	}
 	slices.Sort(names)
 	return names

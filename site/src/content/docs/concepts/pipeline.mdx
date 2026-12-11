@@ -1,0 +1,36 @@
+---
+title: The pipeline
+description: Four steps from a spec to a served tool, and the one pipeline every call goes through.
+sidebar:
+  order: 1
+---
+
+## The four steps
+
+1. **`FetchSpec`** reads a file or an http(s) URL through the hardened client. The bytes are untrusted.
+2. **`Load`** parses them, in the [parse child](/start/install/), into a manifest of every operation.
+3. **`Select`** picks the tools to serve, with their final names, descriptions and per-tool settings.
+4. **`NewServer`** builds a server from the manifest, the selection, the mode, the endpoint and the credentials.
+
+Then you serve it with `Server.ServeStdio`, `Server.ServeLoopback` or, behind your own auth, `Server.Handler`. The [tutorial](/tutorial/first-steps/) builds each step.
+
+A manifest is plain data. A server never parses a spec: it works from the manifest.
+
+## One pipeline for every call
+
+Every tool call goes through one pipeline, whatever the protocol:
+
+1. The policy decides: allow, confirm or deny. See [Safety and policy](/concepts/safety/).
+2. The arguments are checked against the tool's schema. Unknown arguments are refused.
+3. The credential is attached, only when the request's origin is exactly the endpoint's.
+4. The request goes out through the one hardened HTTP client.
+5. The response is shaped, and every secret is masked.
+
+Protocol packages only encode a request and decode a response. They can't dial, build an HTTP client or read a secret.
+
+## Two ways in
+
+- **`Server.Invoke`** makes one call to a server's tool, out of band. It uses the server's policy, credential, fixed params and redaction. No rate limit applies and nothing is recorded. A tool that needs confirmation runs only with `InvokeOptions.Confirmed`, and a denied one never does.
+- **`Fetch`** sends one request that isn't a tool call, such as a GraphQL introspection query. The credential is bound to the endpoint's origin as for a tool call, and a body that contains a secret is refused with `ErrSecretInResponse`, because it would become spec text.
+
+See [the tutorial's test step](/tutorial/test-your-server/) for `Invoke` in use.

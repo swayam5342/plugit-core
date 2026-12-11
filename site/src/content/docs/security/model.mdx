@@ -1,0 +1,49 @@
+---
+title: The security model
+description: What the library enforces for you, and what no setting turns off.
+sidebar:
+  order: 1
+---
+
+Most of the threat model is enforced inside the library, so you get it without doing anything. The zero value of every options struct is the safe setting, and every relaxation is an explicit field.
+
+## What it enforces
+
+| Threat | What the library does |
+|---|---|
+| **T8**: a credential leaks through a redirect or to another host | The credential is attached per request, only when the request's origin (scheme, host and port) is exactly the endpoint's. Redirects are followed only to the same origin. A credential, or a secret fixed value, needs an https endpoint (or http to loopback) unless `AllowInsecure`. The host never comes from the model. |
+| **T9**: SSRF and DNS rebinding | The one dialer checks the **resolved** IP when it connects. Private ranges are refused unless `AllowPrivate`. Link-local (cloud metadata), unspecified, multicast and reserved ranges always are. Proxy environment variables are ignored. |
+| **T11**: a credential leaks into logs, errors or results | Every secret is masked in its raw, percent-encoded, base64 and JSON-escaped forms, in tool results (successful ones too), errors, call records and traced requests. Credential headers and query parameters are masked by name as well. `Fetch` refuses a body that contains a secret, because that body would become spec text. |
+| **T17**: a protocol bypasses these controls | Protocol packages only encode requests and decode responses. They can't dial, build an HTTP client, call the hardened client or the call pipeline, read the environment or resolve a secret. |
+| **T18**: a hostile schema or a model writes its own query | A GraphQL document is fixed when the manifest is loaded, and the model only fills its variables. Schemas are parsed in the child like any other spec. |
+
+## Defaults and how to relax them
+
+| Setting | Default | Relaxed by |
+|---|---|---|
+| Parsing | In the parse child | `LoadOptions.Trusted` |
+| REST paths with spaces, `..` or backslashes | Skipped | `LoadOptions.AllowUnsafePaths` |
+| Policy mode | `read-only` | `ServerConfig.Mode` |
+| Private network addresses | Refused | `NetworkOptions.AllowPrivate` |
+| Credentials over plain http to a remote host | Refused | `NetworkOptions.AllowInsecure` |
+| Upstream timeout and response cap | 30 s, 1 MiB | `NetworkOptions.Timeout`, `NetworkOptions.MaxResponseBytes`, both bounded |
+| Arguments in a call record | Redacted | `ServerConfig.LogArgs`: `none` or `full` (secrets still masked) |
+| Result text in a call record | Not included | `ServerConfig.LogPreview` |
+
+## What can't be turned off
+
+Some protections have no switch:
+
+- External `$ref`s are never resolved.
+- Redirects go only to the same origin.
+- Cloud-metadata and other reserved addresses are refused even with `AllowPrivate`.
+- OAuth token and device URLs must be https (or http to loopback), whatever `AllowInsecure` says.
+- Auth and hop-by-hop headers are never tool parameters or fixed params.
+- Fixed params never appear in a tool's input schema.
+- A GraphQL document is fixed at load, and the model only fills its variables.
+
+## Report a problem
+
+Don't open a public issue. Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/swayam5342/plugit-core/security/advisories/new). The [security policy](https://github.com/swayam5342/plugit-core/blob/main/SECURITY.md) has the scope and the 90-day disclosure window.
+
+What stays with you is on [the next page](/security/yours/).

@@ -1,0 +1,56 @@
+---
+title: Limits
+description: The sizes, depths and timeouts the library enforces by default.
+sidebar:
+  order: 3
+---
+
+Every limit has a safe default. A relaxation is a field you set. The values marked in the first table are read from the code by a test, so this page can't drift from them.
+
+## Names and text
+
+| Limit | Value |
+|---|---|
+| Longest tool name (`MaxNameLen`) | 64 |
+| Longest tool description (`MaxDescription`), in runes | 1024 |
+| Tool names | letters, digits, `_` and `-` (`ValidToolName`) |
+
+## Spec size
+
+| Limit | Value |
+|---|---|
+| `FetchSpec` cap, default (`MaxSpecBytes`) | 20 MiB |
+| `FetchSpec` cap for a HAR capture (`MaxSpecBytes` with format `har` or a `.har` name) | 256 MiB |
+| Highest `NetworkOptions.MaxSpecBytes` you can set | 256 MiB |
+| HAR shapes document (`MaxHARShapesBytes`) | 32 MiB |
+| HAR entries kept from one capture | 5000 |
+| `FetchSpec` timeout | 15 s |
+
+## Spec structure
+
+| Limit | Value |
+|---|---|
+| `$ref` chain depth (OpenAPI), refused beyond | 32 |
+| Schema depth per tool (OpenAPI), deeper parts accept anything | 12 |
+| Schema nodes per tool (OpenAPI), the rest accept anything | 5000 |
+| Postman folder nesting, deeper folders skipped | 16 |
+| Postman requests, the rest skipped | 2000 |
+| GraphQL selection depth (`LoadOptions.SelectionDepth`) | 2 |
+| GraphQL fields per default selection (`LoadOptions.MaxFields`) | 100 |
+
+## Parse child
+
+| Limit | Value |
+|---|---|
+| Time (`ParseRunner.Timeout`) | 30 s |
+| Output (`ParseRunner.MaxOutput`) | 256 MiB |
+
+## Upstream calls
+
+| Limit | Default | Highest you can set |
+|---|---|---|
+| Timeout (`NetworkOptions.Timeout`) | 30 s | 10 minutes |
+| Response size (`NetworkOptions.MaxResponseBytes`) | 1 MiB | 64 MiB |
+| Redirects, same origin only | 5 | not settable |
+
+A response over the cap comes back cut, not as an error.

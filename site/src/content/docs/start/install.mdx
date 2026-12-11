@@ -1,0 +1,59 @@
+---
+title: Install and the parse-child hook
+description: Add the module, then run the hook first in main and in TestMain.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Install
+
+```sh
+go get github.com/swayam5342/plugit-core@latest
+```
+
+The import path is `github.com/swayam5342/plugit-core` and the package name is `core`. The data types are in `github.com/swayam5342/plugit-core/model`.
+
+## Required: the parse-child hook
+
+`core.Load` parses untrusted specs in a **child process**. It runs your own program again with a hidden argument. A parser panic, a hang or runaway output then fails one `Load` instead of taking your program down. (libopenapi can panic on goroutines it starts itself, where nothing can recover it.)
+
+For that to work, `main` must run the hook before anything else: before flag parsing, logging setup, or anything that reads stdin or writes stdout. The child talks to its parent over them.
+
+```go
+func main() {
+	if core.IsParseChild() {
+		os.Exit(core.RunParseChild())
+	}
+	// everything else
+}
+```
+
+A test package that calls `Load` needs the same hook in `TestMain`:
+
+```go
+func TestMain(m *testing.M) {
+	if core.IsParseChild() {
+		os.Exit(core.RunParseChild())
+	}
+	os.Exit(m.Run())
+}
+```
+
+## What `ErrNoChildHook` means
+
+<Aside type="caution" title="ErrNoChildHook">
+`Load` fails with `core.ErrNoChildHook` and never parses when the program didn't run the hook. The child refuses to start another child, so a missing hook can't recurse.
+</Aside>
+
+To fix it, put the hook first in `main` (or in `TestMain`). Also check that your environment doesn't hold `PLUGIT_PARSE_CHILD`. A process that has it takes itself for a child, and every `Load` fails closed with `ErrNoChildHook`.
+
+## What the child gets
+
+- An empty environment (on Windows, `SystemRoot` only), so secrets held in your environment never reach the code that handles untrusted input.
+- At most 30 s and 256 MiB of output by default. Running out of time is `ErrParseTimeout`. A crash or unusable output is `ErrParserCrashed`.
+
+`LoadOptions.Trusted` parses in your process instead. Use it only for input you trust: a parser panic on a parser goroutine would crash your program.
+
+Next: [build your first server](/tutorial/first-steps/).

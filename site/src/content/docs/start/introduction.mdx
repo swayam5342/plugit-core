@@ -1,0 +1,30 @@
+---
+title: Introduction
+description: What plugit-core is, who it is for and what it will not do.
+sidebar:
+  order: 1
+---
+
+plugit-core is a Go library. It turns an API description into a curated, safe [MCP](https://modelcontextprotocol.io) server. You pick the tools. It serves them over stdio or Streamable HTTP.
+
+It reads OpenAPI 3.x, Swagger 2.0, Postman collections, GraphQL (an SDL schema or an introspection result) and HAR captures.
+
+## Who it is for
+
+Go programs that want to give a model access to an API without handing over the keys. You embed the library. It is the one behind the [plugit](https://github.com/swayam5342/plugit) command, and you don't need that command to use it.
+
+## What you get
+
+Every call goes through one pipeline: policy, argument validation, credentials bound to one origin, an SSRF-guarded HTTP client and redaction. The zero value of every options struct is the safe setting. Loosening one is a field you set on purpose.
+
+## What it is not
+
+- It is local. There is no account, no hosted service and no telemetry.
+- It makes no LLM calls.
+- It is `v0`. Breaking changes are allowed in any release until v1.0, and the release notes list them. Pin the version you build against.
+
+## Next
+
+1. [Install it, and add the parse-child hook](/start/install/). Without the hook, `Load` refuses to parse.
+2. [Build your first server](/tutorial/first-steps/) in about 70 lines.
+3. Read [how the pieces fit](/concepts/pipeline/).
