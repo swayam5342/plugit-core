@@ -10,39 +10,39 @@ const outs = [
   { label: 'ServeLoopback', href: '/tutorial/serve-http/' },
   { label: 'Handler', href: '/security/yours/', warn: true },
 ];
-const w = 130, h = 36, gap = 34;
 ---
 <figure>
-  <svg viewBox="0 0 640 190" role="img" aria-labelledby="pl-title" class="pipe">
-    <title id="pl-title">FetchSpec, Load, Select and NewServer feed three ways to serve: ServeStdio, ServeLoopback and Handler.</title>
-    {stages.map((s, i) => (
-      <>
-        <a href={s.href}>
-          <rect x={4 + i * (w + gap)} y="20" width={w} height={h} rx="6" />
-          <text x={4 + i * (w + gap) + w / 2} y="43" text-anchor="middle">{s.label}</text>
-        </a>
-        {i < stages.length - 1 && <path class="arrow" d={`M${4 + i * (w + gap) + w + 4} 38 H${4 + (i + 1) * (w + gap) - 4}`} />}
-      </>
+  <ol class="stages" aria-label="Pipeline">
+    {stages.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+  </ol>
+  <p class="then" aria-hidden="true">then serve with one of</p>
+  <ul class="outs">
+    {outs.map((o) => (
+      <li class:list={{ warn: o.warn }}>
+        <a href={o.href}>{o.label}</a>
+        {o.warn && <span class="alert">It has no access control: auth and TLS in front of it are yours.</span>}
+      </li>
     ))}
-    <path class="arrow" d="M561 56 V80 M137 80 H527 M137 80 V106 M332 80 V106 M527 80 V106" />
-    {outs.map((o, i) => (
-      <a href={o.href}>
-        <rect class:list={{ warn: o.warn }} x={52 + i * 195} y="106" width="170" height={h} rx="6" />
-        <text x={52 + i * 195 + 85} y="129" text-anchor="middle">{o.label}</text>
-      </a>
-    ))}
-    <text class="note" x="527" y="172" text-anchor="middle">no access control: auth and TLS are yours</text>
-  </svg>
+  </ul>
   <figcaption>Each stage links to where the tutorial uses it. <strong>Handler</strong> is for experts: <a href="/security/yours/">read this first</a>.</figcaption>
 </figure>
 <style>
   figure { margin: 1rem 0; }
-  .pipe { width: 100%; height: auto; max-width: 100%; }
-  rect { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); stroke-width: 1.5; }
-  rect.warn { fill: transparent; stroke: #e5484d; stroke-dasharray: 5 3; }
-  text { fill: var(--sl-color-white); font: 600 13px var(--sl-font-system-mono); }
-  .note { fill: #e5484d; font-size: 10px; font-weight: 400; }
-  .arrow { stroke: var(--sl-color-gray-3); stroke-width: 1.5; fill: none; }
-  a:hover rect, a:focus-visible rect { stroke-width: 3; }
-  figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  ol, ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  li { margin: 0; }
+  li > a { display: block; padding: 0.5rem 0.9rem; border: 1.5px solid var(--sl-color-accent); background: var(--sl-color-accent-low); border-radius: 0.4rem; font: 600 var(--sl-text-base) var(--sl-font-system-mono); color: var(--sl-color-white); text-decoration: none; }
+  li > a:hover, li > a:focus-visible { border-width: 3px; padding: calc(0.5rem - 1.5px) calc(0.9rem - 1.5px); }
+  .stages li { display: flex; align-items: center; }
+  .stages li:not(:last-child)::after { content: '→'; margin-inline-start: 0.6rem; color: var(--sl-color-gray-3); }
+  .then { margin: 0.6rem 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .outs { align-items: flex-start; }
+  .outs li.warn { flex-basis: 100%; max-width: 28rem; }
+  .outs li.warn > a { display: inline-block; border: 1.5px dashed #e5484d; background: transparent; }
+  .alert { display: block; margin-top: 0.4rem; color: #e5484d; font-size: var(--sl-text-sm); font-weight: 600; }
+  figcaption { margin-top: 0.6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  @media (max-width: 37.5rem) {
+    ol, .outs { flex-direction: column; align-items: stretch; }
+    .stages li { flex-direction: column; align-items: stretch; }
+    .stages li:not(:last-child)::after { content: '↓'; margin: 0 0 0 0.9rem; }
+  }
 </style>
