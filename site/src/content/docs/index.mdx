@@ -1,6 +1,49 @@
 ---
 title: plugit-core
 description: Turn any API description into a curated, safe MCP server, in Go.
+template: splash
+hero:
+  tagline: Turn any API description into a curated, safe MCP server, in Go.
+  actions:
+    - text: Start the tutorial
+      link: /tutorial/first-steps/
+      icon: right-arrow
+    - text: Install
+      link: /start/install/
+      variant: minimal
 ---
 
-Start with the [tutorial](/tutorial/first-steps/).
+import { Code } from '@astrojs/starlight/components';
+import FormatStrip from '../../components/FormatStrip.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import SafeDefaults from '../../components/SafeDefaults.astro';
+import Demo from '../../components/Demo.astro';
+import HookCallout from '../../components/HookCallout.astro';
+
+<Code code="go get github.com/swayam5342/plugit-core@latest" lang="sh" frame="none" />
+
+<HookCallout />
+
+## What it reads
+
+<FormatStrip />
+
+## How it fits together
+
+<Pipeline />
+
+## Safe until you say otherwise
+
+The zero value of every setting is the safe one. Loosening a default is a field you set on purpose.
+
+<SafeDefaults />
+
+## Before and after
+
+You hand it a spec. The model sees a short list of tools, each with a strict schema.
+
+<Demo />
+
+## Built with plugit-core
+
+<a href="https://github.com/swayam5342/plugit"><strong>plugit</strong></a> is the command-line tool and terminal UI built on this library. Read its source for a full app.

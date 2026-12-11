@@ -1,0 +1,39 @@
+---
+import data from '../data/petstore-demo.json';
+---
+<div class="demo">
+  <section aria-labelledby="demo-before">
+    <h3 id="demo-before">Before: one operation in the spec</h3>
+    <pre tabindex="0"><code>{data.spec}</code></pre>
+  </section>
+  <section aria-labelledby="demo-after">
+    <h3 id="demo-after">After: {data.tools.length} tools the model sees</h3>
+    <ul>
+      {data.tools.map((t) => (
+        <li class:list={{ match: t.name === 'getPetById' }}>
+          <p class="head"><span class="badge">{t.badge}</span> <code>{t.target}</code></p>
+          <p class="name">{t.name}</p>
+          <details>
+            <summary>inputSchema</summary>
+            <pre tabindex="0"><code>{JSON.stringify(t.inputSchema, null, 2)}</code></pre>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+<style>
+  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 50rem) { .demo { grid-template-columns: minmax(0, 1fr); } }
+  section { min-width: 0; }
+  h3 { margin-top: 0; font-size: var(--sl-text-lg); }
+  pre { overflow-x: auto; max-height: 30rem; margin: 0; padding: 0.75rem; font-size: var(--sl-text-xs); background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.4rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  li { margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; min-width: 0; }
+  li.match { border-color: var(--sl-color-accent); }
+  p { margin: 0; overflow-wrap: anywhere; }
+  .name { font-weight: 600; }
+  .badge { font: 700 var(--sl-text-xs) var(--sl-font-system-mono); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); padding: 0.1rem 0.4rem; border-radius: 0.25rem; }
+  summary { cursor: pointer; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  details pre { margin-top: 0.4rem; max-height: 14rem; }
+</style>

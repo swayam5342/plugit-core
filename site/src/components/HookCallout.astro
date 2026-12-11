@@ -1,0 +1,11 @@
+---
+---
+<aside class="hook" aria-label="Required setup">
+  <p><strong>One line in <code>main</code> is required.</strong> <code>core.Load</code> parses specs in a child process: your own program, run again.</p>
+  <p>Put <code>core.IsParseChild()</code> first in <code>main</code>, or <code>Load</code> fails. <a href="/start/install/">Install and the parse-child hook</a></p>
+</aside>
+<style>
+  .hook { border-inline-start: 4px solid var(--sl-color-accent); background: var(--sl-color-accent-low); padding: 0.75rem 1rem; border-radius: 0 0.5rem 0.5rem 0; margin-block: 1.5rem; }
+  .hook p { margin: 0; overflow-wrap: anywhere; }
+  .hook p + p { margin-top: 0.4rem; }
+</style>
