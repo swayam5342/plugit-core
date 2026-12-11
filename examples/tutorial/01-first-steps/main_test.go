@@ -43,6 +43,9 @@ func TestServeStdioEndsOnEOF(t *testing.T) {
 	if ctx.Err() != nil {
 		t.Fatalf("ServeStdio did not end on EOF within 10s (err %v)", err)
 	}
+	if err != nil {
+		t.Errorf("run returned %v, want nil on EOF", err)
+	}
 	if stdout.Len() != 0 {
 		t.Errorf("stdout is for JSON-RPC, got %q", stdout.String())
 	}
