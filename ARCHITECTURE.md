@@ -1,34 +1,33 @@
-# PlugIt architecture: the core library and the app
+# plugit-core architecture
 
-PlugIt is two things in one module:
-
-- **The core library** (`github.com/swayam5342/plugit/core`): it turns an API
-  description into a curated, safe MCP server. Any Go program can embed it.
-- **The plugit app** (`cmd/plugit` and the app packages under `internal/`):
-  the command-line tool, its terminal UI, its config files, its call log and
-  its client installers. It is built on the core library's public API and
-  nothing else.
+plugit-core (`github.com/swayam5342/plugit-core`, package `core`) turns an
+API description into a curated, safe MCP server. Any Go program can embed
+it. It is the library behind the plugit command
+(`github.com/swayam5342/plugit`), which is built on this module's public API
+and nothing else.
 
 This document is for Go developers who embed `core`, and for contributors
 who add a format or a protocol. It describes contracts, not internals. The
-package doc (`go doc github.com/swayam5342/plugit/core`) and each
+package doc (`go doc github.com/swayam5342/plugit-core`) and each
 declaration's doc comment are the reference for details.
 
-## 1. The core/app boundary
+## 1. What's public
 
 ### Package map
 
-| Path | What it is | Who may import it |
+| Path (from the module root) | What it is | Who may import it |
 |---|---|---|
-| `core` | The public facade: load, select, serve, one-off calls, credentials, lint | Anyone |
-| `core/model` | The public data types: `Manifest`, `Tool`, `Param`, `OpKey`, `Protocol`, `Safety`, and the protocol table | Anyone |
-| `core/internal/...` | The library itself (below) | Only packages under `core/` |
-| `internal/cli`, `tui`, `config`, `store`, `clients`, `oauthstore`, `secrets` | The plugit app | Only this module |
-| `cmd/plugit` | The plugit binary: wiring only | Nobody (a `main` package) |
-| `internal/archtest` | Architecture guards: tests only, imported by nothing | Nobody |
+| `.` (package `core`) | The public facade: load, select, serve, one-off calls, credentials, lint | Anyone |
+| `model` | The public data types: `Manifest`, `Tool`, `Param`, `OpKey`, `Protocol`, `Safety`, and the protocol table | Anyone |
+| `internal/...` | The library itself (below): private to this module | Only this module |
+| `internal/archtest` | The protocol-site guard: tests only, imported by nothing | Nobody |
 | `examples/gateway` | An example embedder: a multi-tenant HTTP gateway | Nobody (a `main` package) |
 
-The library under `core/internal/`:
+Import `core` as `core "github.com/swayam5342/plugit-core"` (the name goimports
+writes, since the path ends in `plugit-core`) and the types as
+`github.com/swayam5342/plugit-core/model`.
+
+The library under `internal/`:
 
 | Package | Role |
 |---|---|
@@ -51,26 +50,16 @@ The library under `core/internal/`:
 
 ### How it is enforced
 
-**Go's `internal` rule.** A package under `core/internal/` can only be
-imported by packages rooted at `core/`. The compiler enforces it, so an
-embedder, and the plugit app itself, can only reach the library through
-`core` and `core/model`.
+**Go's `internal` rule.** A package under `internal/` can only be imported
+by packages of this module. The compiler enforces it, so an embedder can
+only reach the library through `core` and `model`.
 
 Tests keep the boundary honest:
 
-- `internal/archtest` (`TestAppImportsOnlyCore`): every file of the app
-  packages and `cmd/plugit` imports from this module only `core`,
-  `core/model` and other app packages, and `internal/` holds nothing but app
-  packages and `archtest`.
-- `internal/archtest` (`TestLibraryImportsNoApp`): no file under `core/` or
-  `examples/`, tests included, imports an app package or the keyring
-  library, and `examples/` imports from this module only `core` and
-  `core/model`. (Go's `internal` rule doesn't stop `core` from importing
-  the app's `internal/` packages.)
 - `core` (`TestFacadeExportsNoInternalTypes`): no exported signature of
   `core` mentions a library type or an MCP SDK type.
-- `core` (`TestSurfaceCoversEveryExport`): `core/surface_test.go` is written
-  as an embedder and uses every export of `core` and `core/model`, and it
+- `core` (`TestSurfaceCoversEveryExport`): `surface_test.go` is written as
+  an embedder and uses every export of `core` and `model`, and it
   type-checks with nothing else from this module.
 - `core` (`TestNoPackageLevelMutableState`): `core` keeps no package-level
   mutable state, so two servers in one process share nothing.
@@ -102,7 +91,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/swayam5342/plugit/core"
+	core "github.com/swayam5342/plugit-core"
 )
 
 // envToken is a CredentialSource: a bearer token from an environment variable.
@@ -406,9 +395,9 @@ crash your program.
 
 ## 4. The security model for embedders
 
-PlugIt's threat model is written for the plugit app. Most of it is
-enforced inside `core`, so an embedder gets it without doing anything. This
-section says what core does, and what is left to you.
+Most of the threat model is enforced inside the library, so an embedder
+gets it without doing anything. This section says what core does, and
+what is left to you.
 
 ### Safe defaults; relaxations are explicit fields
 
@@ -478,7 +467,7 @@ manifest is plain data: a server never parses a schema.
 ## 5. The v0 promise
 
 `core` is v0. **There is no compatibility guarantee**: any release may
-change or remove anything in `core` and `core/model`. Breaking changes are
+change or remove anything in `core` and `model`. Breaking changes are
 noted in the release notes. A v1 freeze will define what may change and
 how. Until then, pin the version you build against.
 
@@ -487,7 +476,7 @@ how. Until then, pin the version you build against.
 ### A format for an existing protocol
 
 1. **Implement `ingest.Format`** in the protocol's package under
-   `core/internal/protocol/` (the REST formats are in `rest/format.go`):
+   `internal/protocol/` (the REST formats are in `rest/format.go`):
    - `Name` is the value `LoadOptions.Format` takes.
    - `Protocol` is the protocol its manifests carry.
    - `Detect` is cheap, deterministic and narrow: it claims only its own
@@ -495,12 +484,12 @@ how. Until then, pin the version you build against.
    - `Parse` runs in the parse child. It touches no network, no environment
      and no secret, and enforces the input limits (size, depth, aliases).
      Each ingester sets every tool's `Safety` and `Idempotent` itself.
-2. **Add it to `formats.Ordered()`** (`core/internal/formats`), a more
+2. **Add it to `formats.Ordered()`** (`internal/formats`), a more
    specific format before a broader one, and update `TestOrderedNames`.
    There is no `init()` registration. `FormatNames` picks it up from there;
    update the format list in `LoadOptions`' doc comment.
 3. **Add detection fixtures** in `testdata/formats/<name>/`, one flat folder
-   named after `Name`. Three tests in `core/internal/formats` check them:
+   named after `Name`. Three tests in `internal/formats` check them:
    every format has fixtures (`TestEveryFormatHasFixtures`), every folder is
    a format's (`TestFixtureDirsMatchFormats`), and every fixture is detected
    by exactly the format whose folder holds it and no other
@@ -513,43 +502,43 @@ how. Until then, pin the version you build against.
 
 ### A new protocol
 
-1. **Add its row to the protocol table** in `core/model` (`model.Protocols()`
+1. **Add its row to the protocol table** in `model` (`model.Protocols()`
    lists it). A protocol in the table that this build can't serve is refused
    with `ErrProtocolUnsupported` by `CheckProtocol` and `NewServer`, before
    any credential is resolved. gRPC is in that state today.
-2. **Write the protocol package** under `core/internal/protocol/<name>/`,
+2. **Write the protocol package** under `internal/protocol/<name>/`,
    implementing `protocol.Protocol`: `Name`, `Encode` (a validated call into
    an `*http.Request`, with no credential and no network), `Decode` (the
    response into a neutral result) and `Describe`. The call pipeline does
    everything else: policy, validation, the credential, the network call and
    redaction.
-3. **Pass the T17 boundary.** `core/internal/protocol/boundary_test.go`
-   walks every package under `core/internal/protocol/` (a directory with Go
+3. **Pass the T17 boundary.** `internal/protocol/boundary_test.go`
+   walks every package under `internal/protocol/` (a directory with Go
    files that isn't scanned fails it) and refuses imports of `net`, `httpx`,
    `invoke`, `secrets`, `os/exec`, `net/rpc`, `net/smtp` and the keyring
    library, and uses of `net.Dial*`, `tls.Dial*`, `http.Client`,
    `http.DefaultClient`, `http.Transport`, `http.Get` and the like, and
    `os.Getenv`. That test is the full check: `golangci-lint` enforces only
-   a subset at lint time (depguard denies `httpx` and `secrets` imports
-   under `core/internal/protocol/`, and forbidigo the dialer and client
+   a subset at lint time (depguard denies `httpx` imports under
+   `internal/protocol/`, and forbidigo the dialer and client
    constructors outside `httpx`). Don't weaken either to make a protocol
    fit.
-4. **Wire it into the one switch**, `core/protocol.go`: `resolveProto`
+4. **Wire it into the one switch**, `protocol.go`: `resolveProto`
    (serving) and `Describe` (display). There is no registry of protocols.
-   Add the protocol's row to `protoFixtures` in `core/protocol_sites_test.go`
+   Add the protocol's row to `protoFixtures` in `protocol_sites_test.go`
    (with `built: true`); `TestProtocolSites` fails until every protocol in
    the table has one.
 5. **Register every protocol branch.** `TestNoUnregisteredProtocolBranch`
    in `internal/archtest` type-checks the module and finds every function,
-   outside `core/model` and the protocol packages, that branches on a
+   outside `model`, the protocol packages, `examples/`, `testdata/` and
+   `internal/archtest` itself, that branches on a
    protocol or on a tool's op shape (it uses `model.REST`, `model.GraphQL`
    or `model.GRPC`, compares or switches on a protocol value, tests a tool's
    `HTTP`, `GraphQL` or `GRPC` field against nil, or uses `OpKey`'s `Method`
    or `Path`). Each must be in the `protocolSites` map of its package's
-   `protocol_sites_test.go`. The app packages (`internal/cli`, `config`,
-   `tui`) share `internal/cli`'s. An entry is keyed
+   `protocol_sites_test.go`. An entry is keyed
    `<path from the module root>:<Func>`, with methods as `Type.Method`:
-   `"core/server.go:build"`, `"internal/tui/picker.go:Picker.buildGroups"`.
+   `"server.go:build"`, `"internal/curate/diff.go:Diff"`.
    It has either:
    - a `Check`: a test run for every protocol in the table, which must pass
      for the new one; or

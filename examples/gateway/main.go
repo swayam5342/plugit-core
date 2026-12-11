@@ -17,7 +17,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/swayam5342/plugit-core"
+	core "github.com/swayam5342/plugit-core"
 )
 
 // tenantFile is one tenant in the -config file. Secrets never go in the

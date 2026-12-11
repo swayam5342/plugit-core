@@ -20,7 +20,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit-core"
+	core "github.com/swayam5342/plugit-core"
 	"github.com/swayam5342/plugit-core/internal/httpx"
 	"github.com/swayam5342/plugit-core/internal/ingest"
 	"github.com/swayam5342/plugit-core/internal/isolate"

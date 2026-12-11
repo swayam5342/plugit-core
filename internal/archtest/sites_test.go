@@ -38,9 +38,8 @@ func isSkipped(rel string) bool {
 // protocol packages, that branches on a protocol or on a tool's op shape
 // must be in a protocolSites registry (its own package's registryName file),
 // where each entry is checked for every protocol or says why its branch is
-// neutral. So adding a protocol (gRPC in
-// M11) can't silently fall through an unregistered
-// `if m.Protocol == model.GraphQL`. Keys are "<path from the module
+// neutral. So adding a protocol (gRPC in M11) can't silently fall through
+// an unregistered `if m.Protocol == model.GraphQL`. Keys are "<path from the module
 // root>:<Func>", so a package move changes only their path prefix.
 //
 // A branch is a function that, type-checked (go/types, from source):

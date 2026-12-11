@@ -1,0 +1,123 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - gosec
+    - revive
+    - bodyclose
+    - depguard
+    - errorlint
+    - forbidigo
+    - misspell
+    - noctx
+    - nolintlint
+    - unconvert
+    - usestdlibvars
+  settings:
+    depguard:
+      # `protocol` (T17) keeps internal/protocol/... to Encode/Decode: it never
+      # calls httpx, and `invoke` does every network step.
+      rules:
+        # A protocol never opens a connection or makes the call itself.
+        # (The raw "net" dialer is banned by forbidigo + internal/protocol/boundary_test.go;
+        # it is not denied here because `net` would prefix-match net/http, which
+        # the Protocol seam needs for *http.Request. A future grpc protocol goes
+        # behind the `grpc` build tag with its own guarded, tested exception.)
+        protocol:
+          files:
+            - "**/internal/protocol/**"
+          deny:
+            - pkg: github.com/swayam5342/plugit-core/internal/httpx
+              desc: T17 — a protocol must not call httpx; invoke makes the one call
+    forbidigo:
+      # stdout may carry JSON-RPC (Server.ServeStdio). Write to an explicit
+      # io.Writer (os.Stderr, a logger) instead.
+      forbid:
+        - pattern: ^fmt\.Print.*$
+          msg: write to an explicit io.Writer; stdout is reserved for JSON-RPC
+        - pattern: ^print(ln)?$
+          msg: use log/slog
+        # T17: only internal/httpx may dial or build an HTTP client; invoke owns
+        # the one call. Excluded for internal/httpx below.
+        - pattern: ^net\.Dial.*$
+          msg: T17 — only internal/httpx may dial; invoke owns the one call
+        - pattern: ^http\.(Client|DefaultClient|DefaultTransport).*$
+          msg: T17 — only internal/httpx may build an HTTP client; invoke owns the one call
+        - pattern: ^http\.(Transport|NewFileTransport).*$
+          msg: T17 — only internal/httpx may build an HTTP transport; invoke owns the one call
+        - pattern: ^tls\.Dial.*$
+          msg: T17 — only internal/httpx may dial; invoke owns the one call
+    gosec:
+      excludes:
+        - G104 # duplicate of errcheck
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: indent-error-flow
+        - name: error-strings
+        - name: error-naming
+        - name: error-return
+        - name: errorf
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: unused-parameter
+        - name: unreachable-code
+        - name: redefines-builtin-id
+        - name: superfluous-else
+        - name: time-naming
+        - name: increment-decrement
+        - name: range
+        - name: receiver-naming
+        - name: blank-imports
+        - name: dot-imports
+  exclusions:
+    generated: lax
+    presets:
+      - std-error-handling
+    rules:
+      # Tests read back files they wrote under t.TempDir() (G304), create
+      # deliberately loose files/dirs to prove the library tightens them (G301, G306),
+      # use unsafe to read SIDs out of Windows ACEs (G103), feed obviously
+      # fake credentials to the redaction suite (G101), run fake upstreams
+      # that echo request data back on purpose, as in the echo-secret fixture
+      # (G705), and send requests from fake clients to loopback test servers
+      # (G704). Production code keeps all of these checks.
+      - path: _test\.go
+        linters: [gosec]
+        text: "G(101|103|301|304|306|704|705):"
+      # Test helpers close response bodies via t.Cleanup, which bodyclose
+      # cannot follow. Production code keeps the check.
+      - path: _test\.go
+        linters: [bodyclose]
+      # Tests drive fake clients against loopback test servers (the same reason
+      # gosec G704/G705 are excluded above): building an http.Client or dialing
+      # in a test is not the T17 production-boundary violation. The fmt.Print*
+      # ban still applies (text scopes this to the T17 dialer/client messages).
+      - path: _test\.go
+        linters: [forbidigo]
+        text: "T17 —"
+      # internal/httpx is the one place allowed to dial and construct the HTTP
+      # client (T17); the forbidigo dialer/client bans do not apply to it. The
+      # fmt.Print* ban still does (text scopes this to the T17 messages).
+      - path: internal/httpx/
+        linters: [forbidigo]
+        text: "T17 —"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/swayam5342/plugit-core

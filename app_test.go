@@ -18,7 +18,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/swayam5342/plugit-core"
+	core "github.com/swayam5342/plugit-core"
 	"github.com/swayam5342/plugit-core/internal/lint"
 	"github.com/swayam5342/plugit-core/internal/policy"
 	"github.com/swayam5342/plugit-core/model"
