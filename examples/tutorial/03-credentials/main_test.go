@@ -108,7 +108,7 @@ func TestFixedParamIsHidden(t *testing.T) {
 		var schema struct {
 			Properties map[string]json.RawMessage `json:"properties"`
 		}
-		if err := json.Unmarshal(core.InputSchema(tool, []string{"status"}), &schema); err != nil {
+		if err := json.Unmarshal(core.InputSchema(tool, nil), &schema); err != nil {
 			t.Fatal(err)
 		}
 		if _, ok := schema.Properties["status"]; ok {

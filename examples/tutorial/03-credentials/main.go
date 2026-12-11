@@ -78,8 +78,13 @@ func newServer(ctx context.Context, spec, endpoint string, network core.NetworkO
 		fmt.Fprintf(stderr, "serving %s: %s %s\n", t.Name, badge, target)
 	}
 	fmt.Fprintln(stderr, "credential: bearer token from PETSTORE_TOKEN, sent only to the endpoint's origin")
+	fixed := []core.Fixed{{Name: "status", In: "query", Value: "available"}}
+	var hidden []string // the model never sees fixed params, so they cost it nothing
+	for _, f := range fixed {
+		hidden = append(hidden, f.Name)
+	}
 	// Every tool costs the model context: this is the estimate.
-	fmt.Fprintf(stderr, "about %s tokens of tool descriptions\n", core.FormatTokens(core.EstimateTokens(sel, nil)))
+	fmt.Fprintf(stderr, "about %s tokens of tool descriptions\n", core.FormatTokens(core.EstimateTokens(sel, hidden)))
 	srv, err := core.NewServer(ctx, core.ServerConfig{
 		Name: "petstore", Version: "0.1.0",
 		Manifest: res.Manifest, Selected: sel,
@@ -87,7 +92,7 @@ func newServer(ctx context.Context, spec, endpoint string, network core.NetworkO
 		// NewServer asks the source once and refuses to start if it fails.
 		Credentials: envToken("PETSTORE_TOKEN"),
 		// Set on every call, hidden from the model: it cannot change it.
-		Fixed:   []core.Fixed{{Name: "status", In: "query", Value: "available"}},
+		Fixed:   fixed,
 		Network: network,
 	})
 	if err != nil {
