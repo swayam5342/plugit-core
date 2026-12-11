@@ -1,0 +1,12 @@
+/* Accent #4cb3f0, dark first. Light mode keeps a darker shade for contrast. */
+:root {
+  --sl-color-accent-low: #0d3a55;
+  --sl-color-accent: #1a7bb5;
+  --sl-color-accent-high: #0d3a55;
+  --sl-font-system-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #0d3a55;
+  --sl-color-accent: #4cb3f0;
+  --sl-color-accent-high: #a9dcf8;
+}
