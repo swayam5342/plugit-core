@@ -75,6 +75,9 @@ func TestNoChildHookMessageNamesTheFix(t *testing.T) {
 	if !strings.Contains(ErrNoChildHook.Error(), "RunParseChild") {
 		t.Errorf("ErrNoChildHook = %q, want it to name RunParseChild", ErrNoChildHook)
 	}
+	if !strings.Contains(ErrNoChildHook.Error(), "ARCHITECTURE.md") || strings.Contains(ErrNoChildHook.Error(), "docs/architecture.md") {
+		t.Errorf("ErrNoChildHook = %q, want it to point at ARCHITECTURE.md", ErrNoChildHook)
+	}
 }
 
 // A parse child that cannot start at all is a crash, not a missing hook.

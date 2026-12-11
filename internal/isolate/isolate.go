@@ -67,7 +67,7 @@ const (
 var (
 	ErrParserCrashed = errors.New("spec parser crashed")
 	ErrParseTimeout  = errors.New("spec parser timed out")
-	ErrNoChildHook   = errors.New("the parse child did not start: call core.RunParseChild first in main (see docs/architecture.md)")
+	ErrNoChildHook   = errors.New("the parse child did not start: call core.RunParseChild first in main (see ARCHITECTURE.md)")
 )
 
 // IsParseChild reports whether this process was started as a parse child.
