@@ -1,39 +1,49 @@
 ---
 import data from '../data/petstore-demo.json';
+const { operation, tool, tools } = data;
 ---
 <div class="demo">
-  <section aria-labelledby="demo-before">
-    <h3 id="demo-before">Before: one operation in the spec</h3>
-    <pre tabindex="0"><code>{data.spec}</code></pre>
-  </section>
-  <section aria-labelledby="demo-after">
-    <h3 id="demo-after">After: {data.tools.length} tools the model sees</h3>
+  <div class="pair">
+    <section aria-labelledby="demo-before">
+      <h3 id="demo-before">In the spec</h3>
+      <p class="sub"><span class="badge">GET</span> <code>/pet/{'{petId}'}</code></p>
+      <pre tabindex="0"><code>{JSON.stringify(operation, null, 2)}</code></pre>
+    </section>
+    <section aria-labelledby="demo-after">
+      <h3 id="demo-after">What the model gets</h3>
+      <p class="sub"><span class="badge">{tool.badge}</span> <code>{tool.name}</code> <span class="target">{tool.target}</span></p>
+      <pre tabindex="0"><code>{JSON.stringify({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema }, null, 2)}</code></pre>
+    </section>
+  </div>
+  <section aria-labelledby="demo-all">
+    <h3 id="demo-all">All {tools.length} tools served (read-only)</h3>
     <ul>
-      {data.tools.map((t) => (
-        <li class:list={{ match: t.name === 'getPetById' }}>
-          <p class="head"><span class="badge">{t.badge}</span> <code>{t.target}</code></p>
-          <p class="name">{t.name}</p>
-          <details>
-            <summary>inputSchema</summary>
-            <pre tabindex="0"><code>{JSON.stringify(t.inputSchema, null, 2)}</code></pre>
-          </details>
+      {tools.map((t) => (
+        <li class:list={{ match: t.name === tool.name }}>
+          <span class="badge">{t.badge}</span>
+          <code class="n">{t.name}</code>
+          <code class="t">{t.target}</code>
         </li>
       ))}
     </ul>
   </section>
 </div>
 <style>
-  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
-  @media (max-width: 50rem) { .demo { grid-template-columns: minmax(0, 1fr); } }
-  section { min-width: 0; }
-  h3 { margin-top: 0; font-size: var(--sl-text-lg); }
-  pre { overflow-x: auto; max-height: 30rem; margin: 0; padding: 0.75rem; font-size: var(--sl-text-xs); background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.4rem; }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
-  li { margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; min-width: 0; }
-  li.match { border-color: var(--sl-color-accent); }
-  p { margin: 0; overflow-wrap: anywhere; }
-  .name { font-weight: 600; }
-  .badge { font: 700 var(--sl-text-xs) var(--sl-font-system-mono); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); padding: 0.1rem 0.4rem; border-radius: 0.25rem; }
-  summary { cursor: pointer; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
-  details pre { margin-top: 0.4rem; max-height: 14rem; }
+  .demo { display: grid; gap: 2rem; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  @media (max-width: 50rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  section { min-width: 0; display: flex; flex-direction: column; margin: 0 !important; }
+  h3 { margin: 0 0 0.25rem !important; font-size: var(--sl-text-lg); }
+  .sub { margin: 0 0 0.6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); overflow-wrap: anywhere; }
+  .sub code { color: var(--sl-color-white); }
+  .target { font-family: var(--sl-font-system-mono); }
+  pre { flex: 1; overflow-x: auto; margin: 0; padding: 0.9rem 1rem; font-size: var(--sl-text-xs); line-height: 1.6; background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
+  ul { list-style: none; padding: 0; margin: 0.6rem 0 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); font-size: var(--sl-text-sm); }
+  li { margin: 0; padding: 0.4rem 0.9rem; display: grid; grid-template-columns: 3.4rem minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+  li + li { border-top: 1px solid var(--sl-color-gray-6); }
+  li.match { background: var(--sl-color-accent-low); }
+  li code { background: none; padding: 0; overflow-wrap: anywhere; }
+  .t { color: var(--sl-color-gray-3); }
+  @media (max-width: 30rem) { li { grid-template-columns: 3.4rem minmax(0, 1fr); } .t { grid-column: 2; } }
+  .badge { font: 700 var(--sl-text-xs) var(--sl-font-system-mono); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); padding: 0.1rem 0.4rem; border-radius: 0.25rem; justify-self: start; }
 </style>

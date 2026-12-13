@@ -1,145 +1,80 @@
 {
-  "spec": "{\n  \"tags\": [\n    \"pet\"\n  ],\n  \"summary\": \"Find pet by ID.\",\n  \"description\": \"Returns a single pet.\",\n  \"operationId\": \"getPetById\",\n  \"parameters\": [\n    {\n      \"name\": \"petId\",\n      \"in\": \"path\",\n      \"description\": \"ID of pet to return\",\n      \"required\": true,\n      \"schema\": {\n        \"type\": \"integer\",\n        \"format\": \"int64\"\n      }\n    }\n  ],\n  \"responses\": {\n    \"200\": {\n      \"description\": \"successful operation\",\n      \"content\": {\n        \"application/json\": {\n          \"schema\": {\n            \"$ref\": \"#/components/schemas/Pet\"\n          }\n        },\n        \"application/xml\": {\n          \"schema\": {\n            \"$ref\": \"#/components/schemas/Pet\"\n          }\n        }\n      }\n    },\n    \"400\": {\n      \"description\": \"Invalid ID supplied\"\n    },\n    \"404\": {\n      \"description\": \"Pet not found\"\n    },\n    \"default\": {\n      \"description\": \"Unexpected error\"\n    }\n  },\n  \"security\": [\n    {\n      \"api_key\": []\n    },\n    {\n      \"petstore_auth\": [\n        \"write:pets\",\n        \"read:pets\"\n      ]\n    }\n  ]\n}",
+  "operation": {
+    "summary": "Find pet by ID.",
+    "operationId": "getPetById",
+    "parameters": [
+      {
+        "name": "petId",
+        "in": "path",
+        "description": "ID of pet to return",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    ]
+  },
+  "tool": {
+    "name": "getPetById",
+    "badge": "GET",
+    "target": "/pet/{petId}",
+    "description": "Find pet by ID.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "petId": {
+          "description": "ID of pet to return",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "petId"
+      ],
+      "type": "object"
+    }
+  },
   "tools": [
     {
       "name": "findPetsByStatus",
       "badge": "GET",
-      "target": "/pet/findByStatus",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "status": {
-            "default": "available",
-            "description": "Status values that need to be considered for filter",
-            "enum": [
-              "available",
-              "pending",
-              "sold"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "status"
-        ],
-        "type": "object"
-      }
+      "target": "/pet/findByStatus"
     },
     {
       "name": "findPetsByTags",
       "badge": "GET",
-      "target": "/pet/findByTags",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "tags": {
-            "description": "Tags to filter by",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "tags"
-        ],
-        "type": "object"
-      }
+      "target": "/pet/findByTags"
     },
     {
       "name": "getInventory",
       "badge": "GET",
-      "target": "/store/inventory",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {},
-        "type": "object"
-      }
+      "target": "/store/inventory"
     },
     {
       "name": "getOrderById",
       "badge": "GET",
-      "target": "/store/order/{orderId}",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "orderId": {
-            "description": "ID of order that needs to be fetched",
-            "format": "int64",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "orderId"
-        ],
-        "type": "object"
-      }
+      "target": "/store/order/{orderId}"
     },
     {
       "name": "getPetById",
       "badge": "GET",
-      "target": "/pet/{petId}",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "petId": {
-            "description": "ID of pet to return",
-            "format": "int64",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "petId"
-        ],
-        "type": "object"
-      }
+      "target": "/pet/{petId}"
     },
     {
       "name": "getUserByName",
       "badge": "GET",
-      "target": "/user/{username}",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "username": {
-            "description": "The name that needs to be fetched. Use user1 for testing",
-            "type": "string"
-          }
-        },
-        "required": [
-          "username"
-        ],
-        "type": "object"
-      }
+      "target": "/user/{username}"
     },
     {
       "name": "loginUser",
       "badge": "GET",
-      "target": "/user/login",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "password": {
-            "description": "The password for login in clear text",
-            "type": "string"
-          },
-          "username": {
-            "description": "The user name for login",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      }
+      "target": "/user/login"
     },
     {
       "name": "logoutUser",
       "badge": "GET",
-      "target": "/user/logout",
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {},
-        "type": "object"
-      }
+      "target": "/user/logout"
     }
   ]
 }

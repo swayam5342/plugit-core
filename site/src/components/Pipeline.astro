@@ -15,7 +15,7 @@ const outs = [
   <ol class="stages" aria-label="Pipeline">
     {stages.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
   </ol>
-  <p class="then" aria-hidden="true">then serve with one of</p>
+  <p class="then">then serve with one of</p>
   <ul class="outs">
     {outs.map((o) => (
       <li class:list={{ warn: o.warn }}>

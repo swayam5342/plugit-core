@@ -1,9 +1,11 @@
-/* Accent #4cb3f0, dark first. Light mode keeps a darker shade for contrast. */
+/* Accent #4cb3f0, dark first. Light mode keeps a darker shade for contrast. These rules are unlayered, so they beat Starlight's layered defaults. */
 :root {
-  --sl-color-accent-low: #0d3a55;
+  --sl-font-system-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6ecfb;
   --sl-color-accent: #1a7bb5;
   --sl-color-accent-high: #0d3a55;
-  --sl-font-system-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 }
 :root[data-theme='dark'] {
   --sl-color-accent-low: #0d3a55;
@@ -11,7 +13,7 @@
   --sl-color-accent-high: #a9dcf8;
 }
 
-/* Wider main column than Starlight's 45rem. Applies from 50rem up; checked at 1000, 1150 and 1280 px, no horizontal scroll. */
+/* Wider main column than Starlight's 45rem. The rule is unscoped, so it binds only when the content pane is wider than 45rem; checked at 1000, 1150 and 1280 px, no horizontal scroll. */
 :root {
   --sl-content-width: 64rem;
 }
