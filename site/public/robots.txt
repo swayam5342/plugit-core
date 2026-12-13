@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://core.plugit.swayam.li/sitemap-index.xml
+
+# LLM-readable index of the docs (https://llmstxt.org)
+# llms.txt: https://core.plugit.swayam.li/llms.txt

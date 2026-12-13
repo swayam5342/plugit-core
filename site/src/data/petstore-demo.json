@@ -1,0 +1,274 @@
+{
+  "selected": "getPetById",
+  "tools": [
+    {
+      "name": "findPetsByStatus",
+      "badge": "GET",
+      "target": "/pet/findByStatus",
+      "operation": {
+        "summary": "Finds Pets by status.",
+        "operationId": "findPetsByStatus",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Status values that need to be considered for filter",
+            "required": true,
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "default": "available",
+              "enum": [
+                "available",
+                "pending",
+                "sold"
+              ]
+            }
+          }
+        ]
+      },
+      "description": "Finds Pets by status.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "default": "available",
+            "description": "Status values that need to be considered for filter",
+            "enum": [
+              "available",
+              "pending",
+              "sold"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "findPetsByTags",
+      "badge": "GET",
+      "target": "/pet/findByTags",
+      "operation": {
+        "summary": "Finds Pets by tags.",
+        "operationId": "findPetsByTags",
+        "parameters": [
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Tags to filter by",
+            "required": true,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "description": "Finds Pets by tags.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "tags": {
+            "description": "Tags to filter by",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tags"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "getInventory",
+      "badge": "GET",
+      "target": "/store/inventory",
+      "operation": {
+        "summary": "Returns pet inventories by status.",
+        "operationId": "getInventory"
+      },
+      "description": "Returns pet inventories by status.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "getOrderById",
+      "badge": "GET",
+      "target": "/store/order/{orderId}",
+      "operation": {
+        "summary": "Find purchase order by ID.",
+        "operationId": "getOrderById",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "description": "ID of order that needs to be fetched",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ]
+      },
+      "description": "Find purchase order by ID.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "orderId": {
+            "description": "ID of order that needs to be fetched",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "orderId"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "getPetById",
+      "badge": "GET",
+      "target": "/pet/{petId}",
+      "operation": {
+        "summary": "Find pet by ID.",
+        "operationId": "getPetById",
+        "parameters": [
+          {
+            "name": "petId",
+            "in": "path",
+            "description": "ID of pet to return",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ]
+      },
+      "description": "Find pet by ID.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "petId": {
+            "description": "ID of pet to return",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "petId"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "getUserByName",
+      "badge": "GET",
+      "target": "/user/{username}",
+      "operation": {
+        "summary": "Get user by user name.",
+        "operationId": "getUserByName",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "The name that needs to be fetched. Use user1 for testing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "description": "Get user by user name.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "description": "The name that needs to be fetched. Use user1 for testing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "loginUser",
+      "badge": "GET",
+      "target": "/user/login",
+      "operation": {
+        "summary": "Logs user into the system.",
+        "operationId": "loginUser",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "description": "The user name for login",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "password",
+            "in": "query",
+            "description": "The password for login in clear text",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "description": "Logs user into the system.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "description": "The password for login in clear text",
+            "type": "string"
+          },
+          "username": {
+            "description": "The user name for login",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "logoutUser",
+      "badge": "GET",
+      "target": "/user/logout",
+      "operation": {
+        "summary": "Logs out current logged in user session.",
+        "operationId": "logoutUser",
+        "parameters": []
+      },
+      "description": "Logs out current logged in user session.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  ]
+}

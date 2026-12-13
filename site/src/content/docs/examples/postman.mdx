@@ -1,0 +1,55 @@
+---
+title: Postman
+description: Serve a Postman collection's GET requests, picked by folder and method.
+sidebar:
+  order: 2
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/postman/main.go?raw';
+import collection from '../../../../../examples/postman/pets.postman.json?raw';
+import out from '../../../../../examples/postman/output.txt?raw';
+
+## What you'll build
+
+A program that reads a Postman collection and serves the GET requests in its Pets folder as tools.
+
+It loads this collection, `pets.postman.json`, saved next to `main.go`:
+
+<Code code={collection} lang="json" title="pets.postman.json" />
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+The shape is the tutorial's. What is new is the format and how the tools are picked.
+
+- **`Format: "postman"`** says the input is a Postman collection, v2.0 or v2.1. `""` would detect it too.
+- **Requests become tools.** A tool's name comes from the request's name, so "Get pet" becomes `Get_pet`. Give it a better one with an `Override`, as in [step 2](/tutorial/choose-tools/).
+- **Top-level folders become tags.** A request in a nested folder, like Owners, takes the tag of its top-level folder, Pets.
+- **`IncludeTags` and `Methods`** filter the whole collection when `Selection.Tools` lists no keys. Here they keep the GET requests tagged Pets. The PUT in Owners and the POST are left out.
+- **Path variables become params.** `:petId` in the URL becomes the `petId` param of `Get_pet`.
+- **Base URL variables are only suggestions.** `{{baseUrl}}` is offered in `Manifest.Endpoints`, which the program prints. The server calls the endpoint you pass, and nothing else.
+- **The collection's auth is ignored.** The `bearer` block in the collection is not used, and the manifest warns about it. Send a credential with `ServerConfig.Credentials`, as in [step 3](/tutorial/credentials/).
+
+## Run it
+
+```sh
+go run . pets.postman.json https://pets.example.test/v1
+```
+
+`pets.example.test` is a placeholder. Use your API's base URL. It then waits for an MCP client on stdin, like [step 1](/tutorial/first-steps/) of the tutorial.
+
+On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+The summary, then one call made by the example's test: `Get_pet` with `petId` set to `"1"`. The test shows the request the fake upstream got, then the result.
+
+<Code code={out} lang="text" title="stderr, then one call" />
+
+## Recap
+
+You served a collection's GET requests, picked by folder and method, against an endpoint you chose.

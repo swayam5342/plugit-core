@@ -1,0 +1,53 @@
+---
+title: 5. Serve over HTTP
+description: Serve the same server on a loopback address, behind a bearer token.
+sidebar:
+  order: 5
+---
+
+import { Aside, Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/tutorial/05-serve-http/main.go?raw';
+import out from '../../../../../examples/tutorial/05-serve-http/output.txt?raw';
+
+## What you'll build
+
+Step 3's server, served over HTTP instead of stdio, on `127.0.0.1:8808`, and only to callers that send a bearer token.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+- **`ServeLoopback(ctx, addr, token, ready)`** listens on a loopback address and rejects every request that lacks `Authorization: Bearer <token>`. It refuses a non-loopback address.
+- **Two tokens.** `PETSTORE_MCP_TOKEN` guards your MCP server. `PETSTORE_TOKEN` is still the credential sent to the petstore. They are different secrets.
+- **No token, no server.** If `PETSTORE_MCP_TOKEN` is empty, the program stops. It never serves without auth.
+- **No `os.Stdin` or `os.Stdout`.** With HTTP, stdout is free, but the summary still goes to stderr for consistency.
+
+<Aside type="danger" title="Handler has no access control">
+`core.Server` also has a `Handler` method, for mounting the server inside your own HTTP stack. It has no access control: auth and TLS in front of it are yours. If you cannot say what protects it, use `ServeLoopback`.
+</Aside>
+
+## Run it
+
+```sh
+export PETSTORE_TOKEN=test-token-123
+export PETSTORE_MCP_TOKEN=pick-a-long-random-string
+go run . petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+In PowerShell, set them with `$env:PETSTORE_TOKEN = "test-token-123"` and `$env:PETSTORE_MCP_TOKEN = "pick-a-long-random-string"` instead of `export`.
+
+Connect a client to `http://127.0.0.1:8808/mcp` and send the header `Authorization: Bearer pick-a-long-random-string`.
+
+## What you'll see
+
+`PORT` stands for `8808`, or whatever port you ask for.
+
+<Code code={out} lang="text" title="stderr" />
+
+## Recap
+
+The same tools are now reachable over HTTP, locked to loopback, with a bearer token you set.
+
+Next: [6. Test your server](/tutorial/test-your-server/).

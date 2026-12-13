@@ -1,0 +1,36 @@
+---
+title: What's yours
+description: Authentication and TLS in front of Handler, where secrets live, and a clean stdout.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="danger" title="Server.Handler has no access control">
+It has no access control: auth and TLS in front of it are yours. It does no authentication, no TLS and no Origin check. Anyone who can send it a request can call every listed tool with the server's credential.
+</Aside>
+
+The library enforces the rest of [the security model](/security/model/). These parts are yours.
+
+## Auth and TLS in front of `Server.Handler`
+
+`Server.Handler` serves MCP over Streamable HTTP to whoever reaches it. Before anything other than your own process can reach it, put it behind something that authenticates callers and terminates TLS. With several servers, map each caller to the servers it may use.
+
+The MCP SDK's DNS-rebinding check stays on. A request that arrives on a loopback listener with a non-loopback `Host` is refused (403). A reverse proxy on the same host must forward a loopback `Host` (`localhost`, `127.0.0.1` or `::1`), or the server must listen on a non-loopback address.
+
+The upstream protections still apply to every call it makes.
+
+For one local client, `Server.ServeLoopback` is the guarded alternative: loopback addresses only, a bearer token compared in constant time, and requests with a non-loopback `Host` or a browser `Origin`, or a cross-site one, refused. The [tutorial](/tutorial/serve-http/) builds the loopback one.
+
+## Where secrets live
+
+The library never reads a secret from the environment, a file or a keyring itself. Your `CredentialSource` and `RefreshStore` decide. Keep secrets out of command-line arguments and config files. Put every other secret value of a credential in `Credential.ExtraSecrets`, so it is redacted too.
+
+## The mode and network relaxations you choose
+
+`ServerConfig.Mode`, `NetworkOptions.AllowPrivate`, `NetworkOptions.AllowInsecure`, `LoadOptions.Trusted` and the logging settings are yours to set, per server. The defaults are the safe ones.
+
+## A clean stdout
+
+With `Server.ServeStdio` on stdout, nothing else may be written there: stdout carries JSON-RPC, and anything else breaks the connection. `ServeStdio` writes only the protocol. Send your own messages to stderr.

@@ -1,0 +1,52 @@
+---
+title: Errors
+description: Every sentinel error of core, what it means and what to do.
+sidebar:
+  order: 2
+---
+
+Branch on these with `errors.Is`. Each one but `ErrResponseFields` is an internal error's value, so `errors.Is` matches it wherever in the library it came from. A test keeps this page in step with the code: it fails when a sentinel is missing here.
+
+A `Load` failure matches at most one of `ErrUnsupportedFormat`, `ErrInvalidSpec` and `ErrUnsupportedSpec`. It matches none of them when the parser never gave an answer: a timeout, a crash or a missing hook.
+
+## Loading
+
+| Error | What it means | What to do |
+|---|---|---|
+| `ErrNoChildHook` | The program didn't run the parse-child hook in `main`. `Load` never parses without it. A host whose own environment holds `PLUGIT_PARSE_CHILD` gets it too. | Run `core.IsParseChild()` first in `main` and in `TestMain`. See [Install and the parse-child hook](/start/install/). Don't set `PLUGIT_PARSE_CHILD` yourself. |
+| `ErrUnsupportedFormat` | No format matched the input, or `LoadOptions.Format` names none. | Check the file is an OpenAPI, Swagger, Postman, HAR or GraphQL document. Set `Format` to one of `FormatNames`. |
+| `ErrInvalidSpec` | The format is recognised but the input is malformed: a syntax error, a `$ref` cycle, a GraphQL schema that doesn't validate. | Fix the spec. |
+| `ErrUnsupportedSpec` | The input is well formed, but its version or kind isn't supported. Refusals of both REST and GraphQL match it. | Use a supported version, or drop what can't be served. |
+| `ErrParseTimeout` | The parse child ran out of time (30 s by default). | Try a smaller spec, or raise `ParseRunner.Timeout`. |
+| `ErrParserCrashed` | The parse child crashed, or its output was unusable, or the OpenAPI parser panicked and the panic was recovered. | Treat the input as hostile or broken. Your program is still running: that is the point of the child. |
+| `ErrSpecTooLarge` | `FetchSpec` read more than its cap. | Check the source. Raise `NetworkOptions.MaxSpecBytes` only if you trust it. See [Limits](/reference/limits/). |
+| `ErrResponseFields` | `NewServer` refused a toolset because a GraphQL tool's response fields don't compile against the schema. The error names each tool and why. | Fix the `ResponseFields` paths. |
+| `ErrProtocolUnsupported` | This build can't serve the manifest's protocol. | Check it with `CheckProtocol` before resolving any secret for it. |
+
+## HAR captures
+
+| Error | What it means | What to do |
+|---|---|---|
+| `ErrUnsupportedHAR` | Not a HAR 1.1 or 1.2 capture, or a shapes document of a version this build doesn't know. It also matches `ErrUnsupportedSpec`. | Export the capture again. |
+| `ErrHAREndpoint` | `LoadOptions.Endpoint` can't be scrubbed for. It must be `http(s)://host[:port][/base/path]` with no query, fragment or userinfo. | Fix the endpoint. |
+| `ErrHAREndpointMismatch` | A shapes snapshot was scrubbed for another endpoint than `LoadOptions.Endpoint`, or it is a survey. | Load the raw capture again with this endpoint. |
+| `ErrHARRetemplateNeedsCapture` | A shapes snapshot was templated with another version or other param patterns. | Load the raw capture again. |
+| `ErrHARTemplatingVersion` | A HAR templating version this build doesn't know. | Use `LatestHARTemplating` or an older known version. |
+| `ErrHARParamPattern` | A HAR param pattern isn't a `/`-rooted path of literal segments, empty segments and `{}` with at least one `{}`. | Fix the pattern. Check them first with `CheckHARParams`. |
+
+## Calling the upstream
+
+| Error | What it means | What to do |
+|---|---|---|
+| `ErrPrivateAddress` | The upstream resolved to a private or reserved address. | Set `NetworkOptions.AllowPrivate` for a private one. Cloud-metadata and other reserved addresses are always refused. |
+| `ErrRedirectBlocked` | The upstream redirected to another origin. | Point `Endpoint` at the final origin. |
+| `ErrTooManyRedirects` | The upstream redirected too many times. | Check the endpoint for a redirect loop. |
+| `ErrSecretInResponse` | `Fetch` refused a body that carries the credential or a secret. | Don't use that response as spec text. Find out why the upstream echoes your secret. |
+
+## Policy and OAuth
+
+| Error | What it means | What to do |
+|---|---|---|
+| `ErrInvalidPolicy` | `CheckMode` or `CheckPolicy` refused a value. | Use `ModeReadOnly`, `ModeConfirmWrites` or `ModeFull`, and `PolicyAllow`, `PolicyConfirm` or `PolicyDeny`. |
+| `ErrNoRefreshToken` | No OAuth refresh token is stored: `OAuthConfig.Store` is nil, or the device-flow sign-in hasn't run. The message says "run `plugit auth`"; that hint is for the PlugIt app. With the library, run your own sign-in flow. | Run `StartDeviceSignIn` and `DeviceSignIn.Wait`, then store the token. |
+| `ErrRefreshSave` | A `RefreshStore` wraps it when the OAuth grant worked and only saving the rotated refresh token failed. | The old token is spent. Fix the store and sign in again. |

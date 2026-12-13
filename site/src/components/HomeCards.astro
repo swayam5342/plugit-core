@@ -1,0 +1,32 @@
+---
+// A grid of linked cards. `code` is the API name or file the card is about.
+interface Props {
+  items: { title: string; href: string; text: string; code: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="cards not-content">
+  {items.map((c) => (
+    <li>
+      <a href={c.href}>
+        <code>{c.code}</code>
+        <strong>{c.title}</strong>
+        <span>{c.text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .cards { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  li { margin: 0; }
+  a {
+    height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.4rem;
+    padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--sl-color-gray-5); border-top: 3px solid var(--sl-color-accent);
+    border-radius: 0.5rem; background: var(--sl-color-black); color: var(--sl-color-gray-2); text-decoration: none;
+  }
+  a:hover { border-color: var(--sl-color-accent); }
+  a:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+  code { align-self: flex-start; font: var(--sl-text-xs) var(--sl-font-system-mono); color: var(--sl-color-accent-high); background: var(--sl-color-accent-low); padding: 0.15rem 0.4rem; border-radius: 0.25rem; overflow-wrap: anywhere; }
+  strong { color: var(--sl-color-white); font-size: var(--sl-text-lg); font-weight: 600; }
+  span { font-size: var(--sl-text-sm); line-height: 1.5; }
+</style>

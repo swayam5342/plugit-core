@@ -1,0 +1,39 @@
+---
+title: Examples
+description: Complete, tested programs, one per input format, plus a multi-tenant gateway.
+sidebar:
+  order: 0
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Each example is a complete program in the tutorial's shape: the parse-child hook first, a summary on stderr, and a test that makes one call against a fake upstream. Its output on each page comes from that test.
+
+The source is in [`examples/`](https://github.com/swayam5342/plugit-core/tree/main/examples) on GitHub, input files included.
+
+## Formats
+
+<CardGrid>
+  <LinkCard title="GraphQL" href="/examples/graphql/" description="Serve a schema's queries. Each document is fixed at load; the model fills in variables only." />
+  <LinkCard title="Postman" href="/examples/postman/" description="Serve a collection's GET requests, picked by folder and method." />
+  <LinkCard title="HAR capture" href="/examples/har/" description="Serve the API calls a browser recorded, scrubbed so no captured value survives." />
+</CardGrid>
+
+## Embedding
+
+<CardGrid>
+  <LinkCard title="Multi-tenant gateway" href="/examples/gateway/" description="One HTTP server, a separate MCP server per tenant. Auth and TLS in front of it are yours." />
+</CardGrid>
+
+## The tutorial
+
+Six steps, one OpenAPI spec, each a program of its own.
+
+<CardGrid>
+  <LinkCard title="1. First steps" href="/tutorial/first-steps/" description="Load a spec, pick its read-only tools and serve them over stdio." />
+  <LinkCard title="2. Choose your tools" href="/tutorial/choose-tools/" description="Pick tools by operation, rename them and count what they cost." />
+  <LinkCard title="3. Credentials" href="/tutorial/credentials/" description="Send a bearer token, and fix a parameter the model never sees." />
+  <LinkCard title="4. Allow writes" href="/tutorial/allow-writes/" description="Confirmation for writes, and a tool that is always refused." />
+  <LinkCard title="5. Serve over HTTP" href="/tutorial/serve-http/" description="Serve on loopback, behind a bearer token." />
+  <LinkCard title="6. Test your server" href="/tutorial/test-your-server/" description="Test the tools with Server.Invoke against an upstream you control." />
+</CardGrid>

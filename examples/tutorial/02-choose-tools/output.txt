@@ -1,0 +1,4 @@
+serving find_pets: GET /pet/findByStatus
+serving get_pet: GET /pet/{petId}
+serving getInventory: GET /store/inventory
+about ≈243 tokens of tool descriptions

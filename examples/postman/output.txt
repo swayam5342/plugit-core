@@ -1,0 +1,11 @@
+the collection suggests [https://pets.example.test/v1]
+serving List_pets: GET /pets
+serving Get_pet: GET /pets/{petId}
+--- Get_pet {"petId": "1"} sends GET /pets/1
+--- and returns
+HTTP 200 OK application/json
+
+{
+  "id": 1,
+  "name": "Rex"
+}

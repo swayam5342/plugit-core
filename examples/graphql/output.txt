@@ -1,0 +1,17 @@
+serving matrix: query matrix
+serving node: query node
+serving org: query org
+serving search: query search
+serving user: query user
+serving users: query users
+--- user {"id": "1"} sends
+query PlugIt_user($id: ID!) { user(id: $id) { id name email createdAt org { id name } role } }
+variables: {"id":"1"}
+--- and returns
+HTTP 200 OK application/json
+
+{
+  "id": "1",
+  "name": "Ada",
+  "role": "ADMIN"
+}

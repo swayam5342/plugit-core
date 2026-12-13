@@ -1,0 +1,15 @@
+serving find_pets: GET /pet/findByStatus
+serving get_pet: GET /pet/{petId}
+serving getInventory: GET /store/inventory
+credential: bearer token from PETSTORE_TOKEN, sent only to the endpoint's origin
+about ≈191 tokens of tool descriptions
+--- find_pets ->
+HTTP 200 OK application/json
+
+[
+  {
+    "id": 1,
+    "name": "Rex",
+    "status": "available"
+  }
+]

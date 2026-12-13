@@ -1,0 +1,15 @@
+{
+  "name": "plugit-core-site",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "node scripts/copy-spec.mjs && astro dev",
+    "build": "node scripts/copy-spec.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.3.5"
+  }
+}

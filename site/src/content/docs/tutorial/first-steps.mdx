@@ -1,0 +1,85 @@
+---
+title: 1. First steps
+description: Load a spec, pick its read-only tools and serve them over stdio.
+sidebar:
+  order: 1
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/tutorial/01-first-steps/main.go?raw';
+import out from '../../../../../examples/tutorial/01-first-steps/output.txt?raw';
+
+## What you'll build
+
+A program that reads an OpenAPI spec, keeps only the read-only operations, and serves them as MCP tools over stdio. It is about 70 lines.
+
+You need Go and the [petstore3.json](/petstore3.json) spec saved next to your `main.go`.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+Everything is new in step 1. These are the parts to understand: the hook, `FetchSpec`, `Load`, `Select`, `ServeStdio` and the summary on stderr.
+
+- **The hook.** `core.Load` parses the spec in a child process, which is your own program run again. `IsParseChild` and `RunParseChild` must come first in `main`, before flags, logging or any use of stdin or stdout. Without the hook, `Load` fails with `ErrNoChildHook`. See [Install and the parse-child hook](/start/install/).
+- **`FetchSpec`** reads a file or an http(s) URL. The zero `NetworkOptions` is the safe default: private addresses are refused.
+- **`Load`** parses the spec and returns a manifest of every operation.
+- **`Select`** picks tools. `Safety: []string{"read-only"}` keeps the operations that only read.
+- **`ServeStdio`** speaks MCP on stdin and stdout.
+- **The summary goes to stderr.** On stdio, stdout belongs to MCP. Anything else printed there breaks the connection. Write your own messages to stderr.
+
+`run` takes the endpoint and the `NetworkOptions` as arguments, so the tests can point it at a local server. `main` passes the safe default.
+
+## Run it
+
+```sh
+go mod init petstore
+go get github.com/swayam5342/plugit-core@latest
+go run . petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+It then waits for an MCP client on stdin. Press Ctrl+C to stop. To try it without a client, build it and use the MCP Inspector:
+
+```sh
+go build -o petstore .
+npx @modelcontextprotocol/inspector ./petstore petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+### Connect a client
+
+The client config needs a built binary: `go build -o petstore .` (on Windows that makes `petstore.exe`, so use that name below).
+
+Claude Code:
+
+```sh
+claude mcp add --transport stdio petstore -- /full/path/to/petstore /full/path/to/petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+Claude Desktop reads `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/`, Windows `%APPDATA%\Claude\`, Linux `~/.config/Claude/`). Use absolute paths, then restart the app:
+
+```json
+{
+  "mcpServers": {
+    "petstore": {
+      "command": "/full/path/to/petstore",
+      "args": ["/full/path/to/petstore3.json", "https://petstore3.swagger.io/api/v3"]
+    }
+  }
+}
+```
+
+## What you'll see
+
+Your program prints one line per tool on stderr. In a terminal that is the screen. In Claude Desktop it is the server's log file. The badge and path come from `core.Describe`.
+
+<Code code={out} lang="text" title="stderr" />
+
+The tools themselves show up in your client.
+
+## Recap
+
+You loaded a spec, kept only the tools that read, and served them over stdio, with the hook first and the summary on stderr.
+
+Next: [2. Choose your tools](/tutorial/choose-tools/).

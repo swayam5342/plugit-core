@@ -1,0 +1,24 @@
+serving delete_pet: DELETE /pet/{petId}
+delete_pet: deny (this tool is set to deny; change it with `plugit edit`)
+serving find_pets: GET /pet/findByStatus
+find_pets: allow
+serving get_pet: GET /pet/{petId}
+get_pet: allow
+serving getInventory: GET /store/inventory
+getInventory: allow
+serving add_pet: POST /pet
+add_pet: confirm (this is a write tool and the API is in confirm-writes mode)
+credential: bearer token from PETSTORE_TOKEN, sent only to the endpoint's origin
+about ≈482 tokens of tool descriptions
+--- add_pet, not confirmed ->
+refused: add_pet: this is a write tool and the API is in confirm-writes mode and needs confirmation (InvokeOptions.Confirmed)
+--- add_pet, confirmed ->
+HTTP 200 OK application/json
+
+{
+  "id": 7,
+  "name": "Rex",
+  "status": "available"
+}
+--- delete_pet, confirmed ->
+refused: delete_pet: denied by policy: this tool is set to deny; change it with `plugit edit`

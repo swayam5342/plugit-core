@@ -1,0 +1,55 @@
+---
+title: 4. Allow writes, safely
+description: Confirm writes before they run, and refuse a tool outright.
+sidebar:
+  order: 4
+---
+
+import { Aside, Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/tutorial/04-allow-writes/main.go?raw';
+import out from '../../../../../examples/tutorial/04-allow-writes/output.txt?raw';
+
+## What you'll build
+
+Two more tools: `add_pet` (a write) and `delete_pet` (refused in every mode). Writes ask for confirmation first.
+
+<Aside type="caution" title="Writes go to a shared public demo">
+If you run this against `https://petstore3.swagger.io/api/v3`, a confirmed `add_pet` really creates a pet on a demo server that other people use. Point `ENDPOINT` at your own API to avoid that.
+</Aside>
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+- **`Mode`** is the server's policy. The default is read-only, which refuses every write. `ModeConfirmWrites` lets writes through, but only after someone says yes.
+- **Confirmation** uses MCP elicitation: the server asks the client, and the client asks you. [Claude Code](https://code.claude.com/docs/en/mcp) supports elicitation. A client that does not is treated as answering no, and the tool result says so.
+- **If your program asks its own user,** skip elicitation and call `Server.Invoke` with `InvokeOptions{Confirmed: true}`. That is your program saying its user agreed. The example output below uses it.
+- **`Override.Policy`** sets a rule for one tool. It can only tighten the mode. `PolicyDeny` refuses `delete_pet` in every mode.
+- **`Decide`** is the rule table the server uses. Give it a tool's safety, the mode and the policy, and it returns `allow`, `confirm` or `deny` with the reason. The program prints it so you can see each decision before any call.
+
+The deny reason says "change it with `plugit edit`". That hint is written for the PlugIt app. With plugit-core you change a policy in your own code, through `Override.Policy`.
+
+The fixed `status` from step 3 still applies to every tool. `add_pet` declares `status` as a body field, so it goes into the body as `"status":"available"`, is hidden from the model, and every pet `add_pet` creates is available. Every other call without a `status` of its own gets `?status=available`.
+
+## Run it
+
+```sh
+export PETSTORE_TOKEN=test-token-123
+go run . petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+In PowerShell, set it with `$env:PETSTORE_TOKEN = "test-token-123"` instead of `export`.
+
+## What you'll see
+
+First the decisions, on stderr. Then three calls made by the tutorial's test through `Server.Invoke`. They are from the tutorial's test upstream; the live demo returns its own data.
+
+<Code code={out} lang="text" title="stderr, then call results" />
+
+## Recap
+
+Writes now need a yes, one tool is refused for good, and `Decide` shows the outcome before anything runs.
+
+Next: [5. Serve over HTTP](/tutorial/serve-http/).

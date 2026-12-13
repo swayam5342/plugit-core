@@ -1,0 +1,31 @@
+/* Accent #4cb3f0, dark first. Light mode keeps a darker shade for contrast. These rules are unlayered, so they beat Starlight's layered defaults. */
+:root {
+  --sl-font-system-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6ecfb;
+  --sl-color-accent: #1a7bb5;
+  --sl-color-accent-high: #0d3a55;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #0d3a55;
+  --sl-color-accent: #4cb3f0;
+  --sl-color-accent-high: #a9dcf8;
+}
+
+/* Wider main column than Starlight's 45rem. The rule is unscoped, so it binds only when the content pane is wider than 45rem; checked at 1000, 1150 and 1280 px, no horizontal scroll. */
+:root {
+  --sl-content-width: 64rem;
+}
+
+/* "On this page": Starlight sizes this column and the main pane from --sl-sidebar-width, shared with the
+   left nav. Scoping a smaller value to these two elements narrows the TOC without touching the nav. */
+@media (min-width: 72rem) {
+  .right-sidebar-container,
+  .main-pane {
+    --sl-sidebar-width: 15rem;
+  }
+  .right-sidebar .sl-container {
+    max-width: 14rem;
+  }
+}

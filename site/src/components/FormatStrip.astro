@@ -1,0 +1,23 @@
+---
+const formats = [
+  { name: 'OpenAPI 3.x' },
+  { name: 'Swagger 2.0' },
+  { name: 'Postman' },
+  { name: 'GraphQL', note: 'SDL + introspection' },
+  { name: 'HAR' },
+  { name: 'gRPC', note: 'planned', planned: true },
+];
+---
+<ul class="formats" aria-label="Supported formats">
+  {formats.map((f) => (
+    <li class:list={{ planned: f.planned }}>
+      <strong>{f.name}</strong>{f.note && <span>{f.note}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  .formats { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  li { margin: 0; padding: 0.4rem 0.8rem; border: 1px solid var(--sl-color-gray-5); border-radius: 999px; display: flex; gap: 0.5rem; align-items: baseline; }
+  li span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  li.planned { border-style: dashed; opacity: 0.75; }
+</style>

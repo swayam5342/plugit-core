@@ -1,0 +1,28 @@
+---
+// Every row is from `go doc NetworkOptions`, `ServerConfig` and `LoadOptions`.
+const rows = [
+  ['Private and internal addresses', 'refused', 'NetworkOptions.AllowPrivate'],
+  ['Credentials over plain http to a remote host', 'never sent', 'NetworkOptions.AllowInsecure'],
+  ['Upstream timeout', '30 s', 'NetworkOptions.Timeout'],
+  ['Response size cap', '1 MiB', 'NetworkOptions.MaxResponseBytes'],
+  ['Spec size cap (FetchSpec)', '20 MiB', 'NetworkOptions.MaxSpecBytes'],
+  ['Policy mode', 'read-only', 'ServerConfig.Mode'],
+  ['Where a spec is parsed', 'in a child process', 'LoadOptions.Trusted'],
+];
+---
+<div class="wrap">
+  <table>
+    <thead><tr><th>What</th><th>Zero-value default</th><th>The field that loosens it</th></tr></thead>
+    <tbody>
+      {rows.map(([what, def, field]) => (
+        <tr><td>{what}</td><td>{def}</td><td><code>{field.split('.').map((part, i) => (i ? <><wbr />.{part}</> : part))}</code></td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .wrap { overflow-x: auto; }
+  table { width: 100%; }
+  @media (min-width: 50rem) { table { display: table; } }
+  code { overflow-wrap: break-word; }
+</style>

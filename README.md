@@ -10,6 +10,8 @@ client and redaction. It is the library behind the
 [plugit](https://github.com/swayam5342/plugit) command, and any Go program
 can embed it.
 
+Docs: https://core.plugit.swayam.li
+
 ## Install
 
 ```sh

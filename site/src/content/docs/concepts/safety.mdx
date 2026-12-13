@@ -1,0 +1,48 @@
+---
+title: Safety and policy
+description: What a server does with each tool, by safety class, mode and per-tool policy.
+sidebar:
+  order: 2
+---
+
+Every tool has a **safety class**: `read-only`, `write` or `destructive`. A REST tool's class comes from its HTTP method, and an unknown method is `destructive`. A GraphQL query is `read-only`, and a mutation is `write`, raised to `destructive` when its field name starts with a delete verb. The heuristic only ever raises safety.
+
+A server has a **mode**, set by `ServerConfig.Mode`. The empty value is `read-only`.
+
+`Decide` answers what a server does with one call. The table is its output for a tool with no per-tool policy.
+
+| Tool safety | `ModeReadOnly` (also `""`) | `ModeConfirmWrites` | `ModeFull` |
+|---|---|---|---|
+| `read-only` | allow | allow | allow |
+| `write` | deny, and not listed | confirm | allow |
+| `destructive` | deny, and not listed | confirm | allow |
+
+- **allow** runs the call.
+- **confirm** asks the user first. A server sends the `plugit_confirm` elicitation, and `Server.Invoke` runs it only with `InvokeOptions.Confirmed`.
+- **deny** refuses the call. `ModeLists` says which safety classes a mode lists: those it allows or asks to confirm. A tool with `PolicyDeny` isn't listed in any mode.
+
+## A policy can tighten, never lift
+
+An `Override.Policy` is per tool. It can make a call stricter than the mode says. It can never lift what the mode forbids.
+
+| Policy | Effect |
+|---|---|
+| `""` | The mode decides. |
+| `PolicyAllow` | The same as `""`. It lifts nothing: a write tool in read-only mode is still denied. |
+| `PolicyConfirm` | Ask before each call, even for a read-only tool, and even in `ModeFull`. |
+| `PolicyDeny` | Refuse the call in any mode. |
+
+Here is the same decision for a `write` tool under each policy.
+
+| Policy | `ModeReadOnly` | `ModeConfirmWrites` | `ModeFull` |
+|---|---|---|---|
+| `""` | deny, not listed | confirm | allow |
+| `PolicyAllow` | deny, not listed | confirm | allow |
+| `PolicyConfirm` | deny, not listed | confirm | confirm |
+| `PolicyDeny` | deny, not listed | deny | deny |
+
+In read-only mode a write or destructive tool is denied and not listed, whatever its policy says. `PolicyDeny` also hides a tool in any mode, so the model never sees it.
+
+A mode or a policy that doesn't parse denies. Check yours first with `CheckMode` and `CheckPolicy`.
+
+The [tutorial](/tutorial/allow-writes/) shows a server moving from read-only to confirm-writes with one tool set to deny.

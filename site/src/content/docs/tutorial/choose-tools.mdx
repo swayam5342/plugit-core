@@ -1,0 +1,45 @@
+---
+title: 2. Choose your tools
+description: Pick tools by operation, rename them and count what they cost the model.
+sidebar:
+  order: 2
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/tutorial/02-choose-tools/main.go?raw';
+import out from '../../../../../examples/tutorial/02-choose-tools/output.txt?raw';
+
+## What you'll build
+
+Step 1 served every read-only operation, eight tools. A model does better with a few well-named ones. This step serves three, renames two, and prints what they cost in context.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+- **`Selection.Tools`** names operations by `model.NewOpKey(method, path)`. Only those operations become tools.
+- **`Override`** changes how a tool looks to the model. `Name` renames it. `Description` replaces the generated text. An empty `Override{}` keeps both.
+- **`Missing()`** lists keys that are not in the spec. A typo in a path would otherwise drop a tool silently, so the program stops instead.
+- **`EstimateTokens`** estimates the context the tool descriptions use. Every tool costs the model some, so this is how you see the price of adding one.
+
+`Selection` can also filter by tag, by method and by safety, and add a name prefix. This step picks by hand because that is the clearest way to see the result.
+
+## Run it
+
+```sh
+go run . petstore3.json https://petstore3.swagger.io/api/v3
+```
+
+## What you'll see
+
+The order is by operation key: method first, then path. Each line shows the new name.
+
+<Code code={out} lang="text" title="stderr" />
+
+## Recap
+
+You picked three tools by operation, renamed two, and checked their token cost.
+
+Next: [3. Credentials](/tutorial/credentials/).
