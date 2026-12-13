@@ -1,0 +1,73 @@
+---
+title: Multi-tenant gateway
+description: One HTTP server that serves a separate MCP server per tenant, with nothing shared between them.
+sidebar:
+  order: 4
+---
+
+import { Aside, Code } from '@astrojs/starlight/components';
+import mainSrc from '../../../../../examples/gateway/main.go?raw';
+import gatewaySrc from '../../../../../examples/gateway/gateway.go?raw';
+
+## What you'll build
+
+One HTTP server that serves a separate MCP server for each tenant at `/{tenant}/mcp`. Each tenant has its own spec, credential, call recorder, rate limit, policy mode and confirmation keys. Nothing is shared between tenants: `core` keeps no package-level state.
+
+<Aside type="danger" title="Auth and TLS are your job">
+It uses `Server.Handler`, which has no access control: auth and TLS in front of it are yours. The gateway adds none either. Before anything other than your own machine can reach it, put it behind something that authenticates callers, terminates TLS, and maps each caller to the tenants it may use: a reverse proxy, or your own middleware around `Gateway`. If you only need one local client, use `ServeLoopback`, as in [step 5](/tutorial/serve-http/).
+</Aside>
+
+## The full files
+
+The example is two files. `gateway.go` is the part to reuse: it builds one server per tenant and routes to them.
+
+<Code code={gatewaySrc} lang="go" title="gateway.go" />
+
+`main.go` reads the tenants file, builds the gateway and serves it.
+
+<Code code={mainSrc} lang="go" title="main.go" />
+
+## What changed
+
+The tutorial built one server. This builds many, one per tenant, from the same calls.
+
+- **`TenantConfig`** holds one tenant's spec bytes, `LoadOptions`, `Selection` and `ServerConfig`. `New` runs `Load`, `Select` and `NewServer` for each, the same three calls as the tutorial.
+- **`Handler`** mounts each server on the gateway's `http.ServeMux` at `/{tenant}/mcp`.
+- **Tenant names are checked.** A name is one lowercase URL path segment: 1 to 63 of `a-z`, `0-9`, `_` and `-`.
+- **One failing tenant stops the start.** If any tenant fails to load, `New` closes the servers it already built and returns the error.
+- **Secrets stay out of the file.** `token_env` names the environment variable that holds the tenant's bearer token. `envToken` reads it, as in [step 3](/tutorial/credentials/).
+- **`Recorder`** gets one record per call, already redacted by `core`. Here, `logRecorder` logs it.
+- **The hook still comes first** in `main`, because `Load` parses each tenant's spec in the parse child. The example's test has it in `TestMain` too.
+- **DNS-rebinding check.** The MCP SDK's check stays on. A request that reaches a loopback listener with a non-loopback `Host` is refused with 403. A reverse proxy on the same host must forward a loopback `Host` (`localhost`, `127.0.0.1` or `::1`), or the gateway must listen on a non-loopback address.
+
+## Run it
+
+`tenants.json` maps tenant names to their settings:
+
+```json
+{
+  "acme":   {"spec": "acme-openapi.json", "endpoint": "https://api.acme.example",
+             "mode": "read-only", "rate_limit": "60/min", "token_env": "ACME_TOKEN"},
+  "globex": {"spec": "globex.graphql", "endpoint": "https://globex.example/graphql",
+             "mode": "confirm-writes", "rate_limit": "10/sec", "token_env": "GLOBEX_TOKEN",
+             "safety": ["read-only", "write"]}
+}
+```
+
+From the repository root:
+
+```sh
+go run ./examples/gateway -addr 127.0.0.1:8080 -config tenants.json
+```
+
+On Windows, the same command works in PowerShell. Set each tenant's token first, for example `$env:ACME_TOKEN = "test-token-123"`.
+
+## What you'll see
+
+The gateway logs to stderr: a `serving` line with the address and the number of tenants, then one `call` line per tool call, tagged with its tenant. Clients connect to `http://127.0.0.1:8080/acme/mcp` and `http://127.0.0.1:8080/globex/mcp`.
+
+`safety` picks each tenant's tools by safety class, `read-only` when empty. A real gateway would pick them by key with `Selection.Tools` and per-tool `Override`s.
+
+## Recap
+
+You served many tenants from one process, each with its own server and nothing shared, and you know the gateway needs auth and TLS in front of it.

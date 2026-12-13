@@ -13,6 +13,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
         { label: 'Tutorial', items: [{ autogenerate: { directory: 'tutorial' } }] },
+        { label: 'Examples', items: [{ autogenerate: { directory: 'examples' } }] },
         { label: 'Concepts', items: [{ autogenerate: { directory: 'concepts' } }] },
         { label: 'Security', items: [{ autogenerate: { directory: 'security' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },

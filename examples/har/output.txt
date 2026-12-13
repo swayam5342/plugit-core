@@ -1,0 +1,14 @@
+advice: requests also sent these headers: X-Client-Version — if the API needs one, add it as fixed: {name: …, in: header, value: literal:…}
+shapes: templating v1, params []
+serving get_pet_findByStatus: GET /pet/findByStatus
+serving get_pet_pet_id: GET /pet/{pet_id}
+serving get_store_inventory: GET /store/inventory
+--- get_pet_pet_id {"pet_id": "7"} sends GET /pet/7
+--- and returns
+HTTP 200 OK application/json
+
+{
+  "id": 7,
+  "name": "Rex",
+  "status": "available"
+}

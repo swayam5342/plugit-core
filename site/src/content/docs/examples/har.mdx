@@ -1,0 +1,54 @@
+---
+title: HAR capture
+description: Serve the API calls a browser recorded, scrubbed so that no captured value survives.
+sidebar:
+  order: 3
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/har/main.go?raw';
+import out from '../../../../../examples/har/output.txt?raw';
+
+## What you'll build
+
+A program that reads a HAR file, the network log a browser's developer tools save, and serves the read-only API calls in it as tools. It works for an API that has no spec.
+
+The example's capture is [`petshop.har`](https://github.com/swayam5342/plugit-core/blob/main/examples/har/petshop.har), saved next to `main.go`. It is a Chrome capture of a fake pet shop at `petstore.example.test`, with fake values only. It holds the page, a script, a stylesheet, a favicon, a CORS preflight and five API calls.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+The shape is the tutorial's, with one difference: `newServer` takes two endpoints. `captured` is the endpoint as the capture recorded it. `endpoint` is the one the server calls. `main` passes the same URL for both. The test passes its fake upstream as `endpoint`.
+
+- **`Endpoint` scrubs the capture.** Only calls under `LoadOptions.Endpoint` become tools, and the capture is cut down to their shapes: methods, templated paths, and the names and types of params. No captured value survives: no header, cookie, query value, body, response or token-like path segment. The page, the script, the stylesheet, the favicon and the preflight are dropped as noise.
+- **Survey or endpoint.** With `Endpoint` empty, `Load` makes a survey instead: no tools, only the origins the capture reached and how many requests went to each. Use it to find the endpoint to pass.
+- **Paths are templated.** A segment that looks like a value, such as a number, a UUID or a long token, becomes a param named after the segment before it. `/pet/10` and `/pet/11` became `/pet/{pet_id}`. Because only types are inferred, `pet_id` is a string.
+- **`HARParams`** handles values that look like words. `LoadOptions.HARParams: []string{"/users/{}"}` turns `/users/alice` into `/users/{users_id}`, so the name becomes a param and is not kept. `CheckHARParams` checks patterns before `Load` does. This capture needs none, so the summary shows `params []`.
+- **`Advice` is for you, not the model.** It names headers the requests also sent, never their values, and never a header that looks like a credential: the capture's `api_key` header is not suggested. The advice is written for the PlugIt app's config. In code, a header the API needs is a `core.Fixed` with `In: "header"`.
+- **`Snapshot` is what you save.** `LoadResult.Snapshot` is the scrubbed shapes document. `ReadHARShapes` reads what it says about itself: the endpoint, the templating version and the param patterns. Save the snapshot, never the raw capture. `Load` reads a snapshot back with the same endpoint, templating version and params.
+- **Captures run large.** `FetchSpec` caps a spec at 20 MiB. `MaxSpecBytes(spec, "har")` is the HAR cap, 256 MiB, and the program sets it before reading.
+
+## Run it
+
+```sh
+go run . petshop.har https://petstore.example.test/api/v3
+```
+
+`petstore.example.test` is a placeholder, so calls to it fail. With your own capture, pass the base URL of the API calls in it. It then waits for an MCP client on stdin, like [step 1](/tutorial/first-steps/) of the tutorial.
+
+On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+The advice, the shapes summary and the tools, then one call made by the example's test: `get_pet_pet_id` with `pet_id` set to `"7"`. The test shows the request the fake upstream got, then the result.
+
+<Code code={out} lang="text" title="stderr, then one call" />
+
+The capture's `POST /pet` is a write, so the read-only selection left it out.
+
+## Recap
+
+You turned a browser capture into tools, and kept only the shapes of its calls, never their values.

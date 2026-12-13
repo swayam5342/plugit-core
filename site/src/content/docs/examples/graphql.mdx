@@ -1,0 +1,58 @@
+---
+title: GraphQL
+description: Serve a GraphQL schema's queries as read-only tools, each with a document fixed at load.
+sidebar:
+  order: 1
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/graphql/main.go?raw';
+import schema from '../../../../../examples/graphql/schema.graphql?raw';
+import out from '../../../../../examples/graphql/output.txt?raw';
+
+## What you'll build
+
+A program that reads a GraphQL schema and serves each of its queries as a tool. Mutations are writes, so it leaves them out.
+
+It loads this schema, `schema.graphql`, saved next to `main.go`:
+
+<Code code={schema} lang="graphql" title="schema.graphql" />
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+The shape is the tutorial's: the hook, `run`, `newServer`, a summary on stderr. What is new is the format.
+
+- **`Format: "graphql-sdl"`** says the input is a schema in SDL. Use `"graphql-introspection"` for the JSON result of an introspection query. `""` detects the format.
+- **Each tool's document is fixed at load.** `Load` writes one GraphQL document per root field and checks it against the schema. The model never sends a query. It fills in the document's variables, and those are checked against the tool's input schema first. There is no raw-query tool.
+- **`SelectionDepth` and `MaxFields`** decide what each document asks for. Depth counts field levels: the return type's own fields are level 1. `MaxFields` caps how many fields one document selects. Zero means the defaults, 2 and 100, which is what this file spells out. A document that hits `MaxFields` is cut short, and the tool gets an issue saying so.
+- **Queries are read-only, mutations are writes.** A mutation whose name starts with a delete verb, like `deleteUser`, is destructive. `Safety: []string{"read-only"}` keeps the queries only.
+- **Subscriptions are not supported.** A subscription field becomes no tool, only a warning in the manifest.
+- **The endpoint is the GraphQL URL itself.** Every call is a POST of the fixed document and its variables to it.
+
+To trim what a tool returns, compile response fields into its document at load with `LoadOptions.ResponseFields`.
+
+## Run it
+
+```sh
+go run . schema.graphql https://users.example.test/graphql
+```
+
+`users.example.test` is a placeholder. Use your API's GraphQL URL. It then waits for an MCP client on stdin, like [step 1](/tutorial/first-steps/) of the tutorial.
+
+On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+The summary, then one call made by the example's test: `user` with `id` set to `"1"`. The test shows the request body the fake upstream got, then the result. The document is the one `Load` wrote; only the variables came from the call.
+
+<Code code={out} lang="text" title="stderr, then one call" />
+
+The result is the `user` field's value, unwrapped from the GraphQL `data` envelope.
+
+## Recap
+
+You served a schema's queries. The documents were written once, at load, and the model only filled in their variables.
