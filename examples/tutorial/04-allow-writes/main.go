@@ -82,7 +82,11 @@ func newServer(ctx context.Context, spec, endpoint string, network core.NetworkO
 		fmt.Fprintf(stderr, "serving %s: %s %s\n", t.Name, badge, target)
 		// Decide is what the server will do with a call to this tool, and why.
 		d, why := core.Decide(t.Safety, mode, choices[t.Key].Policy)
-		fmt.Fprintf(stderr, "%s: %s (%s)\n", t.Name, d, why)
+		if why != "" {
+			fmt.Fprintf(stderr, "%s: %s (%s)\n", t.Name, d, why)
+		} else {
+			fmt.Fprintf(stderr, "%s: %s\n", t.Name, d)
+		}
 	}
 	fmt.Fprintln(stderr, "credential: bearer token from PETSTORE_TOKEN, sent only to the endpoint's origin")
 	fixed := []core.Fixed{{Name: "status", In: "query", Value: "available"}}

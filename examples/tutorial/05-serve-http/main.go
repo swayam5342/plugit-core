@@ -19,13 +19,13 @@ func main() {
 		os.Exit(core.RunParseChild())
 	}
 	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: servehttp SPEC ENDPOINT")
+		fmt.Fprintln(os.Stderr, "usage: serve-http SPEC ENDPOINT")
 		os.Exit(2)
 	}
 	// The zero NetworkOptions is the safe default: no private addresses.
 	err := run(context.Background(), os.Args[1], os.Args[2], "127.0.0.1:8808", core.NetworkOptions{}, os.Stderr)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "servehttp:", err)
+		fmt.Fprintln(os.Stderr, "serve-http:", err)
 		os.Exit(1)
 	}
 }

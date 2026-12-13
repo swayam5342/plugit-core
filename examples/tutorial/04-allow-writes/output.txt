@@ -1,11 +1,11 @@
 serving delete_pet: DELETE /pet/{petId}
 delete_pet: deny (this tool is set to deny; change it with `plugit edit`)
 serving find_pets: GET /pet/findByStatus
-find_pets: allow ()
+find_pets: allow
 serving get_pet: GET /pet/{petId}
-get_pet: allow ()
+get_pet: allow
 serving getInventory: GET /store/inventory
-getInventory: allow ()
+getInventory: allow
 serving add_pet: POST /pet
 add_pet: confirm (this is a write tool and the API is in confirm-writes mode)
 credential: bearer token from PETSTORE_TOKEN, sent only to the endpoint's origin

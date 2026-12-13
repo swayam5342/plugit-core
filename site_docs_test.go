@@ -48,15 +48,18 @@ func TestSiteLimitsPageMatchesCode(t *testing.T) {
 	}
 	page := string(b)
 	mib := func(n int64) string { return fmt.Sprintf("%d MiB", n>>20) }
-	for name, want := range map[string]string{
-		"MaxNameLen":           strconv.Itoa(MaxNameLen),
-		"MaxDescription":       strconv.Itoa(MaxDescription),
-		"MaxHARShapesBytes":    mib(MaxHARShapesBytes),
-		"MaxSpecBytes default": mib(MaxSpecBytes("", "")),
-		"MaxSpecBytes HAR":     mib(MaxSpecBytes("", "har")),
+	// Each check is anchored to its table row, so "64" can't match "64 MiB"
+	// and "256 MiB" can't match the wrong row.
+	for _, c := range []struct{ name, label, want string }{
+		{"MaxNameLen", "`MaxNameLen`", strconv.Itoa(MaxNameLen)},
+		{"MaxDescription", "`MaxDescription`", strconv.Itoa(MaxDescription)},
+		{"MaxHARShapesBytes", "`MaxHARShapesBytes`", mib(MaxHARShapesBytes)},
+		{"MaxSpecBytes default", "(`MaxSpecBytes`)", mib(MaxSpecBytes("", ""))},
+		{"MaxSpecBytes HAR", "a `.har` name", mib(MaxSpecBytes("", "har"))},
 	} {
-		if !strings.Contains(page, want) {
-			t.Errorf("reference/limits.mdx doesn't state %s = %q", name, want)
+		row := regexp.MustCompile(`(?m)^\|[^|\n]*` + regexp.QuoteMeta(c.label) + `[^|\n]*\| ` + regexp.QuoteMeta(c.want) + ` \|$`)
+		if !row.MatchString(page) {
+			t.Errorf("reference/limits.mdx has no table row for %s with the value %q", c.name, c.want)
 		}
 	}
 }
