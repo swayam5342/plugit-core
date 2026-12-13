@@ -1,0 +1,99 @@
+---
+// Replaces Starlight's hero (only the home page has one): the title, tagline and actions
+// beside a real excerpt of tutorial step 1 and the output its test checks.
+import { Code, LinkButton } from '@astrojs/starlight/components';
+import src from '../../../examples/tutorial/01-first-steps/main.go?raw';
+import out from '../../../examples/tutorial/01-first-steps/output.txt?raw';
+import FormatStrip from './FormatStrip.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+
+// The excerpt is cut from main.go by text, so it can't drift: a missing line fails the build.
+const lines = src.replace(/\r\n/g, '\n').split('\n');
+const at = (text: string, from = 0) => {
+  const i = lines.findIndex((l, j) => j >= from && l.includes(text));
+  if (i < 0) throw new Error(`hero excerpt: main.go has no line with ${JSON.stringify(text)}`);
+  return i;
+};
+const span = (start: string, end: string) => {
+  const i = at(start);
+  return lines.slice(i, at(end, i) + 1);
+};
+const line = (text: string) => lines[at(text)];
+const gap = '\t// …';
+// A signature's parameters are elided so the excerpt fits beside the title.
+const sig = (text: string) => line(text).replace(/\(.*?\) (\(?[^(]*\)? ?)\{$/, '(…) $1{');
+const excerpt = [
+  ...span('func main() {', 'os.Exit(core.RunParseChild())'),
+  '\t}',
+  gap,
+  '}',
+  '',
+  sig('func newServer('),
+  line('core.FetchSpec('),
+  gap,
+  line('core.Load('),
+  gap,
+  line('core.Select('),
+  gap,
+  '}',
+  '',
+  sig('func run('),
+  line(':= newServer('),
+  gap,
+  line('srv.ServeStdio('),
+  '}',
+].join('\n');
+const terminal = '$ go run . petstore3.json https://petstore3.swagger.io/api/v3\n' + out.replace(/\r\n/g, '\n').trimEnd();
+---
+<div class="home-hero">
+  <div class="copy">
+    <h1 id="_top" data-page-title set:html={title} />
+    {tagline && <p class="tagline" set:html={tagline} />}
+    <div class="actions">
+      {actions.map(({ link, text, variant, icon }) => (
+        <LinkButton href={link} variant={variant} icon={icon?.name}>{text}</LinkButton>
+      ))}
+    </div>
+    <p class="hook">
+      One line in <code>main</code> is required: <a href="/start/install/">the parse-child hook</a>.
+    </p>
+    <div class="reads">
+      <p>Reads</p>
+      <FormatStrip />
+    </div>
+  </div>
+  <div class="code">
+    <Code code={excerpt} lang="go" title="main.go (step 1, excerpt)" wrap />
+    <Code code={terminal} lang="shellsession" frame="terminal" wrap />
+    <p class="full"><a href="/tutorial/first-steps/">The whole file, and how to run it</a></p>
+  </div>
+</div>
+<style>
+  .home-hero {
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.5rem 3rem;
+  }
+  .copy { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  h1 {
+    margin: 0;
+    font: 700 clamp(2.4rem, 1.4rem + 4vw, 3.6rem) / 1.05 var(--sl-font-system-mono);
+    letter-spacing: -0.04em;
+    color: var(--sl-color-white);
+  }
+  .tagline { margin: 0; max-width: 26ch; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.3; color: var(--sl-color-gray-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+  .hook a, .full a { color: var(--sl-color-text-accent); }
+  .hook { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .reads p { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .reads :global(.formats) { margin-top: 0.5rem; }
+  .code { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+  .code :global(.expressive-code) { margin: 0; }
+  .full { margin: 0; font-size: var(--sl-text-sm); text-align: end; }
+  @media (min-width: 60rem) {
+    .home-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; padding-block: 3rem 4rem; }
+    .copy { padding-top: 1rem; }
+  }
+</style>

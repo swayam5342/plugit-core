@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 
 	core "github.com/swayam5342/plugit-core"
@@ -12,25 +13,23 @@ import (
 )
 
 // TestSiteDemo generates the data behind the landing page's before/after demo:
-// one spec operation (trimmed), the tool built from it, and every tool the server lists.
+// for every tool the server lists, its spec operation (trimmed) and what the model gets.
 func TestSiteDemo(t *testing.T) {
 	raw, err := os.ReadFile(tutorialtest.SpecPath(t))
 	if err != nil {
 		t.Fatal(err)
 	}
+	type operation struct {
+		Summary     string          `json:"summary"`
+		OperationID string          `json:"operationId"`
+		Parameters  json.RawMessage `json:"parameters,omitempty"`
+		RequestBody json.RawMessage `json:"requestBody,omitempty"`
+	}
 	var doc struct {
-		Paths map[string]map[string]struct {
-			Summary     string          `json:"summary"`
-			OperationID string          `json:"operationId"`
-			Parameters  json.RawMessage `json:"parameters"`
-		} `json:"paths"`
+		Paths map[string]map[string]operation `json:"paths"`
 	}
 	if err := json.Unmarshal(raw, &doc); err != nil {
 		t.Fatal(err)
-	}
-	op, ok := doc.Paths["/pet/{petId}"]["get"]
-	if !ok {
-		t.Fatal("spec has no GET /pet/{petId}")
 	}
 
 	srv, err := newServer(t.Context(), tutorialtest.SpecPath(t),
@@ -41,32 +40,31 @@ func TestSiteDemo(t *testing.T) {
 	}
 	defer srv.Close()
 
-	type listed struct {
-		Name   string `json:"name"`
-		Badge  string `json:"badge"`
-		Target string `json:"target"`
-	}
-	type detail struct {
-		listed
+	type tool struct {
+		Name        string          `json:"name"`
+		Badge       string          `json:"badge"`
+		Target      string          `json:"target"`
+		Operation   operation       `json:"operation"`
 		Description string          `json:"description"`
 		InputSchema json.RawMessage `json:"inputSchema"`
 	}
 	var out struct {
-		Operation any      `json:"operation"`
-		Tool      *detail  `json:"tool"`
-		Tools     []listed `json:"tools"`
+		Selected string `json:"selected"`
+		Tools    []tool `json:"tools"`
 	}
-	out.Operation = op
+	out.Selected = "getPetById"
+	found := false
 	for _, mt := range srv.Tools() {
 		badge, target := core.Describe(mt)
-		l := listed{mt.Name, badge, target}
-		out.Tools = append(out.Tools, l)
-		if mt.Name == "getPetById" {
-			out.Tool = &detail{l, mt.Description, core.InputSchema(mt, nil)}
+		op, ok := doc.Paths[target][strings.ToLower(badge)]
+		if !ok {
+			t.Fatalf("spec has no %s %s for tool %s", badge, target, mt.Name)
 		}
+		out.Tools = append(out.Tools, tool{mt.Name, badge, target, op, mt.Description, core.InputSchema(mt, nil)})
+		found = found || mt.Name == out.Selected
 	}
-	if out.Tool == nil {
-		t.Fatal("server lists no getPetById tool")
+	if !found {
+		t.Fatalf("server lists no %s tool", out.Selected)
 	}
 	got, err := json.MarshalIndent(out, "", "  ")
 	if err != nil {

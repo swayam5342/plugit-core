@@ -15,7 +15,7 @@ const rows = [
     <thead><tr><th>What</th><th>Zero-value default</th><th>The field that loosens it</th></tr></thead>
     <tbody>
       {rows.map(([what, def, field]) => (
-        <tr><td>{what}</td><td>{def}</td><td><code>{field}</code></td></tr>
+        <tr><td>{what}</td><td>{def}</td><td><code>{field.split('.').map((part, i) => (i ? <><wbr />.{part}</> : part))}</code></td></tr>
       ))}
     </tbody>
   </table>
@@ -23,5 +23,6 @@ const rows = [
 <style>
   .wrap { overflow-x: auto; }
   table { width: 100%; }
-  code { overflow-wrap: anywhere; }
+  @media (min-width: 50rem) { table { display: table; } }
+  code { overflow-wrap: break-word; }
 </style>

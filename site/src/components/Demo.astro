@@ -1,49 +1,77 @@
 ---
 import data from '../data/petstore-demo.json';
-const { operation, tool, tools } = data;
+const { selected, tools } = data;
+const tool = tools.find((t) => t.name === selected)!;
+const json = (v: unknown) => JSON.stringify(v, null, 2);
 ---
-<div class="demo">
+<div class="demo" data-demo>
   <div class="pair">
     <section aria-labelledby="demo-before">
       <h3 id="demo-before">In the spec</h3>
-      <p class="sub"><span class="badge">GET</span> <code>/pet/{'{petId}'}</code></p>
-      <pre tabindex="0"><code>{JSON.stringify(operation, null, 2)}</code></pre>
+      <p class="sub"><span class="badge" data-field="badge">{tool.badge}</span> <span class="target" data-field="target">{tool.target}</span></p>
+      {tools.map((t) => <pre data-tool={t.name} hidden={t.name !== selected}><code>{json(t.operation)}</code></pre>)}
     </section>
     <section aria-labelledby="demo-after">
       <h3 id="demo-after">What the model gets</h3>
-      <p class="sub"><span class="badge">{tool.badge}</span> <code>{tool.name}</code> <span class="target">{tool.target}</span></p>
-      <pre tabindex="0"><code>{JSON.stringify({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema }, null, 2)}</code></pre>
+      <p class="sub" aria-live="polite"><span class="badge" data-field="badge">{tool.badge}</span> <code data-field="name">{tool.name}</code> <span class="target" data-field="target">{tool.target}</span></p>
+      {tools.map((t) => (
+        <pre data-tool={t.name} hidden={t.name !== selected}><code>{json({ name: t.name, description: t.description, inputSchema: t.inputSchema })}</code></pre>
+      ))}
     </section>
   </div>
   <section aria-labelledby="demo-all">
     <h3 id="demo-all">All {tools.length} tools served (read-only)</h3>
+    <p class="hint" data-hint hidden>Pick a tool to see it above.</p>
     <ul>
       {tools.map((t) => (
-        <li class:list={{ match: t.name === tool.name }}>
-          <span class="badge">{t.badge}</span>
-          <code class="n">{t.name}</code>
-          <code class="t">{t.target}</code>
+        <li>
+          <button type="button" aria-pressed={String(t.name === selected)} data-tool={t.name} data-name={t.name} data-badge={t.badge} data-target={t.target}>
+            <span class="badge">{t.badge}</span>
+            <code class="n">{t.name}</code>
+            <code class="t">{t.target}</code>
+          </button>
         </li>
       ))}
     </ul>
   </section>
 </div>
+<script>
+  // Without JS the page shows the default tool; this only switches which one is shown.
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const buttons = [...demo.querySelectorAll<HTMLButtonElement>('button[data-tool]')];
+    demo.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
+    demo.addEventListener('click', (e) => {
+      const picked = (e.target as Element).closest<HTMLButtonElement>('button[data-tool]');
+      if (!picked) return;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === picked));
+      for (const pre of demo.querySelectorAll<HTMLElement>('pre[data-tool]')) pre.hidden = pre.dataset.tool !== picked.dataset.tool;
+      for (const el of demo.querySelectorAll<HTMLElement>('[data-field]')) el.textContent = picked.dataset[el.dataset.field!] ?? '';
+    });
+  }
+</script>
 <style>
   .demo { display: grid; gap: 2rem; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
   @media (max-width: 50rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
   section { min-width: 0; display: flex; flex-direction: column; margin: 0 !important; }
   h3 { margin: 0 0 0.25rem !important; font-size: var(--sl-text-lg); }
   .sub { margin: 0 0 0.6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); overflow-wrap: anywhere; }
   .sub code { color: var(--sl-color-white); }
   .target { font-family: var(--sl-font-system-mono); }
-  pre { flex: 1; overflow-x: auto; margin: 0; padding: 0.9rem 1rem; font-size: var(--sl-text-xs); line-height: 1.6; background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.9rem 1rem; font-size: var(--sl-text-xs); line-height: 1.6; background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
   ul { list-style: none; padding: 0; margin: 0.6rem 0 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); font-size: var(--sl-text-sm); }
-  li { margin: 0; padding: 0.4rem 0.9rem; display: grid; grid-template-columns: 3.4rem minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+  li { margin: 0 !important; }
   li + li { border-top: 1px solid var(--sl-color-gray-6); }
-  li.match { background: var(--sl-color-accent-low); }
+  button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 0.4rem 0.9rem; display: grid; grid-template-columns: 3.4rem minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+  button:hover { background: var(--sl-color-gray-6); }
+  button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: -2px; }
+  button[aria-pressed='true'] { background: var(--sl-color-accent-low); }
+  li:first-child button { border-radius: 0.5rem 0.5rem 0 0; }
+  li:last-child button { border-radius: 0 0 0.5rem 0.5rem; }
+  .hint { margin: 0 !important; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  pre[hidden], .hint[hidden] { display: none; }
   li code { background: none; padding: 0; overflow-wrap: anywhere; }
   .t { color: var(--sl-color-gray-3); }
-  @media (max-width: 30rem) { li { grid-template-columns: 3.4rem minmax(0, 1fr); } .t { grid-column: 2; } }
+  @media (max-width: 30rem) { button { grid-template-columns: 3.4rem minmax(0, 1fr); } .t { grid-column: 2; } }
   .badge { font: 700 var(--sl-text-xs) var(--sl-font-system-mono); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); padding: 0.1rem 0.4rem; border-radius: 0.25rem; justify-self: start; }
 </style>
