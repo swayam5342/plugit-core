@@ -13,15 +13,16 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
     </section>
     <section aria-labelledby="demo-after">
       <h3 id="demo-after">What the model gets</h3>
-      <p class="sub" aria-live="polite"><span class="badge" data-field="badge">{tool.badge}</span> <code data-field="name">{tool.name}</code> <span class="target" data-field="target">{tool.target}</span></p>
+      <p class="sub"><span class="badge" data-field="badge">{tool.badge}</span> <code data-field="name">{tool.name}</code> <span class="target" data-field="target">{tool.target}</span></p>
       {tools.map((t) => (
         <pre data-tool={t.name} hidden={t.name !== selected}><code>{json({ name: t.name, description: t.description, inputSchema: t.inputSchema })}</code></pre>
       ))}
     </section>
   </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
   <section aria-labelledby="demo-all">
     <h3 id="demo-all">All {tools.length} tools served (read-only)</h3>
-    <p class="hint" data-hint hidden>Pick a tool to see it above.</p>
+    <p class="hint" data-hint hidden>Pick a tool to compare its spec with what the model gets.</p>
     <ul>
       {tools.map((t) => (
         <li>
@@ -39,6 +40,8 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
   // Without JS the page shows the default tool; this only switches which one is shown.
   for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
     const buttons = [...demo.querySelectorAll<HTMLButtonElement>('button[data-tool]')];
+    const pair = demo.querySelector<HTMLElement>('.pair')!;
+    const live = demo.querySelector<HTMLElement>('[data-live]')!;
     demo.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
     demo.addEventListener('click', (e) => {
       const picked = (e.target as Element).closest<HTMLButtonElement>('button[data-tool]');
@@ -46,12 +49,19 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === picked));
       for (const pre of demo.querySelectorAll<HTMLElement>('pre[data-tool]')) pre.hidden = pre.dataset.tool !== picked.dataset.tool;
       for (const el of demo.querySelectorAll<HTMLElement>('[data-field]')) el.textContent = picked.dataset[el.dataset.field!] ?? '';
+      live.textContent = `Showing ${picked.dataset.name}`;
+      // The panels sit above the list: bring them back if they are out of view (under the fixed header counts).
+      const top = pair.getBoundingClientRect().top;
+      if (top < parseFloat(getComputedStyle(pair).scrollMarginTop) || top > innerHeight) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        pair.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
     });
   }
 </script>
 <style>
   .demo { display: grid; gap: 2rem; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .pair { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
   @media (max-width: 50rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
   section { min-width: 0; display: flex; flex-direction: column; margin: 0 !important; }
   h3 { margin: 0 0 0.25rem !important; font-size: var(--sl-text-lg); }
