@@ -32,7 +32,7 @@ The example is two files. `gateway.go` is the part to reuse: it builds one serve
 The tutorial built one server. This builds many, one per tenant, from the same calls.
 
 - **`TenantConfig`** holds one tenant's spec bytes, `LoadOptions`, `Selection` and `ServerConfig`. `New` runs `Load`, `Select` and `NewServer` for each, the same three calls as the tutorial.
-- **`Handler`** mounts each server on the gateway's `http.ServeMux` at `/{tenant}/mcp`.
+- **The gateway's mux** mounts each tenant's server on an `http.ServeMux` at `/{tenant}/mcp`.
 - **Tenant names are checked.** A name is one lowercase URL path segment: 1 to 63 of `a-z`, `0-9`, `_` and `-`.
 - **One failing tenant stops the start.** If any tenant fails to load, `New` closes the servers it already built and returns the error.
 - **Secrets stay out of the file.** `token_env` names the environment variable that holds the tenant's bearer token. `envToken` reads it, as in [step 3](/tutorial/credentials/).
