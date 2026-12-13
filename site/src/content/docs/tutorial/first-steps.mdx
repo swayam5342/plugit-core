@@ -17,11 +17,11 @@ You need Go and the [petstore3.json](/petstore3.json) spec saved next to your `m
 
 ## The full file
 
-<Code code={src} lang="go" title="main.go" mark={['core.IsParseChild()', 'os.Exit(core.RunParseChild())', 'core.FetchSpec(', 'core.Load(', 'core.Select(', 'srv.ServeStdio(', 'fmt.Fprintf(stderr, "serving']} />
+<Code code={src} lang="go" title="main.go" />
 
 ## What changed
 
-Everything is new in step 1. The marked lines are the ones to understand.
+Everything is new in step 1. These are the parts to understand: the hook, `FetchSpec`, `Load`, `Select`, `ServeStdio` and the summary on stderr.
 
 - **The hook.** `core.Load` parses the spec in a child process, which is your own program run again. `IsParseChild` and `RunParseChild` must come first in `main`, before flags, logging or any use of stdin or stdout. Without the hook, `Load` fails with `ErrNoChildHook`. See [Install and the parse-child hook](/start/install/).
 - **`FetchSpec`** reads a file or an http(s) URL. The zero `NetworkOptions` is the safe default: private addresses are refused.
