@@ -10,3 +10,19 @@
   --sl-color-accent: #4cb3f0;
   --sl-color-accent-high: #a9dcf8;
 }
+
+/* Wider main column (Starlight default 45rem): a 100-column Go line fits at 1280 px. */
+:root {
+  --sl-content-width: 64rem;
+}
+/* "On this page": Starlight sizes this column and the main pane from --sl-sidebar-width, shared with the
+   left nav. Scoping a smaller value to these two elements narrows the TOC without touching the nav. */
+@media (min-width: 72rem) {
+  .right-sidebar-container,
+  .main-pane {
+    --sl-sidebar-width: 15rem;
+  }
+  .right-sidebar .sl-container {
+    max-width: 14rem;
+  }
+}

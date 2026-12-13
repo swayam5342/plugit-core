@@ -9,6 +9,7 @@ export default defineConfig({
       title: 'plugit-core',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/swayam5342/plugit-core' }],
       customCss: ['./src/styles/theme.css'],
+      tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
       sidebar: [
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
         { label: 'Tutorial', items: [{ autogenerate: { directory: 'tutorial' } }] },
