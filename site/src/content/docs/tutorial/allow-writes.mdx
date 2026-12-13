@@ -31,15 +31,16 @@ If you run this against `https://petstore3.swagger.io/api/v3`, a confirmed `add_
 
 The deny reason says "change it with `plugit edit`". That hint is written for the PlugIt app. With plugit-core you change a policy in your own code, through `Override.Policy`.
 
-The fixed `status` query parameter from step 3 is still sent on every call, because `Fixed` applies server-wide.
+The fixed `status` from step 3 still applies to every tool. `add_pet` declares `status` as a body field, so it goes into the body as `"status":"available"`, is hidden from the model, and every pet `add_pet` creates is available. Every other call without a `status` of its own gets `?status=available`.
 
 ## Run it
 
 ```sh
 export PETSTORE_TOKEN=test-token-123
-go build -o petstore .
-./petstore petstore3.json https://petstore3.swagger.io/api/v3
+go run . petstore3.json https://petstore3.swagger.io/api/v3
 ```
+
+In PowerShell, set it with `$env:PETSTORE_TOKEN = "test-token-123"` instead of `export`.
 
 ## What you'll see
 

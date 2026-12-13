@@ -29,13 +29,12 @@ Step 1 served every read-only operation, eight tools. A model does better with a
 ## Run it
 
 ```sh
-go build -o petstore .
-./petstore petstore3.json https://petstore3.swagger.io/api/v3
+go run . petstore3.json https://petstore3.swagger.io/api/v3
 ```
 
 ## What you'll see
 
-The order is alphabetical by the original operation name, and each line shows the new name.
+The order is by operation key: method first, then path. Each line shows the new name.
 
 <Code code={out} lang="text" title="stderr" />
 

@@ -48,5 +48,5 @@ A `Load` failure matches at most one of `ErrUnsupportedFormat`, `ErrInvalidSpec`
 | Error | What it means | What to do |
 |---|---|---|
 | `ErrInvalidPolicy` | `CheckMode` or `CheckPolicy` refused a value. | Use `ModeReadOnly`, `ModeConfirmWrites` or `ModeFull`, and `PolicyAllow`, `PolicyConfirm` or `PolicyDeny`. |
-| `ErrNoRefreshToken` | No OAuth refresh token is stored: the device-flow sign-in hasn't run. | Run `StartDeviceSignIn` and `DeviceSignIn.Wait`, then store the token. |
+| `ErrNoRefreshToken` | No OAuth refresh token is stored: `OAuthConfig.Store` is nil, or the device-flow sign-in hasn't run. The message says "run `plugit auth`"; that hint is for the PlugIt app. With the library, run your own sign-in flow. | Run `StartDeviceSignIn` and `DeviceSignIn.Wait`, then store the token. |
 | `ErrRefreshSave` | A `RefreshStore` wraps it when the OAuth grant worked and only saving the rotated refresh token failed. | The old token is spent. Fix the store and sign in again. |

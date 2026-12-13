@@ -24,7 +24,7 @@ This step's `main.go` is a byte-for-byte copy of step 4's, so its header comment
 - **The hook in `TestMain`.** `core.Load` re-runs the test binary as the parse child. Without the hook, the child would run your tests instead of parsing, and `Load` would fail.
 - **`httptest.NewServer`** is the upstream you control. It records each request, so a test can check what reached it.
 - **`AllowPrivate: true`.** The fake upstream is on loopback, which the safe default refuses. Allow it in the test only. `main` keeps the zero value.
-- **`Server.Invoke`** runs a tool exactly as an MCP client's call would: validation, policy, credentials, the request, redaction. It returns the result or an error.
+- **`Server.Invoke`** runs a tool through the same pipeline an MCP client's call uses: validation, policy, credentials, the request, redaction. It skips the rate limit, call recording and elicitation. A call that fails on the network returns both a result and an error.
 - **A refused call is an error and never reaches the upstream.** The second test checks that, then calls again with `Confirmed: true`.
 
 ## Run it

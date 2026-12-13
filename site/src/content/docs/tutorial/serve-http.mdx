@@ -33,9 +33,10 @@ Step 3's server, served over HTTP instead of stdio, on `127.0.0.1:8808`, and onl
 ```sh
 export PETSTORE_TOKEN=test-token-123
 export PETSTORE_MCP_TOKEN=pick-a-long-random-string
-go build -o petstore .
-./petstore petstore3.json https://petstore3.swagger.io/api/v3
+go run . petstore3.json https://petstore3.swagger.io/api/v3
 ```
+
+In PowerShell, set them with `$env:PETSTORE_TOKEN = "test-token-123"` and `$env:PETSTORE_MCP_TOKEN = "pick-a-long-random-string"` instead of `export`.
 
 Connect a client to `http://127.0.0.1:8808/mcp` and send the header `Authorization: Bearer pick-a-long-random-string`.
 

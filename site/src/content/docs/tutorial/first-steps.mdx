@@ -37,17 +37,19 @@ Everything is new in step 1. The marked lines are the ones to understand.
 ```sh
 go mod init petstore
 go get github.com/swayam5342/plugit-core@latest
-go build -o petstore .
-./petstore petstore3.json https://petstore3.swagger.io/api/v3
+go run . petstore3.json https://petstore3.swagger.io/api/v3
 ```
 
-It then waits for an MCP client on stdin. Press Ctrl+C to stop. To try it without a client, use the MCP Inspector:
+It then waits for an MCP client on stdin. Press Ctrl+C to stop. To try it without a client, build it and use the MCP Inspector:
 
 ```sh
+go build -o petstore .
 npx @modelcontextprotocol/inspector ./petstore petstore3.json https://petstore3.swagger.io/api/v3
 ```
 
 ### Connect a client
+
+The client config needs a built binary: `go build -o petstore .` (on Windows that makes `petstore.exe`, so use that name below).
 
 Claude Code:
 

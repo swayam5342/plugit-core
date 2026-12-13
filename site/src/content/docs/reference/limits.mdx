@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Every limit has a safe default. A relaxation is a field you set. The values marked in the first table are read from the code by a test, so this page can't drift from them.
+Every limit has a safe default. Where you can change one, the row names the field you set; a row without a field is fixed. A test reads five values from the code, so they can't drift: `MaxNameLen`, `MaxDescription`, `MaxHARShapesBytes`, and the default and HAR `FetchSpec` caps (`MaxSpecBytes`). The other numbers are not checked by a test.
 
 ## Names and text
 

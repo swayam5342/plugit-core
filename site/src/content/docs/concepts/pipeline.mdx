@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 ## The four steps
 
 1. **`FetchSpec`** reads a file or an http(s) URL through the hardened client. The bytes are untrusted.
@@ -12,7 +14,11 @@ sidebar:
 3. **`Select`** picks the tools to serve, with their final names, descriptions and per-tool settings.
 4. **`NewServer`** builds a server from the manifest, the selection, the mode, the endpoint and the credentials.
 
-Then you serve it with `Server.ServeStdio`, `Server.ServeLoopback` or, behind your own auth, `Server.Handler`. The [tutorial](/tutorial/first-steps/) builds each step.
+Then you serve it with `Server.ServeStdio` or `Server.ServeLoopback`. The [tutorial](/tutorial/first-steps/) builds each step.
+
+<Aside type="danger" title="Mounting it in your own HTTP stack">
+There is a third way, `Server.Handler`. It has no access control: auth and TLS in front of it are yours. Read [what stays yours](/security/yours/) first.
+</Aside>
 
 A manifest is plain data. A server never parses a spec: it works from the manifest.
 
