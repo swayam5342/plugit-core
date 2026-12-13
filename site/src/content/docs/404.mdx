@@ -1,0 +1,26 @@
+---
+title: Page not found
+description: This page doesn't exist. Try the tutorial, the examples or the API index.
+template: splash
+editUrl: false
+pagefind: false
+hero:
+  title: '404'
+  tagline: This page doesn't exist, or it moved. Search with Ctrl K, or start from one of these.
+  actions:
+    - text: Start the tutorial
+      link: /tutorial/first-steps/
+      icon: right-arrow
+    - text: Home
+      link: /
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard title="Install" description="Add the module and the parse-child hook." href="/start/install/" />
+  <LinkCard title="Examples" description="Tested programs for GraphQL, Postman, HAR and a gateway." href="/examples/" />
+  <LinkCard title="API index" description="Every exported name of core and model." href="/reference/api/" />
+  <LinkCard title="Errors" description="Every sentinel error and what to do about it." href="/reference/errors/" />
+</CardGrid>
