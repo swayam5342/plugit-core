@@ -11,13 +11,14 @@
   --sl-color-accent-high: #a9dcf8;
 }
 
+/* Wider main column than Starlight's 45rem. Applies from 50rem up; checked at 1000, 1150 and 1280 px, no horizontal scroll. */
+:root {
+  --sl-content-width: 64rem;
+}
+
 /* "On this page": Starlight sizes this column and the main pane from --sl-sidebar-width, shared with the
    left nav. Scoping a smaller value to these two elements narrows the TOC without touching the nav. */
 @media (min-width: 72rem) {
-  /* Wider main column (Starlight default 45rem). Only where the layout has two columns. */
-  :root {
-    --sl-content-width: 64rem;
-  }
   .right-sidebar-container,
   .main-pane {
     --sl-sidebar-width: 15rem;
