@@ -263,14 +263,43 @@ type Manifest struct {
 	Version     string   `json:"version"`
 	SpecVersion string   `json:"specVersion"`
 	Endpoints   []string `json:"endpoints,omitempty"`
-	Tools       []Tool   `json:"tools"`
-	Warnings    []string `json:"warnings,omitempty"`
+	// Auth lists the source's auth schemes, most likely first. Like
+	// Endpoints they are untrusted suggestions for the user to confirm.
+	Auth     []AuthScheme `json:"auth,omitempty"`
+	Tools    []Tool       `json:"tools"`
+	Warnings []string     `json:"warnings,omitempty"`
 	// Unsupported lists every source operation that became no tool, uncapped
 	// (Warnings stop at a cap and are for people); lint reports each as L013.
 	Unsupported []UnsupportedOp `json:"unsupported,omitempty"`
 	GraphQL     *GraphQLSchema  `json:"graphql,omitempty"`
 	GRPC        *GRPCSchema     `json:"grpc,omitempty"`
 }
+
+// AuthScheme is one way a source says to send a credential: an OpenAPI
+// security scheme, a Swagger security definition or a Postman collection's
+// auth. It says only how a credential is sent, never where to or what it
+// is: it carries no URL and no value. Header and Param are valid names that
+// may carry a credential; anything else makes the scheme unsupported.
+type AuthScheme struct {
+	Name   string `json:"name"`             // the source's name for it, cleaned
+	Type   string `json:"type"`             // one of the AuthScheme* constants
+	Header string `json:"header,omitempty"` // AuthSchemeHeader: the header name
+	Param  string `json:"param,omitempty"`  // AuthSchemeQuery: the query parameter name
+	Flow   string `json:"flow,omitempty"`   // AuthSchemeOAuth2: client_credentials or device_code
+	Note   string `json:"note,omitempty"`   // AuthSchemeUnsupported: why
+}
+
+// AuthScheme.Type values. Bearer, basic, header and query match the PlugIt
+// auth types of the same name; an OAuth2 scheme still needs its URLs and
+// client from the user.
+const (
+	AuthSchemeBearer      = "bearer"
+	AuthSchemeBasic       = "basic"
+	AuthSchemeHeader      = "header"
+	AuthSchemeQuery       = "query"
+	AuthSchemeOAuth2      = "oauth2"
+	AuthSchemeUnsupported = "unsupported"
+)
 
 // UnsupportedOp is a source operation that became no tool: its operation
 // type ("subscription", "query", "mutation"), its root field name and why.

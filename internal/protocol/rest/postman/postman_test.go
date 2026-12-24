@@ -29,8 +29,8 @@ func TestParsePostman(t *testing.T) {
 	if !reflect.DeepEqual(m.Endpoints, []string{"https://pets.example.test/v1"}) {
 		t.Errorf("servers = %v", m.Endpoints)
 	}
-	if !containsWarning(m, "auth") {
-		t.Errorf("collection auth not mentioned: %v", m.Warnings)
+	if len(m.Auth) != 1 || m.Auth[0].Type != model.AuthSchemeBearer || containsWarning(m, "auth") {
+		t.Errorf("collection auth: suggestions %+v, warnings %v", m.Auth, m.Warnings)
 	}
 
 	list := tool(t, m, "GET /pets")

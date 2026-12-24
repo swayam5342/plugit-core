@@ -221,6 +221,13 @@ The data types, in `github.com/swayam5342/plugit-core/model`.
 | [`model.GraphQLSafety`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#GraphQLSafety) | Classify a GraphQL root field. |
 | [`model.IdempotentForMethod`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IdempotentForMethod) | Is the HTTP method idempotent? |
 | [`model.DeleteVerb`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#DeleteVerb) | Does a name start with a delete verb? |
+| [`model.AuthScheme`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthScheme) | An auth scheme the description declares: a suggestion, never a credential. |
+| [`model.AuthSchemeBearer`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeBearer) | Type: `Authorization: Bearer`. |
+| [`model.AuthSchemeBasic`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeBasic) | Type: HTTP basic. |
+| [`model.AuthSchemeHeader`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeHeader) | Type: an API key in the header named `Header`. |
+| [`model.AuthSchemeQuery`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeQuery) | Type: an API key in the query parameter named `Param`. |
+| [`model.AuthSchemeOAuth2`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeOAuth2) | Type: OAuth2 with the `Flow` plugit runs (`client_credentials` or `device_code`). |
+| [`model.AuthSchemeUnsupported`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#AuthSchemeUnsupported) | Type: a scheme plugit can't send; `Note` says why. |
 | [`model.Issue`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#Issue) | A problem found while ingesting a tool. |
 | [`model.IssueKind`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueKind) | The kind of an issue. |
 | [`model.IssueSchemaDegraded`](https://pkg.go.dev/github.com/swayam5342/plugit-core/model#IssueSchemaDegraded) | The schema was simplified. |

@@ -18,6 +18,7 @@ func (b *builder) fromV2(doc *v2.Swagger) {
 		b.M.Version = naming.CleanText(doc.Info.Version, 100)
 	}
 	b.M.Endpoints = v2Servers(doc)
+	b.v2Auth(doc)
 	if doc.Paths == nil || doc.Paths.PathItems == nil {
 		return
 	}

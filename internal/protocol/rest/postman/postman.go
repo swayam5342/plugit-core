@@ -45,7 +45,8 @@ type Options = restutil.Options
 // Parse converts a Postman v2.0/v2.1 collection into a manifest.
 // Requests become tools, top-level folders become tags, and the
 // collection's base URL variables are offered as servers (the user still
-// pins the endpoint, T3). Collection auth is ignored: plugit's auth applies.
+// pins the endpoint, T3). Collection auth becomes a suggestion
+// (Manifest.Auth); no credential value is read.
 func Parse(data []byte, opts Options) (*model.Manifest, error) {
 	var col pmCollection
 	if err := json.Unmarshal(data, &col); err != nil {
@@ -71,12 +72,16 @@ func Parse(data []byte, opts Options) (*model.Manifest, error) {
 		}
 	}
 	p := &pmWalk{b: b, vars: vars}
-	if len(col.Auth) > 0 && string(col.Auth) != "null" {
-		p.authSeen = true
+	if s, kind := pmAuthScheme(col.Auth); kind == pmHasAuth {
+		p.colAuth = &s
+		b.SetAuth([]model.AuthScheme{s})
 	}
 	p.walk(col.Item, "", 1)
-	if p.authSeen {
-		b.Warn("the collection's auth settings are ignored: set the credential with plugit add --header and plugit auth")
+	switch {
+	case p.ownAuth == 1:
+		b.Warn("1 request sets its own auth, which plugit doesn't suggest: set the credential with plugit auth")
+	case p.ownAuth > 1:
+		b.Warn(fmt.Sprintf("%d requests set their own auth, which plugit doesn't suggest: set the credential with plugit auth", p.ownAuth))
 	}
 	if p.tooDeep {
 		b.Warn(fmt.Sprintf("folders nested more than %d deep were skipped", maxPostmanDepth))

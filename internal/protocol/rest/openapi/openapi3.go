@@ -46,6 +46,7 @@ func (b *builder) fromV3(doc *v3.Document) {
 			b.M.Endpoints = append(b.M.Endpoints, expandServer(s))
 		}
 	}
+	b.v3Auth(doc)
 	if doc.Paths == nil || doc.Paths.PathItems == nil {
 		return
 	}

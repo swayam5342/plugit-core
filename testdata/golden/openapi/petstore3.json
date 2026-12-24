@@ -7,6 +7,18 @@
   "endpoints": [
     "/api/v3"
   ],
+  "auth": [
+    {
+      "name": "petstore_auth",
+      "type": "unsupported",
+      "note": "OAuth2 implicit flow (plugit has client credentials and device code)"
+    },
+    {
+      "name": "api_key",
+      "type": "header",
+      "header": "api_key"
+    }
+  ],
   "tools": [
     {
       "key": "DELETE /pet/{petId}",
