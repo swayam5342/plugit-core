@@ -7,6 +7,11 @@ updates:
     groups:
       go-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # 2.5.66 rejects GitHub's public SDL (a deprecated field whose interface
+      # field isn't) and a whole schema for one bad default value (PR #3).
+      - dependency-name: github.com/vektah/gqlparser/v2
+        versions: [">= 2.5.65"]
     commit-message:
       prefix: "[skip ci] chore"
       include: scope
