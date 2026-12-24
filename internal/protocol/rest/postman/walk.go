@@ -15,12 +15,13 @@ import (
 )
 
 type pmWalk struct {
-	b        *restutil.Builder
-	vars     map[string]string
-	count    int
-	skipped  int
-	tooDeep  bool
-	authSeen bool
+	b       *restutil.Builder
+	vars    map[string]string
+	count   int
+	skipped int
+	tooDeep bool
+	colAuth *model.AuthScheme // the collection's auth, if it has a scheme
+	ownAuth int               // requests whose auth differs from it
 }
 
 func (p *pmWalk) walk(items []pmItem, tag string, depth int) {
@@ -59,8 +60,8 @@ func (p *pmWalk) request(it pmItem, tag string) {
 		b.Warn(fmt.Sprintf("request %q uses method %s, which plugit doesn't serve; skipped", naming.CleanText(it.Name, 80), naming.CleanText(method, 20)))
 		return
 	}
-	if len(r.Auth) > 0 && string(r.Auth) != "null" {
-		p.authSeen = true
+	if p.differs(r.Auth) {
+		p.ownAuth++
 	}
 
 	path, query, pathVars, ok := p.splitURL(r.URL.Raw)

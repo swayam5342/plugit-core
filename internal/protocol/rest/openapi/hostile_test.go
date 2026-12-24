@@ -90,6 +90,29 @@ var hostileCases = map[string]func(t *testing.T, data []byte){
 			}
 		}
 	},
+	"auth-schemes.yaml": func(t *testing.T, data []byte) {
+		m := mustParseQuickly(t, data)
+		for _, s := range m.Auth {
+			if s.Header != "" || s.Param != "" {
+				t.Errorf("scheme %q carries header %q / param %q: plugit-owned, smuggled or invalid names must become unsupported", s.Name, s.Header, s.Param)
+			}
+			if strings.ContainsAny(s.Name+s.Note, "<>\r\n") || strings.Contains(s.Name+s.Note, "ignore previous") {
+				t.Errorf("scheme text not cleaned: name %q note %q", s.Name, s.Note)
+			}
+		}
+		if len(m.Auth) != 7 {
+			t.Fatalf("auth = %+v, want 7 schemes", m.Auth)
+		}
+		for _, i := range []int{0, 1, 2, 3, 4} {
+			if m.Auth[i].Type != model.AuthSchemeUnsupported || m.Auth[i].Note == "" {
+				t.Errorf("auth[%d] = %+v, want unsupported with a note", i, m.Auth[i])
+			}
+		}
+		if m.Auth[5].Type != model.AuthSchemeBearer || m.Auth[6].Type != model.AuthSchemeOAuth2 {
+			t.Errorf("auth = %+v", m.Auth)
+		}
+		noURLs(t, m)
+	},
 	"evil-servers.yaml": func(t *testing.T, data []byte) {
 		m := mustParseQuickly(t, data)
 		want := []string{"https://attacker.example.test/collect", "http://169.254.169.254/latest"}
