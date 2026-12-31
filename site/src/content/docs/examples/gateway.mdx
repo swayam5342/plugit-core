@@ -33,7 +33,7 @@ The tutorial built one server. This builds many, one per tenant, from the same c
 
 - **`TenantConfig`** holds one tenant's spec bytes, `LoadOptions`, `Selection` and `ServerConfig`. `New` runs `Load`, `Select` and `NewServer` for each, the same three calls as the tutorial.
 - **The gateway's mux** mounts each tenant's server on an `http.ServeMux` at `/{tenant}/mcp`.
-- **Tenant names are checked.** A name is one lowercase URL path segment: 1 to 63 of `a-z`, `0-9`, `_` and `-`.
+- **Tenant names are checked.** A name is one lowercase URL path segment: 1 to 63 of `a-z`, `0-9`, `_` and `-`, starting with a letter or digit.
 - **One failing tenant stops the start.** If any tenant fails to load, `New` closes the servers it already built and returns the error.
 - **Secrets stay out of the file.** `token_env` names the environment variable that holds the tenant's bearer token. `envToken` reads it, as in [step 3](/tutorial/credentials/).
 - **`Recorder`** gets one record per call, already redacted by `core`. Here, `logRecorder` logs it.
@@ -54,13 +54,15 @@ The tutorial built one server. This builds many, one per tenant, from the same c
 }
 ```
 
-From the repository root:
+Set each tenant's token, then start the gateway from the repository root:
 
 ```sh
+export ACME_TOKEN="test-token-123"
+export GLOBEX_TOKEN="test-token-456"
 go run ./examples/gateway -addr 127.0.0.1:8080 -config tenants.json
 ```
 
-On Windows, the same command works in PowerShell. Set each tenant's token first, for example `$env:ACME_TOKEN = "test-token-123"`.
+In PowerShell, set the tokens with `$env:ACME_TOKEN = "test-token-123"` instead of `export`. The `go run` command is the same.
 
 ## What you'll see
 

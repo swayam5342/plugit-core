@@ -17,8 +17,8 @@ import (
 var Update = flag.Bool("update", false, "rewrite the tutorial golden files")
 
 var (
-	portRE = regexp.MustCompile(`127\.0\.0\.1:\d+`)
-	drivRE = regexp.MustCompile(`[A-Za-z]:\\`)
+	portRE  = regexp.MustCompile(`127\.0\.0\.1:\d+`)
+	driveRE = regexp.MustCompile(`[A-Za-z]:\\`)
 )
 
 // SpecPath is the absolute path of testdata/specs/petstore3.json, found by
@@ -87,7 +87,7 @@ func CheckPortable(t testing.TB, golden string) {
 	if portRE.MatchString(golden) {
 		t.Errorf("golden text has a loopback port: %q", portRE.FindString(golden))
 	}
-	if drivRE.MatchString(golden) {
-		t.Errorf("golden text has a drive path: %q", drivRE.FindString(golden))
+	if driveRE.MatchString(golden) {
+		t.Errorf("golden text has a drive path: %q", driveRE.FindString(golden))
 	}
 }

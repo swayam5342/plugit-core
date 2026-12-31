@@ -19,37 +19,33 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
       ))}
     </section>
   </div>
-  <p class="sr-only" aria-live="polite" data-live></p>
   <section aria-labelledby="demo-all">
     <h3 id="demo-all">All {tools.length} tools served (read-only)</h3>
     <p class="hint" data-hint hidden>Pick a tool to compare its spec with what the model gets.</p>
-    <ul>
+    <fieldset aria-labelledby="demo-all" disabled>
       {tools.map((t) => (
-        <li>
-          <button type="button" aria-pressed={String(t.name === selected)} data-tool={t.name} data-name={t.name} data-badge={t.badge} data-target={t.target}>
-            <span class="badge">{t.badge}</span>
-            <code class="n">{t.name}</code>
-            <code class="t">{t.target}</code>
-          </button>
-        </li>
+        <label>
+          <input class="sr-only" type="radio" name="demo-tool" autocomplete="off" checked={t.name === selected} data-tool={t.name} data-name={t.name} data-badge={t.badge} data-target={t.target} />
+          <span class="badge">{t.badge}</span>
+          <code class="n">{t.name}</code>
+          <code class="t">{t.target}</code>
+        </label>
       ))}
-    </ul>
+    </fieldset>
   </section>
 </div>
 <script>
-  // Without JS the page shows the default tool; this only switches which one is shown.
+  // Without JS the page shows the default tool and the picker stays disabled.
   for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
-    const buttons = [...demo.querySelectorAll<HTMLButtonElement>('button[data-tool]')];
     const pair = demo.querySelector<HTMLElement>('.pair')!;
-    const live = demo.querySelector<HTMLElement>('[data-live]')!;
+    demo.querySelector('fieldset')!.disabled = false;
     demo.querySelector<HTMLElement>('[data-hint]')!.hidden = false;
-    demo.addEventListener('click', (e) => {
-      const picked = (e.target as Element).closest<HTMLButtonElement>('button[data-tool]');
-      if (!picked) return;
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b === picked));
+    demo.addEventListener('change', (e) => {
+      const picked = e.target as HTMLInputElement;
       for (const pre of demo.querySelectorAll<HTMLElement>('pre[data-tool]')) pre.hidden = pre.dataset.tool !== picked.dataset.tool;
       for (const el of demo.querySelectorAll<HTMLElement>('[data-field]')) el.textContent = picked.dataset[el.dataset.field!] ?? '';
-      live.textContent = `Showing ${picked.dataset.name}`;
+      // Arrow keys pick as they move, so scrolling would pull the page away from the focused row.
+      if (picked.matches(':focus-visible')) return;
       // The panels sit above the list: bring them back if they are out of view (under the fixed header counts).
       const top = pair.getBoundingClientRect().top;
       if (top < parseFloat(getComputedStyle(pair).scrollMarginTop) || top > innerHeight) {
@@ -69,19 +65,19 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
   .sub code { color: var(--sl-color-white); }
   .target { font-family: var(--sl-font-system-mono); }
   pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.9rem 1rem; font-size: var(--sl-text-xs); line-height: 1.6; background: var(--sl-color-black); border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
-  ul { list-style: none; padding: 0; margin: 0.6rem 0 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); font-size: var(--sl-text-sm); }
-  li { margin: 0 !important; }
-  li + li { border-top: 1px solid var(--sl-color-gray-6); }
-  button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 0.4rem 0.9rem; display: grid; grid-template-columns: 3.4rem minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
-  button:hover { background: var(--sl-color-gray-6); }
-  button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: -2px; }
-  button[aria-pressed='true'] { background: var(--sl-color-accent-low); }
-  li:first-child button { border-radius: 0.5rem 0.5rem 0 0; }
-  li:last-child button { border-radius: 0 0 0.5rem 0.5rem; }
+  fieldset { min-width: 0; padding: 0; margin: 0.6rem 0 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); font-size: var(--sl-text-sm); }
+  label + label { border-top: 1px solid var(--sl-color-gray-6); }
+  label { position: relative; margin: 0 !important; padding: 0.4rem 0.9rem; display: grid; grid-template-columns: 3.4rem minmax(8rem, 14rem) minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+  fieldset:enabled label { cursor: pointer; }
+  fieldset:enabled label:hover { background: var(--sl-color-gray-6); }
+  label:has(:focus-visible) { outline: 2px solid var(--sl-color-accent); outline-offset: -2px; }
+  fieldset label:has(:checked) { background: var(--sl-color-accent-low); }
+  label:first-child { border-radius: 0.5rem 0.5rem 0 0; }
+  label:last-child { border-radius: 0 0 0.5rem 0.5rem; }
   .hint { margin: 0 !important; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
   pre[hidden], .hint[hidden] { display: none; }
-  li code { background: none; padding: 0; overflow-wrap: anywhere; }
+  label code { background: none; padding: 0; overflow-wrap: anywhere; }
   .t { color: var(--sl-color-gray-3); }
-  @media (max-width: 30rem) { button { grid-template-columns: 3.4rem minmax(0, 1fr); } .t { grid-column: 2; } }
+  @media (max-width: 30rem) { label { grid-template-columns: 3.4rem minmax(0, 1fr); } .t { grid-column: 2; } }
   .badge { font: 700 var(--sl-text-xs) var(--sl-font-system-mono); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); padding: 0.1rem 0.4rem; border-radius: 0.25rem; justify-self: start; }
 </style>
