@@ -2,9 +2,11 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -32,9 +34,10 @@ func TestSiteDemo(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	var summary bytes.Buffer
 	srv, err := newServer(t.Context(), tutorialtest.SpecPath(t),
 		tutorialtest.Upstream(t, http.NotFoundHandler()),
-		core.NetworkOptions{AllowPrivate: true}, &bytes.Buffer{})
+		core.NetworkOptions{AllowPrivate: true}, &summary)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,6 +69,15 @@ func TestSiteDemo(t *testing.T) {
 	if !found {
 		t.Fatalf("server lists no %s tool", out.Selected)
 	}
+	// The hero above the demo shows the summary, so list the tools in its order.
+	line := func(x tool) int {
+		i := strings.Index(summary.String(), "serving "+x.Name+":")
+		if i < 0 {
+			t.Fatalf("summary has no line for %s", x.Name)
+		}
+		return i
+	}
+	slices.SortFunc(out.Tools, func(a, b tool) int { return cmp.Compare(line(a), line(b)) })
 	got, err := json.MarshalIndent(out, "", "  ")
 	if err != nil {
 		t.Fatal(err)
