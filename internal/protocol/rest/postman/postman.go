@@ -79,9 +79,9 @@ func Parse(data []byte, opts Options) (*model.Manifest, error) {
 	p.walk(col.Item, "", 1)
 	switch {
 	case p.ownAuth == 1:
-		b.Warn("1 request sets its own auth, which plugit doesn't suggest: set the credential with plugit auth")
+		b.Warn("1 request sets its own auth, which plugit doesn't suggest: set the credential yourself")
 	case p.ownAuth > 1:
-		b.Warn(fmt.Sprintf("%d requests set their own auth, which plugit doesn't suggest: set the credential with plugit auth", p.ownAuth))
+		b.Warn(fmt.Sprintf("%d requests set their own auth, which plugit doesn't suggest: set the credential yourself", p.ownAuth))
 	}
 	if p.tooDeep {
 		b.Warn(fmt.Sprintf("folders nested more than %d deep were skipped", maxPostmanDepth))

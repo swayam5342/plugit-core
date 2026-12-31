@@ -126,7 +126,7 @@ func (b *Builder) ValidPath(path string) bool {
 	}
 	msg := fmt.Sprintf("path %+q skipped: %s", Truncate(path), reason)
 	if risky {
-		msg += "; to import it anyway, set network.allow_insecure (--allow-insecure)"
+		msg += "; to import it anyway, allow unsafe paths"
 	}
 	b.Warn(msg)
 	return false

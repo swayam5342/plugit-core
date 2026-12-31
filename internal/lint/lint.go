@@ -210,7 +210,7 @@ func toolset(in Input, name string) (kept []Finding, n int) {
 		}
 
 		if missingDescription(t) {
-			l.add("L001", Warn, "no description in the spec; add one with `plugit edit`")
+			l.add("L001", Warn, "no description in the spec; add one")
 		}
 		if o := ts.Tools[t.Key]; utf8.RuneCountInString(o.Description) > maxDescription {
 			l.add("L002", Warn, "description override is %d characters; it is cut to %d", utf8.RuneCountInString(o.Description), maxDescription)
@@ -238,7 +238,7 @@ func toolset(in Input, name string) (kept []Finding, n int) {
 			case model.IssueUnsupported:
 				l.add("L013", Info, "%s", is.Detail)
 			case model.IssueSelectionTruncated:
-				l.add("L020", Warn, "%s; raise graphql.max_fields or list the fields you need in response_fields", is.Detail)
+				l.add("L020", Warn, "%s; raise the max fields limit or list the response fields you need", is.Detail)
 			}
 		}
 
@@ -292,7 +292,7 @@ func apiFindings(in Input) []Finding {
 			Message: fmt.Sprintf("endpoint %s is plain http to a remote host, and credentials are sent: use https", u.Redacted())}
 		if in.AllowInsecure {
 			f.Severity = Warn
-			f.Message = fmt.Sprintf("endpoint %s is plain http to a remote host, and credentials are sent unencrypted (network.allow_insecure is on): use https if the API offers it", u.Redacted())
+			f.Message = fmt.Sprintf("endpoint %s is plain http to a remote host, and credentials are sent unencrypted (insecure endpoints are allowed): use https if the API offers it", u.Redacted())
 		}
 		out = append(out, f)
 	}

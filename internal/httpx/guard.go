@@ -75,7 +75,7 @@ func checkIP(ip netip.Addr, allowPrivate bool) error {
 	if !allowPrivate {
 		for _, p := range privateBlocked {
 			if p.Contains(ip) {
-				return fmt.Errorf("%w: %s is in private range %s (set network.allow_private to permit)", ErrBlockedAddress, orig, p)
+				return fmt.Errorf("%w: %s is in private range %s, and private addresses are not allowed", ErrBlockedAddress, orig, p)
 			}
 		}
 	}

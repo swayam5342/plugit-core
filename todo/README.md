@@ -1,10 +1,6 @@
 # To do
 
-Follow-ups noted while building the docs site (core.plugit.swayam.li). None of these blocks a release.
-
-## Library
-
-- **Pass on the upstream's `Retry-After`.** When the upstream answers 429 or 503 with a `Retry-After` header, say so in the tool error ("upstream asked to retry in 20 s"), worded like the local rate-limit message. Add a test in `invoke`.
-  - No circuit breaker and no automatic retries. A server usually has one model making one call at a time, and retrying a write can repeat it.
-- **v0.1.1:** decide whether to tag the `ErrNoChildHook` doc fix (37f663a).
-- **Before v1.0:** move the app's hint text out of library messages. HAR advice uses PlugIt's config syntax, and the Postman ignored-auth warning names `plugit add --header`.
+- **PlugIt, when it moves to the next release of this module:** library messages no longer name PlugIt's commands, flags or config keys, so the app adds its own.
+  - `TestSyncNotValidJSONHintNamesSourceFormat` fails until `ErrUnsupportedFormat` gets the `source.format` hint in the app.
+  - Also worth a hint there: `ErrNoRefreshToken` (`plugit auth`), `ErrHAREndpointMismatch` and `ErrHARRetemplateNeedsCapture` (`plugit sync`), a tool set to deny (`plugit edit`), and `network.allow_private`.
+  - The first `plugit sync` after the upgrade lists each GraphQL tool with a truncated selection as changed ("ingest issues"), because that message was reworded.

@@ -98,7 +98,7 @@ func Check(safety model.Safety, mode Mode, override Override) Result {
 			ceiling, reason = Confirm, "this tool is set to require confirmation"
 		}
 	case OverrideDeny:
-		return Result{Deny, "this tool is set to deny; change it with `plugit edit`"}
+		return Result{Deny, "this tool is set to deny"}
 	default:
 		return Result{Deny, fmt.Sprintf("unknown per-tool policy %q", override)}
 	}
@@ -114,7 +114,7 @@ func modeCeiling(safety model.Safety, mode Mode) (Decision, string) {
 		if safety == model.ReadOnly {
 			return Allow, ""
 		}
-		return Deny, fmt.Sprintf("this is a %s tool and the API is in read-only mode; switch policy.mode to confirm-writes or full to use it", safety)
+		return Deny, fmt.Sprintf("this is a %s tool and the API is in read-only mode; switch to confirm-writes or full mode to use it", safety)
 	case ConfirmWrites:
 		if safety == model.ReadOnly {
 			return Allow, ""

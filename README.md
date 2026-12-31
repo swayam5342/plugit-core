@@ -177,9 +177,6 @@ They are the library's own names, not a sign that you need the app:
 | `plugit_confirm` | The elicitation the server sends when a tool's policy asks the user to confirm a call |
 | `PLUGIT_PARSE_CHILD` | The environment variable that marks the parse child. Don't set it in your own environment: a process that has it takes itself for a child, and `Load` fails closed with `ErrNoChildHook` |
 | `plugit_har_shapes` | The root key of the value-free shapes document a HAR capture is scrubbed to (`LoadResult.Snapshot`) |
-| `plugit …` hints | Some error and lint texts suggest an app command, such as "run `plugit auth`" or "re-run plugit sync". In your program, do the equivalent: sign in again, or reload from the original input |
-
-The hints will move into the app before v1.0.
 
 ## Stability
 

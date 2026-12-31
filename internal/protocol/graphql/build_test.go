@@ -211,7 +211,7 @@ func TestBuildSkipsIntrospectionFields(t *testing.T) {
 func TestBuildTruncationIssue(t *testing.T) {
 	m := build(t, `type U { a: Int b: Int c: Int } type Query { u: U }`, ingest.Options{MaxFields: 2})
 	tl := toolByKey(t, m, "query u")
-	want := model.Issue{Kind: model.IssueSelectionTruncated, Detail: "selection hit graphql.max_fields (2) and was truncated"}
+	want := model.Issue{Kind: model.IssueSelectionTruncated, Detail: "selection hit the max fields limit (2) and was truncated"}
 	if !slices.Contains(tl.Issues, want) {
 		t.Errorf("issues = %+v, want %+v", tl.Issues, want)
 	}

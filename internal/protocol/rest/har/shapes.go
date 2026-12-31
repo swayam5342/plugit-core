@@ -21,10 +21,10 @@ const ShapesVersion = 1
 var (
 	// ErrEndpointMismatch means a shapes document was scrubbed for another
 	// endpoint than the one asked for, or is a survey.
-	ErrEndpointMismatch = errors.New("the captured traffic was scrubbed for a different endpoint: re-run plugit sync")
+	ErrEndpointMismatch = errors.New("the captured traffic was scrubbed for a different endpoint: load the original capture again")
 	// ErrRetemplateNeedsCapture means a shapes document was templated with
 	// another version or other param patterns than the ones asked for.
-	ErrRetemplateNeedsCapture = errors.New("changing the templating version or param patterns needs the original capture: re-run plugit sync")
+	ErrRetemplateNeedsCapture = errors.New("changing the templating version or param patterns needs the original capture: load it again")
 	// ErrEndpoint means the endpoint isn't one the scrub can pin. It never
 	// echoes the endpoint: it may hold userinfo or a query value.
 	ErrEndpoint = errors.New("har: the endpoint must be an http or https URL with a host and no userinfo, query or fragment")

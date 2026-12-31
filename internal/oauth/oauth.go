@@ -44,7 +44,7 @@ const (
 )
 
 // ErrNoRefreshToken means the device flow hasn't been run for this API.
-var ErrNoRefreshToken = errors.New("no OAuth refresh token stored: run `plugit auth` for this API to sign in")
+var ErrNoRefreshToken = errors.New("no OAuth refresh token stored: sign in to this API first")
 
 // ErrRefreshSave is wrapped by a RefreshStore's Refresh when the grant
 // succeeded and only saving the rotated refresh token failed.
@@ -300,7 +300,7 @@ func (d *Device) Wait(ctx context.Context, cfg Config, doer httpx.Doer, sleep fu
 	form := url.Values{"grant_type": {grantDevice}, "device_code": {d.deviceCode}}
 	for {
 		if waited >= d.ExpiresIn {
-			return nil, errors.New("the device code expired before sign-in finished; run plugit auth again")
+			return nil, errors.New("the device code expired before sign-in finished; sign in again")
 		}
 		if err := sleep(ctx, interval); err != nil {
 			return nil, err

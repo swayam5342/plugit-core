@@ -159,7 +159,7 @@ func (h *handler) handle(ctx context.Context, req *mcp.CallToolRequest) (res *mc
 			h.cfg.Logger.Error("tool handler panicked",
 				"tool", name, "panic", h.cfg.Redactor.String(fmt.Sprint(r)),
 				"stack", h.cfg.Redactor.String(string(debug.Stack())))
-			res = errorResult(name + ": internal error (see the plugit log)")
+			res = errorResult(name + ": internal error (see the server log)")
 			rec.Outcome = OutcomeFailed
 		}
 	}()
@@ -291,7 +291,7 @@ func (h *handler) confirm(req *mcp.CallToolRequest, args map[string]any, reason 
 
 	if ss == nil || ss.InitializeParams() == nil || ss.InitializeParams().Capabilities == nil || ss.InitializeParams().Capabilities.Elicitation == nil {
 		return nil, false, reason + ", which requires user confirmation; this MCP client can't ask for it (it doesn't support elicitation), " +
-			"so the call was not made. Use `plugit edit` to allow this tool or change policy.mode"
+			"so the call was not made. To allow it, change this tool's policy or the server's policy mode"
 	}
 	t := h.tool.Tool
 	shown := "(none)"

@@ -112,7 +112,7 @@ paths:
 			if len(m.Tools) != tc.off {
 				t.Errorf("switch off: tools = %v, want %d", toolKeys(m), tc.off)
 			}
-			if n := countWarnings(m, "allow_insecure"); n != tc.on-tc.off {
+			if n := countWarnings(m, "allow unsafe paths"); n != tc.on-tc.off {
 				t.Errorf("switch off: %d warnings name the switch, want %d: %q", n, tc.on-tc.off, m.Warnings)
 			}
 			m = parseREST(t, tc.src, restutil.Options{AllowUnsafePaths: true})

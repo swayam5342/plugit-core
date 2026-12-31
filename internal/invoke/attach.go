@@ -35,13 +35,13 @@ func attachAuth(req *http.Request, a Credential, endpoint *url.URL) error {
 		req.Header.Set("Authorization", "Bearer "+a.Secret)
 	case credHeader:
 		if a.Header == "" {
-			return fmt.Errorf("%w: auth.header is required for header auth", errBuild)
+			return fmt.Errorf("%w: a header name is required for header auth", errBuild)
 		}
 		req.Header.Del(a.Header)
 		req.Header.Set(a.Header, a.Secret)
 	case credQuery:
 		if a.Param == "" {
-			return fmt.Errorf("%w: auth.param is required for query auth", errBuild)
+			return fmt.Errorf("%w: a parameter name is required for query auth", errBuild)
 		}
 		q := req.URL.Query()
 		q.Set(a.Param, a.Secret)
@@ -64,7 +64,7 @@ func describeTransportError(ctx context.Context, err error) string {
 	switch {
 	case errors.Is(err, httpx.ErrBlockedAddress):
 		return "request blocked: the API address is in a private or reserved network range (" +
-			innermost(err) + "); set network.allow_private to allow private hosts"
+			innermost(err) + "), and private hosts are not allowed"
 	case errors.Is(err, httpx.ErrRedirectBlocked):
 		return "request blocked: the API redirected to a different origin, and credentials are only sent to the pinned base URL"
 	case errors.Is(err, httpx.ErrTooManyRedirects):

@@ -36,9 +36,9 @@ func fitShapes(out []byte, limit int) error {
 }
 
 var (
-	errShapesTooLarge   = errors.New("HAR shapes document is over 32 MiB: re-run plugit sync")
+	errShapesTooLarge   = errors.New("HAR shapes document is over 32 MiB: load the original capture again")
 	errScrubTooLarge    = errors.New("the scrubbed HAR shapes document would be over 32 MiB: pin a narrower endpoint")
-	errShapesTooComplex = errors.New("HAR shapes document has more structure than a capture can produce: re-run plugit sync")
+	errShapesTooComplex = errors.New("HAR shapes document has more structure than a capture can produce: load the original capture again")
 )
 
 // maxShapesValues caps the '{', '[' and ',' bytes outside strings in a

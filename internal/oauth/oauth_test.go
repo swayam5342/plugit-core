@@ -208,7 +208,7 @@ func TestRefreshToken(t *testing.T) {
 	}
 
 	_, err := NewSource(cfg, http.DefaultClient, &memStore{}, nil, nil).Token(t.Context())
-	if !errors.Is(err, ErrNoRefreshToken) || !strings.Contains(err.Error(), "plugit auth") {
+	if !errors.Is(err, ErrNoRefreshToken) || !strings.Contains(err.Error(), "sign in") {
 		t.Errorf("no refresh token: %v", err)
 	}
 }

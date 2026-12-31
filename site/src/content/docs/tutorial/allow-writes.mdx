@@ -29,8 +29,6 @@ If you run this against `https://petstore3.swagger.io/api/v3`, a confirmed `add_
 - **`Override.Policy`** sets a rule for one tool. It can only tighten the mode. `PolicyDeny` refuses `delete_pet` in every mode.
 - **`Decide`** is the rule table the server uses. Give it a tool's safety, the mode and the policy, and it returns `allow`, `confirm` or `deny` with the reason. The program prints it so you can see each decision before any call.
 
-The deny reason says "change it with `plugit edit`". That hint is written for the PlugIt app. With plugit-core you change a policy in your own code, through `Override.Policy`.
-
 The fixed `status` from step 3 still applies to every tool. `add_pet` declares `status` as a body field, so it goes into the body as `"status":"available"`, is hidden from the model, and every pet `add_pet` creates is available. Every other call without a `status` of its own gets `?status=available`.
 
 ## Run it

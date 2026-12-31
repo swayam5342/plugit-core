@@ -97,8 +97,8 @@ type Query { wide: Wide narrow: Int }
 		t.Fatalf("L020 findings = %+v, want one", got)
 	}
 	f := got[0]
-	if f.Tool != "query wide" || f.Severity != Warn || !strings.Contains(f.Message, "max_fields (3)") {
-		t.Errorf("L020 = %+v, want a warning on query wide naming max_fields (3)", f)
+	if f.Tool != "query wide" || f.Severity != Warn || !strings.Contains(f.Message, "max fields limit (3)") {
+		t.Errorf("L020 = %+v, want a warning on query wide naming the max fields limit (3)", f)
 	}
 }
 
