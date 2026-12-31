@@ -82,6 +82,16 @@ func NewServer(ctx context.Context, cfg ServerConfig) (*Server, error) {
 	}
 	sctx, cancel := context.WithCancel(ctx)
 	s := &Server{mcp: srv, cfg: mc, tools: tools, http: mcpserver.StreamableHandler(srv, mc.Logger), client: client, logger: mc.Logger, ctx: sctx, cancel: cancel}
+	// The SDK runs an HTTP session's calls on a context detached from the
+	// request, so the server's own context must reach each call here.
+	srv.AddReceivingMiddleware(func(next mcp.MethodHandler) mcp.MethodHandler {
+		return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
+			ctx, cancel := context.WithCancel(ctx)
+			defer cancel()
+			defer context.AfterFunc(sctx, cancel)()
+			return next(ctx, method, req)
+		}
+	})
 	context.AfterFunc(sctx, s.shutdown)
 	return s, nil
 }
