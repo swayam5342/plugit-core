@@ -1,0 +1,18 @@
+open https://login.example.test/device and enter the code WDJB-MJHT
+signed in
+serving get_pet: GET /pets/{id}
+serving list_pets: GET /pets
+--- two get_pet calls make these requests
+token request: device_code
+token request: device_code
+token request: refresh_token
+api request: GET /pets/7, Authorization: Bearer access-test-3
+api request: GET /pets/7, Authorization: Bearer access-test-3
+--- and return
+HTTP 200 OK application/json
+
+{
+  "id": "7",
+  "name": "Rex",
+  "you_sent": "Bearer ***"
+}

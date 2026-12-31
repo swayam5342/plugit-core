@@ -1,0 +1,47 @@
+---
+title: Lint a spec
+description: Find problems in an API description before a model sees it.
+sidebar:
+  order: 7
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/lint/main.go?raw';
+import out from '../../../../../examples/lint/output.txt?raw';
+
+## What you'll build
+
+A check for your CI: it reads an API description, prints what could go wrong when a model uses it, and exits with 1 when something must be fixed.
+
+The example's [`notes.json`](https://github.com/swayam5342/plugit-core/blob/main/examples/lint/notes.json) has problems on purpose.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+This program serves nothing. It loads the spec as the tutorial does, then calls `Lint`.
+
+- **`LintInput` says how you'll serve it.** Some rules depend on the mode, the endpoint and whether you send a credential, so give `Lint` the same values you give `NewServer`.
+- **`Selection` is what gets checked**, by name. Tools you don't serve aren't checked.
+- **Severity** is `error`, `warn` or `info`. The program fails only on `error`.
+- **`Ignore`** hides a rule's warnings and infos everywhere. `Override.LintIgnore` does it for one tool.
+
+## Run it
+
+```sh
+go run . notes.json http://notes.example.test
+```
+
+It only reads the spec, and never calls the API. On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+The most severe findings come first. `L007` is the one to take seriously: text in a spec reaches the model, so a spec you didn't write can try to give it orders.
+
+<Code code={out} lang="text" title="stdout" />
+
+## Recap
+
+You can stop a bad or hostile API description before it reaches a model.

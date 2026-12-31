@@ -103,8 +103,10 @@ Point an MCP client's stdio server entry at that command. The server is
 read-only by default: write tools aren't listed or called unless
 `ServerConfig.Mode` is `core.ModeConfirmWrites` or `core.ModeFull`.
 `Server.Handler` serves Streamable HTTP instead, and `Server.ServeLoopback`
-does it on a loopback address with a bearer token. `examples/gateway` is a
-larger example: a multi-tenant HTTP gateway.
+does it on a loopback address with a bearer token. `examples/` has
+more programs: OAuth sign-in, call logs, spec checks and a multi-tenant
+gateway. To run a gateway rather than build one, use
+[plugit-gateway](https://github.com/swayam5342/plugit-gateway).
 
 ## Credentials
 

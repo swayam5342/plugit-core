@@ -1,0 +1,47 @@
+---
+title: Record calls
+description: Keep a log of every tool call, with credentials masked.
+sidebar:
+  order: 6
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/record/main.go?raw';
+import out from '../../../../../examples/record/output.txt?raw';
+
+## What you'll build
+
+A server that appends one JSON line per tool call to a file: when, which tool, how it ended, how long it took and the arguments.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+The shape is the tutorial's, with a recorder added.
+
+- **`Recorder`** gets one `CallRecord` per call an MCP client makes, refused and failed ones included. `Outcome` is `ok`, `upstream_error`, `denied`, `invalid`, `rate_limited` or `error`. Calls made with `Server.Invoke` are not recorded.
+- **Credentials are masked** before your code gets the record. Personal data isn't: an argument such as a name is logged as it is. Set `LogArgs: "none"` to leave the arguments out.
+- **Results are left out.** `LogPreview: true` adds each result's text to `CallRecord.Preview`. A result can hold anything the API returns, so turn it on only when you may keep that data.
+- **`Record` must be quick.** The call waits for it. A line in a local file is fine; send records to a slower place from a goroutine of your own.
+
+## Run it
+
+```sh
+go run . pets.json https://pets.example.test calls.jsonl
+```
+
+`pets.example.test` is a placeholder, so calls to it fail, and are recorded as failed. It waits for an MCP client on stdin, like [step 1](/tutorial/first-steps/) of the tutorial.
+
+On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+The file after three calls made by the example's test: one that works, one for a pet that doesn't exist, and one without the required `id`. The test fixes the times and durations, which differ on every run.
+
+<Code code={out} lang="text" title="calls.jsonl" />
+
+## Recap
+
+You have a record of what the model did, without the credentials it did it with.

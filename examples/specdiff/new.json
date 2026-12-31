@@ -1,0 +1,55 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Pets",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/pets/{id}": {
+      "get": {
+        "operationId": "get_pet",
+        "summary": "Get one pet.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The pet's ID.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_owner",
+            "in": "query",
+            "description": "Add the owner's details.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The pet"
+          }
+        }
+      }
+    },
+    "/owners": {
+      "get": {
+        "operationId": "list_owners",
+        "summary": "List owners.",
+        "responses": {
+          "200": {
+            "description": "The owners"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.pets.example.test/v2"
+    }
+  ]
+}

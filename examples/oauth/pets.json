@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Pets", "version": "1.0.0"},
+  "paths": {
+    "/pets": {
+      "get": {
+        "operationId": "list_pets",
+        "summary": "List the pets you own.",
+        "responses": {"200": {"description": "The pets"}}
+      }
+    },
+    "/pets/{id}": {
+      "get": {
+        "operationId": "get_pet",
+        "summary": "Get one pet.",
+        "parameters": [{"name": "id", "in": "path", "required": true, "description": "The pet's ID.", "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "The pet"}}
+      }
+    }
+  }
+}

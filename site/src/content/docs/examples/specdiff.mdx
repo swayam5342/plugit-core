@@ -1,0 +1,47 @@
+---
+title: Detect spec changes
+description: Say what changed between two versions of an API description.
+sidebar:
+  order: 8
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/specdiff/main.go?raw';
+import out from '../../../../../examples/specdiff/output.txt?raw';
+
+## What you'll build
+
+A check that compares two versions of an API description and prints what changed. It exits with 1 when something did, so a scheduled CI job can tell you.
+
+The example compares [`old.json`](https://github.com/swayam5342/plugit-core/blob/main/examples/specdiff/old.json) with [`new.json`](https://github.com/swayam5342/plugit-core/blob/main/examples/specdiff/new.json).
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+This program serves nothing. It loads both specs, then calls `Diff`.
+
+- **`Diff` compares tools, not text.** Reordering or reformatting a spec is no change. Operations are matched by key, so a new path is one removed and one added.
+- **`What`** names the parts that changed, such as `parameters` or `description`.
+- **A changed server is only reported.** The credential goes to the `Endpoint` you set, whatever the spec says. Read the new address before you move to it.
+- **A removed operation** you select by key is listed by `Selected.Missing` after `Select`.
+
+## Run it
+
+```sh
+go run . old.json new.json
+```
+
+Each one can be a file or a URL, so you can compare the copy you keep with the one the API publishes. On Windows, the same command works in PowerShell.
+
+## What you'll see
+
+One line per change.
+
+<Code code={out} lang="text" title="stdout" />
+
+## Recap
+
+You find out that an API changed before your users do.
