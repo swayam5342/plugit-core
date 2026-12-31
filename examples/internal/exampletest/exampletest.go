@@ -18,8 +18,8 @@ import (
 var Update = flag.Bool("update", false, "rewrite the examples' golden files")
 
 var (
-	portRE = regexp.MustCompile(`127\.0\.0\.1:\d+`)
-	drivRE = regexp.MustCompile(`[A-Za-z]:\\`)
+	portRE  = regexp.MustCompile(`127\.0\.0\.1:\d+`)
+	driveRE = regexp.MustCompile(`[A-Za-z]:\\`)
 )
 
 // Upstream starts a fake API on loopback and returns its URL.
@@ -40,8 +40,8 @@ func Golden(t testing.TB, path, got string) {
 	if portRE.MatchString(got) {
 		t.Errorf("golden text has a loopback port: %q", portRE.FindString(got))
 	}
-	if drivRE.MatchString(got) {
-		t.Errorf("golden text has a drive path: %q", drivRE.FindString(got))
+	if driveRE.MatchString(got) {
+		t.Errorf("golden text has a drive path: %q", driveRE.FindString(got))
 	}
 	if *Update {
 		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
