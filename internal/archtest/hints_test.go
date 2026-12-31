@@ -14,7 +14,7 @@ import (
 // appHint matches what only the plugit app has: its commands, its flags, its
 // config file and that file's keys.
 var appHint = regexp.MustCompile(`(?i)\bplugit (add|auth|call|edit|run|serve|sync|try)\b|(^|[\s(])--[a-z]{2,}|plugit\.yaml|plugit log\b|` +
-	`\b(network\.allow_|policy\.mode|source\.format|graphql\.(max_|selection_)|auth\.(header|param|type)|har\.(params|templating))`)
+	`\b(network\.allow_|policy\.mode|source\.format|graphql\.(max_|selection_)|auth\.(header|param|type)|har\.(params|templating))|\b(literal|keyring|env):`)
 
 // A library string must not tell its reader to use the app: programs that
 // embed plugit-core have no plugit command or plugit.yaml. The app adds its

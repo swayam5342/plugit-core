@@ -284,7 +284,7 @@ func (n *normalizer) advice() []string {
 			names = names[:10]
 		}
 		adv = append(adv, "requests also sent these headers: "+strings.Join(names, ", ")+
-			" — if the API needs one, add it as fixed: {name: …, in: header, value: literal:…}")
+			" — if the API needs one, set it as a fixed header")
 	}
 	for _, k := range n.rpcOrder {
 		if c := n.rpc[k]; c >= jsonRPCHint {
