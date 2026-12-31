@@ -12,9 +12,12 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/swayam5342/plugit-core/internal/httpx"
 	"github.com/swayam5342/plugit-core/internal/jsonpick"
@@ -97,7 +100,13 @@ func Perform(ctx context.Context, d Deps, t model.Tool, args map[string]any, pic
 	}
 	text := shape(res, pick, truncated, len(body))
 	if res.IsError {
-		text = fmt.Sprintf("%s: upstream returned %s\n\n%s", t.Name, res.Status, text)
+		status := res.Status
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+			if wait := retryAfter(resp.Header, time.Now()); wait > 0 {
+				status += fmt.Sprintf("; upstream asked to retry in %s", max(wait.Round(time.Second), time.Second))
+			}
+		}
+		text = fmt.Sprintf("%s: upstream returned %s\n\n%s", t.Name, status, text)
 	}
 	return Result{Text: red.String(text), IsError: res.IsError, Code: res.Code, Status: resp.StatusCode, Bytes: len(body), Truncated: truncated}
 }
@@ -162,4 +171,21 @@ func prettyJSON(raw json.RawMessage) []byte {
 		return raw
 	}
 	return out.Bytes()
+}
+
+// retryAfter is the wait a Retry-After header asks for, in seconds or as an
+// HTTP date, or 0 when it is missing, malformed or not in the future.
+func retryAfter(h http.Header, now time.Time) time.Duration {
+	v := h.Get("Retry-After")
+	if secs, err := strconv.ParseInt(v, 10, 64); err == nil {
+		if secs < 0 || secs > int64(math.MaxInt64/time.Second) {
+			return 0
+		}
+		return time.Duration(secs) * time.Second
+	}
+	at, err := http.ParseTime(v)
+	if err != nil {
+		return 0
+	}
+	return max(at.Sub(now), 0)
 }
