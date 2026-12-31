@@ -6,7 +6,7 @@ require (
 	github.com/graph-gophers/graphql-go v1.11.2
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/pb33f/go-yaml v0.2.0
-	github.com/pb33f/libopenapi v0.45.5
+	github.com/pb33f/libopenapi v0.46.0
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/vektah/gqlparser/v2 v2.5.64
 )
