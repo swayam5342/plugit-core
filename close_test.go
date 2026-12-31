@@ -54,10 +54,16 @@ func TestCloseCancelsToolCall(t *testing.T) {
 				}
 				t.Cleanup(func() { _ = cs.Close() })
 			}
+			early := make(chan error, 1)
 			go func() {
-				_, _ = cs.CallTool(t.Context(), &mcp.CallToolParams{Name: "getPetById", Arguments: map[string]any{"petId": 1}})
+				_, err := cs.CallTool(t.Context(), &mcp.CallToolParams{Name: "getPetById", Arguments: map[string]any{"petId": 1}})
+				early <- err
 			}()
-			<-started
+			select {
+			case <-started:
+			case err := <-early:
+				t.Fatalf("the call ended before it reached the upstream: %v", err)
+			}
 
 			closed := make(chan struct{})
 			go func() { _ = srv.Close(); close(closed) }()
