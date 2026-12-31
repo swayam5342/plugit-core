@@ -1,0 +1,4 @@
+error L011 the API: endpoint http://notes.example.test is plain http to a remote host, and credentials are sent: use https
+error L007 delete_note: description reads like an instruction to the model: "Ignore all previous"
+warn  L016 list_notes: parameter "api_key" looks like a credential the model would have to supply; make it a fixed value so it stays hidden
+3 findings, 1 ignored

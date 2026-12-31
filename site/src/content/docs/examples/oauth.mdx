@@ -1,0 +1,51 @@
+---
+title: OAuth sign-in
+description: Sign a user in with the OAuth device flow and call the API as them.
+sidebar:
+  order: 5
+---
+
+import { Code } from '@astrojs/starlight/components';
+import src from '../../../../../examples/oauth/main.go?raw';
+import out from '../../../../../examples/oauth/output.txt?raw';
+
+## What you'll build
+
+A server that calls an API as the person using it. At start it shows a code, the person approves it in their browser, and the calls carry their access token.
+
+## The full file
+
+<Code code={src} lang="go" title="main.go" />
+
+## What changed
+
+The shape is the tutorial's. The credential is new.
+
+- **`StartDeviceSignIn`** asks the authorization server for a code to show. `Wait` then polls until the person approves, refuses, or the code expires. It returns a refresh token.
+- **`OAuthCredentials`** is the server's `CredentialSource`. It trades the refresh token for an access token on the first call, reuses it until it is about to expire, and drops it when the API answers 401.
+- **`RefreshStore`** holds the refresh token between those trades. A refresh token may work only once, so `Refresh` keeps everyone else out until the next one is saved.
+- **This store forgets.** It keeps the token in memory, so the person signs in on every start. To remember them, keep the token where you keep secrets, such as the OS keychain, and hold a lock that also stops your other processes.
+- **No person to ask?** For a service of your own, set `Flow: "client_credentials"` with a `ClientSecret`. Leave out `DeviceURL`, `Store` and the sign-in.
+
+## Run it
+
+```sh
+export OAUTH_DEVICE_URL=https://login.example.test/device
+export OAUTH_TOKEN_URL=https://login.example.test/token
+export OAUTH_CLIENT_ID=pets-cli
+go run . pets.json https://pets.example.test
+```
+
+The addresses are placeholders. Use your provider's, from its docs on the device flow, and set `OAUTH_SCOPES` if it needs scopes. Many providers give a refresh token only when you ask for `offline_access`.
+
+In PowerShell, set each variable with `$env:OAUTH_CLIENT_ID = "pets-cli"`.
+
+## What you'll see
+
+The sign-in and the tools, then two calls made by the example's test. The first poll is too early, so there are two device code requests. The second call reuses the access token. The fake API sends the token back, and `core` masks it.
+
+<Code code={out} lang="text" title="stderr, then two calls" />
+
+## Recap
+
+You signed a person in without a browser redirect, and the model never saw their token.

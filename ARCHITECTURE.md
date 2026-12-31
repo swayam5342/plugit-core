@@ -21,7 +21,7 @@ declaration's doc comment are the reference for details.
 | `model` | The public data types: `Manifest`, `Tool`, `Param`, `OpKey`, `Protocol`, `Safety`, and the protocol table | Anyone |
 | `internal/...` | The library itself (below): private to this module | Only this module |
 | `internal/archtest` | The protocol-site guard: tests only, imported by nothing | Nobody |
-| `examples/gateway` | An example embedder: a multi-tenant HTTP gateway | Nobody (a `main` package) |
+| `examples/...` | Example programs, such as `examples/gateway`, a multi-tenant HTTP gateway | Nobody (a `main` package) |
 
 Import `core` as `core "github.com/swayam5342/plugit-core"` (the name goimports
 writes, since the path ends in `plugit-core`) and the types as

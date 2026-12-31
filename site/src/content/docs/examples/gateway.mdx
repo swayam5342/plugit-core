@@ -70,6 +70,10 @@ The gateway logs to stderr: a `serving` line with the address and the number of 
 
 `safety` picks each tenant's tools by safety class, `read-only` when empty. A real gateway would pick them by key with `Selection.Tools` and per-tool `Override`s.
 
+## A gateway you can deploy
+
+[plugit-gateway](https://github.com/swayam5342/plugit-gateway) is the same idea as a finished program, with an API key per client, TLS, reloads and metrics.
+
 ## Recap
 
 You served many tenants from one process, each with its own server and nothing shared, and you know the gateway needs auth and TLS in front of it.

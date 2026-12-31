@@ -42,7 +42,7 @@ You hand it a spec. The model sees a short list of tools, each with a strict sch
 
 ## Examples
 
-Whole programs you can copy, one per input format, plus a gateway that serves many APIs at once.
+Whole programs you can copy: one per input format, then sign-in, call logs, spec checks and a gateway.
 
 <HomeCards
   items={[
@@ -50,6 +50,10 @@ Whole programs you can copy, one per input format, plus a gateway that serves ma
     { title: 'GraphQL', code: 'schema.graphql', href: '/examples/graphql/', text: "Serve a schema's queries. Each document is fixed at load; the model fills in variables only." },
     { title: 'Postman', code: 'pets.postman.json', href: '/examples/postman/', text: "Serve a collection's GET requests, picked by folder and method." },
     { title: 'HAR capture', code: 'petshop.har', href: '/examples/har/', text: 'Serve the API calls a browser recorded, scrubbed so no captured value survives.' },
+    { title: 'OAuth sign-in', code: 'StartDeviceSignIn', href: '/examples/oauth/', text: 'Sign a user in with the device flow and call the API as them.' },
+    { title: 'Record calls', code: 'core.Recorder', href: '/examples/record/', text: 'Keep a log of every tool call, with credentials masked.' },
+    { title: 'Lint a spec', code: 'core.Lint', href: '/examples/lint/', text: 'Find problems in an API description before a model sees it.' },
+    { title: 'Detect spec changes', code: 'core.Diff', href: '/examples/specdiff/', text: 'Say what changed between two versions of an API description.' },
     { title: 'Multi-tenant gateway', code: 'tenants.json', href: '/examples/gateway/', text: 'One HTTP server, a separate MCP server per tenant. Auth and TLS in front of it are yours.' },
   ]}
 />

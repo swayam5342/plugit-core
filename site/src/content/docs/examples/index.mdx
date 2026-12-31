@@ -1,13 +1,13 @@
 ---
 title: Examples
-description: Complete, tested programs, one per input format, plus a multi-tenant gateway.
+description: Complete, tested programs for each input format, sign-in, call logs, spec checks and a multi-tenant gateway.
 sidebar:
   order: 0
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Each example is a complete program in the tutorial's shape: the parse-child hook first, a summary on stderr, and a test that makes one call against a fake upstream. Its output on each page comes from that test.
+Each example is a complete program with the parse-child hook first and a test of its own. The output on each page comes from that test.
 
 The source is in [`examples/`](https://github.com/swayam5342/plugit-core/tree/main/examples) on GitHub, input files included.
 
@@ -19,10 +19,21 @@ The source is in [`examples/`](https://github.com/swayam5342/plugit-core/tree/ma
   <LinkCard title="HAR capture" href="/examples/har/" description="Serve the API calls a browser recorded, scrubbed so no captured value survives." />
 </CardGrid>
 
-## Embedding
+## Running a server
 
 <CardGrid>
+  <LinkCard title="OAuth sign-in" href="/examples/oauth/" description="Sign a user in with the device flow and call the API as them." />
+  <LinkCard title="Record calls" href="/examples/record/" description="Keep a log of every tool call, with credentials masked." />
   <LinkCard title="Multi-tenant gateway" href="/examples/gateway/" description="One HTTP server, a separate MCP server per tenant. Auth and TLS in front of it are yours." />
+</CardGrid>
+
+To run a gateway rather than build one, use [plugit-gateway](https://github.com/swayam5342/plugit-gateway). It is built on this library, with an API key per client, TLS, reloads and metrics.
+
+## Checking a spec
+
+<CardGrid>
+  <LinkCard title="Lint a spec" href="/examples/lint/" description="Find problems in an API description before a model sees it." />
+  <LinkCard title="Detect spec changes" href="/examples/specdiff/" description="Say what changed between two versions of an API description." />
 </CardGrid>
 
 ## The tutorial

@@ -1,0 +1,4 @@
+added    GET /owners (read-only)
+removed  GET /pets
+changed  GET /pets/{id}: parameters
+servers  https://pets.example.test/v1 -> https://api.pets.example.test/v2
