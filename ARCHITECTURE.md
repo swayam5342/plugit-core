@@ -287,7 +287,7 @@ broken one is `ErrInvalidSpec`; anything else forced through
 | `ErrSecretInResponse` | `Fetch` refused a body that carries the credential or a secret |
 | `ErrResponseFields` | A selected GraphQL tool's response fields don't compile against the schema |
 | `ErrUnsupportedHAR` | Not a HAR 1.1 or 1.2 capture, or a shapes document of an unknown version. Also matches `ErrUnsupportedSpec` |
-| `ErrHAREndpointMismatch` | A HAR shapes snapshot was scrubbed for another endpoint than `LoadOptions.Endpoint`, or is a survey: re-run `plugit sync`, which re-reads the capture. Matches no other spec error |
+| `ErrHAREndpointMismatch` | A HAR shapes snapshot was scrubbed for another endpoint than `LoadOptions.Endpoint`, or is a survey: load the original capture again. Matches no other spec error |
 | `ErrHARRetemplateNeedsCapture` | A HAR shapes snapshot was templated with another version or other param patterns: that needs the raw capture. Matches no other spec error |
 | `ErrHARTemplatingVersion` | A HAR templating version this build doesn't know. Matches no other spec error |
 | `ErrHARParamPattern` | A HAR param pattern isn't a `/`-rooted path of literal segments, empty segments and `{}` with at least one `{}`. A bad request, not a bad input: matches no spec error |

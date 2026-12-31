@@ -1,4 +1,4 @@
-advice: requests also sent these headers: X-Client-Version — if the API needs one, add it as fixed: {name: …, in: header, value: literal:…}
+advice: requests also sent these headers: X-Client-Version — if the API needs one, set it as a fixed header
 shapes: templating v1, params []
 serving get_pet_findByStatus: GET /pet/findByStatus
 serving get_pet_pet_id: GET /pet/{pet_id}

@@ -349,8 +349,8 @@ func TestL011AndTheInsecureSwitch(t *testing.T) {
 		t.Errorf("allow_private: finding = %+v, want an L011 error", f)
 	}
 	f := lint(func(a *Input) { a.AllowInsecure = true })
-	if f == nil || f.Severity != Warn || !strings.Contains(f.Message, "allow_insecure") {
-		t.Errorf("allow_insecure: finding = %+v, want a warning that names allow_insecure", f)
+	if f == nil || f.Severity != Warn || !strings.Contains(f.Message, "insecure endpoints are allowed") {
+		t.Errorf("allow_insecure: finding = %+v, want a warning that says insecure endpoints are allowed", f)
 	}
 }
 

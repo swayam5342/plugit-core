@@ -104,7 +104,7 @@ var (
 	// ErrUnsupportedSpec.
 	ErrUnsupportedHAR = har.ErrUnsupportedHAR
 	// ErrHAREndpointMismatch: a HAR shapes snapshot was scrubbed for another
-	// endpoint than LoadOptions.Endpoint, or is a survey: re-run plugit sync.
+	// endpoint than LoadOptions.Endpoint, or is a survey: load the original capture again.
 	ErrHAREndpointMismatch = har.ErrEndpointMismatch
 	// ErrHARRetemplateNeedsCapture: a HAR shapes snapshot was templated with
 	// another version or other param patterns: re-read the raw capture.

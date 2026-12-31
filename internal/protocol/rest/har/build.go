@@ -96,13 +96,13 @@ func skippedWarnings(sk Skipped) []string {
 		" entries are read; very long paths and huge header or form lists are skipped)")
 	add(sk.Static+sk.Navigation+sk.Preflight+sk.Incomplete+sk.NonHTTP,
 		"%d static, page, preflight, incomplete or non-HTTP requests skipped (not API calls)")
-	add(sk.GraphQL, "%d GraphQL requests skipped: add the GraphQL API with plugit add URL --introspect")
+	add(sk.GraphQL, "%d GraphQL requests skipped: load the GraphQL API from its own schema")
 	add(sk.BadURL, "%d requests with an unusable URL skipped")
 	add(sk.OutsideEndpoint, "%d requests outside the endpoint skipped")
 	add(sk.DroppedNames, "%d query, body or form names that look like values dropped")
 	add(sk.BodyTooLarge, "%d request bodies too large to model")
 	add(sk.BodyNotModelled, "%d request bodies plugit couldn't model (not JSON, form or multipart, or malformed)")
 	add(sk.ShapeBudget, "%d requests kept only their method and path (the capture's shape budget ran out)")
-	add(sk.Tampered, "%d items of the shapes document were invalid and dropped: re-run plugit sync")
+	add(sk.Tampered, "%d items of the shapes document were invalid and dropped: load the original capture again")
 	return w
 }

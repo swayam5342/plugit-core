@@ -226,7 +226,7 @@ func TestScrubEndpointMismatch(t *testing.T) {
 			}
 			continue
 		}
-		if !errors.Is(err, ErrEndpointMismatch) || !strings.Contains(err.Error(), "re-run plugit sync") {
+		if !errors.Is(err, ErrEndpointMismatch) || !strings.Contains(err.Error(), "load the original capture again") {
 			t.Errorf("%s: err = %v, want ErrEndpointMismatch", name, err)
 		}
 	}

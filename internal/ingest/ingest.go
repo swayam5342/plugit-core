@@ -88,7 +88,7 @@ func Dispatch(formats []Format, data []byte, req Request) (Result, error) {
 		}
 	}
 	if reason := jsonSyntaxError(data); reason != nil {
-		return Result{}, fmt.Errorf("%w: no format recognized the source (it starts like JSON but is not valid JSON: %w; set source.format in plugit.yaml, or pass --format NAME to plugit add or run)", ErrUnsupportedFormat, reason)
+		return Result{}, fmt.Errorf("%w: no format recognized the source (it starts like JSON but is not valid JSON: %w; if you know its format, name it explicitly)", ErrUnsupportedFormat, reason)
 	}
 	return Result{}, fmt.Errorf("%w: no format recognized the source", ErrUnsupportedFormat)
 }

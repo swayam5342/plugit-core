@@ -210,7 +210,7 @@ type Runner struct {
 func NewRunner() (*Runner, error) {
 	exe, err := os.Executable()
 	if err != nil {
-		return nil, fmt.Errorf("locating plugit binary: %w", err)
+		return nil, fmt.Errorf("locating this program's binary: %w", err)
 	}
 	return &Runner{Exe: exe, Args: []string{ChildArg}}, nil
 }

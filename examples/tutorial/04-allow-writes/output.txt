@@ -1,5 +1,5 @@
 serving delete_pet: DELETE /pet/{petId}
-delete_pet: deny (this tool is set to deny; change it with `plugit edit`)
+delete_pet: deny (this tool is set to deny)
 serving find_pets: GET /pet/findByStatus
 find_pets: allow
 serving get_pet: GET /pet/{petId}
@@ -21,4 +21,4 @@ HTTP 200 OK application/json
   "status": "available"
 }
 --- delete_pet, confirmed ->
-refused: delete_pet: denied by policy: this tool is set to deny; change it with `plugit edit`
+refused: delete_pet: denied by policy: this tool is set to deny

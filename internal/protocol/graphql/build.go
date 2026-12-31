@@ -251,7 +251,7 @@ func (b *builder) tool(op string, f *ast.FieldDefinition) (*model.Tool, error) {
 		if maxFields <= 0 {
 			maxFields = DefaultMaxFields
 		}
-		issues.add(model.IssueSelectionTruncated, fmt.Sprintf("selection hit graphql.max_fields (%d) and was truncated", maxFields))
+		issues.add(model.IssueSelectionTruncated, fmt.Sprintf("selection hit the max fields limit (%d) and was truncated", maxFields))
 	}
 
 	doc := document(op, f.Name, vars, args, sel.Render())

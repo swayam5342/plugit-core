@@ -233,7 +233,7 @@ func TestPerformNetworkErrorsAreToolErrors(t *testing.T) {
 		red := redact.New(redact.Options{})
 		d := Deps{Proto: rest.REST{Target: rest.Target{BaseURL: u}}, Doer: httpx.NewClient(httpx.Options{}), Endpoint: u, Redactor: red}
 		res := Perform(t.Context(), d, listThings, decodeArgs(t, `{}`), nil)
-		if !res.IsError || !strings.Contains(res.Text, "blocked") || !strings.Contains(res.Text, "allow_private") {
+		if !res.IsError || !strings.Contains(res.Text, "blocked") || !strings.Contains(res.Text, "private hosts are not allowed") {
 			t.Errorf("isError=%v text=%q", res.IsError, res.Text)
 		}
 	})

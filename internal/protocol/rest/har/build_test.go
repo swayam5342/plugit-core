@@ -191,14 +191,14 @@ func TestBuildWarnings(t *testing.T) {
 		"5 requests with a method plugit doesn't serve skipped",
 		"9 requests over a limit skipped (only the first 5000 entries are read; very long paths and huge header or form lists are skipped)",
 		"15 static, page, preflight, incomplete or non-HTTP requests skipped (not API calls)",
-		"6 GraphQL requests skipped: add the GraphQL API with plugit add URL --introspect",
+		"6 GraphQL requests skipped: load the GraphQL API from its own schema",
 		"8 requests with an unusable URL skipped",
 		"14 requests outside the endpoint skipped",
 		"12 query, body or form names that look like values dropped",
 		"10 request bodies too large to model",
 		"11 request bodies plugit couldn't model (not JSON, form or multipart, or malformed)",
 		"15 requests kept only their method and path (the capture's shape budget ran out)",
-		"14 items of the shapes document were invalid and dropped: re-run plugit sync",
+		"14 items of the shapes document were invalid and dropped: load the original capture again",
 	}
 	if !slices.Equal(m.Warnings, want) {
 		t.Errorf("warnings:\n%s\nwant:\n%s", strings.Join(m.Warnings, "\n"), strings.Join(want, "\n"))

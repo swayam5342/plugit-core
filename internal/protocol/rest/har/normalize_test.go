@@ -157,7 +157,7 @@ func TestNormalizeEndpointFirst(t *testing.T) {
 	if len(es) != 10 || sk.OutsideEndpoint != 6000 || sk.OverLimit != 0 {
 		t.Errorf("kept %d, OutsideEndpoint %d, OverLimit %d; want 10, 6000, 0", len(es), sk.OutsideEndpoint, sk.OverLimit)
 	}
-	want := "requests also sent these headers: X-Tenant — if the API needs one, add it as fixed: {name: …, in: header, value: literal:…}"
+	want := "requests also sent these headers: X-Tenant — if the API needs one, set it as a fixed header"
 	if !reflect.DeepEqual(adv, []string{want}) {
 		t.Errorf("advice = %q, want [%q]", adv, want)
 	}
@@ -410,7 +410,7 @@ func TestHeaderNameAdvice(t *testing.T) {
 	// A skipped entry's headers are not suggested.
 	skipped := `{"_resourceType":"image","request":{"method":"GET","url":"https://cdn.example.test/a.png","headers":[{"name":"X-Cdn-Edge","value":"VALUE"}]},"response":{"status":200,"content":{"mimeType":"image/png"}}}`
 	_, _, adv := mustNormalize(t, harDoc(kept, skipped))
-	want := "requests also sent these headers: X-Client-Version, X-Tenant — if the API needs one, add it as fixed: {name: …, in: header, value: literal:…}"
+	want := "requests also sent these headers: X-Client-Version, X-Tenant — if the API needs one, set it as a fixed header"
 	if !reflect.DeepEqual(adv, []string{want}) {
 		t.Errorf("advice = %q\nwant     [%q]", adv, want)
 	}
