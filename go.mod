@@ -3,7 +3,7 @@ module github.com/swayam5342/plugit-core
 go 1.26.7
 
 require (
-	github.com/graph-gophers/graphql-go v1.11.2
+	github.com/graph-gophers/graphql-go v1.11.3
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/pb33f/go-yaml v0.2.0
 	github.com/pb33f/libopenapi v0.46.0
